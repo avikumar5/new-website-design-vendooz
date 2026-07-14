@@ -1,0 +1,203 @@
+"use client";
+import React, { useEffect, useRef } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (typeof window !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+}
+
+const splitText = (element: HTMLElement) => {
+    if (!element) return;
+    const words = element.innerText.split(" ");
+    element.innerHTML = words
+        .map(
+            (word) =>
+                `<span class="inline-block opacity-0 translate-y-6">${word}&nbsp;</span>`
+        )
+        .join("");
+};
+
+const Projects = () => {
+    const sectionRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const section = sectionRef.current;
+        if (!section) return;
+
+        const textEls = section.querySelectorAll("h2, span, p, .button-text");
+        textEls.forEach((el) => splitText(el as HTMLElement));
+
+        gsap.utils.toArray<HTMLElement>(".inline-block").forEach((word, i) => {
+            gsap.to(word, {
+                scrollTrigger: {
+                    trigger: word,
+                    start: "top 90%",
+                },
+                y: 0,
+                opacity: 1,
+                ease: "power3.out",
+                duration: 0.6,
+                delay: (i % 10) * 0.03,
+            });
+        });
+
+        const img = section.querySelector(".project-image");
+        if (img) {
+            gsap.fromTo(
+                img,
+                { opacity: 0, y: 60 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    ease: "power3.out",
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: img,
+                        start: "top 85%",
+                    },
+                }
+            );
+        }
+    }, []);
+
+    return (
+        <div
+            ref={sectionRef}
+            className="bg-surface py-16 sm:py-20 xl:py-24 2xl:py-32 px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-20 text-white"
+        >
+            {/* Header Section */}
+            <div className="relative flex items-center gap-3 xl:gap-4 2xl:gap-5 mb-10 xl:mb-12 2xl:mb-16">
+                <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-primary"></div>
+                <span className="text-base sm:text-lg xl:text-xl 2xl:text-2xl font-bold">projects</span>
+                <div className="flex-1 h-px bg-border ml-4 sm:ml-6 xl:ml-8 2xl:ml-10 max-w-full"></div>
+            </div>
+
+            {/* Main Project Display */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 xl:gap-12 2xl:gap-16 max-w-screen mx-auto items-center">
+                {/* Project Image */}
+                <div className="lg:col-span-2">
+                    <div className="relative overflow-hidden">
+                        <Image
+                            src="/placeholder.jfif"
+                            alt="Modern residential building with white facade and landscaped garden"
+                            className="project-image object-cover w-full h-auto"
+                            width={1200}
+                            height={600}
+                            priority
+                        />
+                    </div>
+                </div>
+
+                {/* Project Details */}
+                <div className="space-y-6 xl:space-y-8 2xl:space-y-10">
+                    <div>
+                        <h2 className="text-lg sm:text-xl xl:text-2xl 2xl:text-3xl font-light mb-4 xl:mb-5 2xl:mb-6">
+                            744.Athougia
+                        </h2>
+                        <div className="space-y-1 xl:space-y-2 text-gray-400 text-sm sm:text-base xl:text-lg 2xl:text-xl">
+                            <p>Residential</p>
+                            <p>2024</p>
+                            <p>Cascais</p>
+                        </div>
+                    </div>
+
+                    {/* Navigation */}
+                    <div className="flex gap-4 xl:gap-5 2xl:gap-6 pt-6 sm:pt-8 xl:pt-10 2xl:pt-12">
+                        {/* Left arrow */}
+                        <button className="hover:opacity-70 transition-opacity group relative overflow-hidden">
+                            <svg
+                                className="opacity-100 group-hover:opacity-0 transition-all duration-300 w-6 h-6 xl:w-7 xl:h-7 2xl:w-9 2xl:h-9"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    d="M20 12H4M4 12L10 6M4 12L10 18"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                            <svg
+                                className="absolute top-0 right-full opacity-0 group-hover:left-0 group-hover:opacity-100 transition-all duration-300 w-6 h-6 xl:w-7 xl:h-7 2xl:w-9 2xl:h-9"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    d="M20 12H4M4 12L10 6M4 12L10 18"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                        </button>
+
+                        {/* Right arrow */}
+                        <button className="hover:opacity-70 transition-opacity group relative overflow-hidden">
+                            <svg
+                                className="opacity-100 w-6 h-6 xl:w-7 xl:h-7 2xl:w-9 2xl:h-9"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    d="M4 12H20M20 12L14 6M20 12L14 18"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+
+                    {/* See All Projects Button - Now below arrows */}
+                    <div className="pt-30">
+                        <button className="bg-transparent text-white px-5 sm:px-6 xl:px-7 2xl:px-9 py-2.5 sm:py-3 xl:py-3.5 2xl:py-4 rounded-full flex items-center gap-3 xl:gap-4 2xl:gap-5 border border-gray-600 group relative overflow-hidden text-sm sm:text-base xl:text-lg 2xl:text-xl hover:border-gray-400 transition-colors">
+                            <span className="button-text">See all projects</span>
+                            <div className="relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 2xl:w-14 2xl:h-14 rounded-full bg-primary transition-colors duration-300 overflow-hidden">
+                                <div className="flex items-center">
+                                    <svg
+                                        className="absolute left-1/2 -translate-x-1/2 opacity-100 group-hover:opacity-0 transition-all duration-300 w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M4 12H20M20 12L14 6M20 12L14 18"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+                                    </svg>
+                                    <svg
+                                        className="absolute left-full opacity-0 group-hover:left-1/2 group-hover:opacity-100 -translate-x-1/2 transition-all duration-300 w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M4 12H20M20 12L14 6M20 12L14 18"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+                                    </svg>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default Projects;
