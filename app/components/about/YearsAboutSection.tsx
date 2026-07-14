@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ProjectType } from "../../lib/static_data";
+import SplitTextReveal from "../SplitTextReveal";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
@@ -12,9 +13,6 @@ interface YearsSectionProps {
 
 export default function YearsSection({ projects }: YearsSectionProps) {
     const headerRef = useRef<HTMLDivElement | null>(null);
-    const badgeRef = useRef<HTMLDivElement | null>(null);
-    const leftTextRef = useRef<HTMLDivElement | null>(null);
-    const headingRef = useRef<HTMLHeadingElement | null>(null);
     const timelineRef = useRef<HTMLDivElement | null>(null);
     const timelineContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -22,38 +20,6 @@ export default function YearsSection({ projects }: YearsSectionProps) {
 
     // Use projects from CMS, or fallback to empty array
     const timelineData = projects.length > 0 ? projects : [];
-
-    const wrapWordsInTextNodes = (element?: Element | null) => {
-        if (!element) return;
-        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null);
-        const textNodes: Node[] = [];
-        let node: Node | null = walker.nextNode();
-        while (node) {
-            if (node.nodeValue && node.nodeValue.trim()) textNodes.push(node);
-            node = walker.nextNode();
-        }
-
-        textNodes.forEach((textNode) => {
-            if (textNode.nodeValue !== null) {
-                const words = textNode.nodeValue.split(/(\s+)/);
-                const fragment = document.createDocumentFragment();
-                words.forEach((word) => {
-                    if (word.trim()) {
-                        const span = document.createElement("span");
-                        span.className = "word-span";
-                        span.style.display = "inline-block";
-                        span.style.transform = "translateY(40px)";
-                        span.style.opacity = "0";
-                        span.textContent = word;
-                        fragment.appendChild(span);
-                    } else {
-                        fragment.appendChild(document.createTextNode(word));
-                    }
-                });
-                textNode.parentNode?.replaceChild(fragment, textNode);
-            }
-        });
-    };
 
     const goToPrevious = () => {
         setCurrentIndex((prev) => (prev === 0 ? timelineData.length - 1 : prev - 1));
@@ -64,55 +30,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
     };
 
     useEffect(() => {
-        [badgeRef.current?.querySelector("span"), leftTextRef.current, headingRef.current]
-            .filter(Boolean)
-            .forEach((el) => wrapWordsInTextNodes(el as Element));
-
         const ctx = gsap.context(() => {
-            if (headerRef.current) {
-                gsap.from(badgeRef.current, {
-                    y: 40,
-                    opacity: 0,
-                    duration: 0.8,
-                    ease: "power3.out",
-                    scrollTrigger: { trigger: headerRef.current, start: "top 80%" },
-                });
-
-                if (badgeRef.current) {
-                    gsap.to(badgeRef.current.querySelectorAll(".word-span"), {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.6,
-                        ease: "power2.out",
-                        delay: 0.2,
-                        stagger: { amount: 0.6 },
-                        scrollTrigger: { trigger: headerRef.current, start: "top 80%" },
-                    });
-                }
-
-                if (leftTextRef.current) {
-                    gsap.to(leftTextRef.current.querySelectorAll(".word-span"), {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.8,
-                        ease: "power2.out",
-                        stagger: { amount: 0.8 },
-                        scrollTrigger: { trigger: headerRef.current, start: "top 80%" },
-                    });
-                }
-
-                if (headingRef.current) {
-                    gsap.to(headingRef.current.querySelectorAll(".word-span"), {
-                        y: 0,
-                        opacity: 1,
-                        duration: 1,
-                        ease: "power3.out",
-                        stagger: { amount: 1.2 },
-                        scrollTrigger: { trigger: headerRef.current, start: "top 70%" },
-                    });
-                }
-            }
-
             if (timelineRef.current) {
                 gsap.from(timelineRef.current.querySelectorAll(".desktop-timeline-item"), {
                     y: 40,
@@ -171,36 +89,46 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                         <div className="absolute left-0 top-1/2 w-full h-px bg-border transform -translate-y-1/2"></div>
 
                         <div
-                            ref={badgeRef}
                             className="flex items-center gap-3 xl:gap-4 2xl:gap-5 w-full justify-start relative z-20"
                         >
                             <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-accent" />
-                            <span className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold bg-surface px-2 xl:px-3 2xl:px-4">
-                                Since 2016
-                            </span>
+                            <div className="bg-surface px-2 xl:px-3 2xl:px-4">
+                                <SplitTextReveal
+                                    text="Since 2022"
+                                    className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold"
+                                    as="span"
+                                    triggerOnScroll={true}
+                                />
+                            </div>
                         </div>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 2xl:gap-12 items-start">
-                        <div
-                            ref={leftTextRef}
-                            className="lg:col-span-4 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed"
-                        >
-                            <p>We design dreams, deliver solutions, build projects.</p>
+                        <div className="lg:col-span-4">
+                            <SplitTextReveal
+                                text="We install smart markets, deliver convenience, build connections."
+                                className="text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed"
+                                as="p"
+                                triggerOnScroll={true}
+                                stagger={0.015}
+                            />
                         </div>
 
                         <div className="lg:col-span-8">
-                            <h2
-                                ref={headingRef}
-                                className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-semibold leading-snug text-text"
-                            >
-                                <span className="text-accent font-semibold">
-                                    Great projects begin with great relationships
-                                </span>{" "}
-                                —both within our team and with our clients. What sets us apart is a
-                                company culture that thrives on collaboration and mutual respect,
-                                fostering connections that go beyond client–seller dynamics to create
-                                lasting bonds that enhance our work.
+                            <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-semibold leading-snug text-text">
+                                <SplitTextReveal
+                                    text="Great projects begin with great relationships"
+                                    className="text-accent font-semibold inline"
+                                    as="span"
+                                    triggerOnScroll={true}
+                                />{" "}
+                                <SplitTextReveal
+                                    text="—both within our team and with our clients. What sets us apart is a company culture that thrives on collaboration and mutual respect, fostering connections that go beyond client–seller dynamics to create lasting bonds that enhance our work."
+                                    className="text-text font-semibold inline"
+                                    as="span"
+                                    triggerOnScroll={true}
+                                    delay={0.15}
+                                />
                             </h2>
                         </div>
                     </div>

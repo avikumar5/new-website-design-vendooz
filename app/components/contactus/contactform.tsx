@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import disposableDomains from "disposable-email-domains";
+import SplitTextReveal from "../SplitTextReveal";
 
 interface ContactFormData {
   name: string;
@@ -509,9 +510,11 @@ const ContactForm: React.FC = () => {
           </div>
 
           <div className={`${currentStep === 1 ? "block" : "hidden"}`}>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
-              Let&apos;s get started with your contact information
-            </h2>
+            <SplitTextReveal
+              text="Let's get started with your contact information"
+              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16"
+              as="h2"
+            />
 
             <form className="space-y-6 xl:space-y-8 2xl:space-y-10 max-w-screen mx-auto">
               <div>
@@ -657,9 +660,11 @@ const ContactForm: React.FC = () => {
           </div>
 
           <div className={`${currentStep === 2 ? "block" : "hidden"}`}>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
-              Tell us about your project
-            </h2>
+            <SplitTextReveal
+              text="Tell us about your project"
+              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16"
+              as="h2"
+            />
 
             <form
               onSubmit={handleSubmit}
@@ -821,9 +826,11 @@ const ContactForm: React.FC = () => {
           </div>
 
           <div className={`${currentStep === 3 ? "block" : "hidden"}`}>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
-              Schedule your consultation
-            </h2>
+            <SplitTextReveal
+              text="Schedule your consultation"
+              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16"
+              as="h2"
+            />
 
             <div className="space-y-8 xl:space-y-10 2xl:space-y-12 max-w-screen mx-auto">
               <div className="text-center p-6 xl:p-8 2xl:p-10 border-2 border-dashed border-border rounded-lg xl:rounded-xl 2xl:rounded-2xl">
@@ -842,12 +849,17 @@ const ContactForm: React.FC = () => {
                     />
                   </svg>
                 </div>
-                <h3 className="text-xl xl:text-2xl 2xl:text-3xl font-medium text-text mb-2 xl:mb-3 2xl:mb-4">
-                  Thank You!
-                </h3>
-                <p className="text-base xl:text-lg 2xl:text-xl text-text-muted mb-6 xl:mb-7 2xl:mb-8">
-                  Your project details have been submitted successfully.
-                </p>
+                <SplitTextReveal
+                  text="Thank You!"
+                  className="text-xl xl:text-2xl 2xl:text-3xl font-medium text-text mb-2 xl:mb-3 2xl:mb-4"
+                  as="h3"
+                />
+                <SplitTextReveal
+                  text="Your project details have been submitted successfully."
+                  className="text-base xl:text-lg 2xl:text-xl text-text-muted mb-6 xl:mb-7 2xl:mb-8"
+                  as="p"
+                  stagger={0.015}
+                />
 
                 <div className="space-y-4 flex justify-center">
                   <button

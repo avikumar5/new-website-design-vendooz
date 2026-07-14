@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SplitTextReveal from "../SplitTextReveal";
 
 // Register GSAP plugins
 if (typeof window !== 'undefined') {
@@ -10,44 +11,11 @@ if (typeof window !== 'undefined') {
 }
 
 export default function ServicesCTASection() {
-  const leftTitleRef = useRef<HTMLHeadingElement>(null);
-  const leftTextRef = useRef<HTMLParagraphElement>(null);
   const leftCtaRef = useRef<HTMLAnchorElement>(null);
-  const rightTitleRef = useRef<HTMLHeadingElement>(null);
-  const rightTextRef = useRef<HTMLParagraphElement>(null);
   const rightCtaRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    // Left section animations
-    if (leftTitleRef.current) {
-      gsap.from(leftTitleRef.current, {
-        y: 80,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: leftTitleRef.current,
-          start: "top 85%",
-          toggleActions: "play none none none"
-        }
-      });
-    }
-
-    if (leftTextRef.current) {
-      gsap.from(leftTextRef.current, {
-        y: 60,
-        opacity: 0,
-        duration: 0.8,
-        delay: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: leftTextRef.current,
-          start: "top 85%",
-          toggleActions: "play none none none"
-        }
-      });
-    }
-
+    // Left CTA animation
     if (leftCtaRef.current) {
       gsap.from(leftCtaRef.current, {
         y: 40,
@@ -63,36 +31,7 @@ export default function ServicesCTASection() {
       });
     }
 
-    // Right section animations
-    if (rightTitleRef.current) {
-      gsap.from(rightTitleRef.current, {
-        y: 80,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: rightTitleRef.current,
-          start: "top 85%",
-          toggleActions: "play none none none"
-        }
-      });
-    }
-
-    if (rightTextRef.current) {
-      gsap.from(rightTextRef.current, {
-        y: 60,
-        opacity: 0,
-        duration: 0.8,
-        delay: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: rightTextRef.current,
-          start: "top 85%",
-          toggleActions: "play none none none"
-        }
-      });
-    }
-
+    // Right CTA animation
     if (rightCtaRef.current) {
       gsap.from(rightCtaRef.current, {
         y: 40,
@@ -113,18 +52,19 @@ export default function ServicesCTASection() {
     <section className="w-full flex flex-col md:flex-row">
       {/* Left Section */}
       <div className="w-full md:w-1/2 bg-primary text-white flex flex-col items-start justify-center p-12 2xl:p-16 3xl:p-24 gap-6 2xl:gap-8 3xl:gap-12">
-        <h2
-          ref={leftTitleRef}
+        <SplitTextReveal
+          text="Explore our services"
           className="text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl 4xl:text-8xl font-bold"
-        >
-          Explore our services
-        </h2>
-        <p
-          ref={leftTextRef}
+          as="h2"
+          triggerOnScroll={true}
+        />
+        <SplitTextReveal
+          text="Explore the full range of smart retail and automated vending services."
           className="text-base md:text-lg 2xl:text-xl 3xl:text-2xl 4xl:text-3xl max-w-screen-lg"
-        >
-          Explore the full range of services that turn visions into reality.
-        </p>
+          as="p"
+          triggerOnScroll={true}
+          delay={0.1}
+        />
         <div className="col-span-4 flex justify-end">
           <Link
             ref={leftCtaRef}
@@ -161,18 +101,19 @@ export default function ServicesCTASection() {
 
       {/* Right Section */}
       <div className="w-full md:w-1/2 bg-secondary text-bg flex flex-col items-start justify-center p-12 2xl:p-16 3xl:p-24 gap-6 2xl:gap-8 3xl:gap-12">
-        <h2
-          ref={rightTitleRef}
+        <SplitTextReveal
+          text="Ready to start?"
           className="text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl 4xl:text-8xl font-bold"
-        >
-          Ready to start?
-        </h2>
-        <p
-          ref={rightTextRef}
+          as="h2"
+          triggerOnScroll={true}
+        />
+        <SplitTextReveal
+          text="Let's work together to design and build the ultimate smart market for your space."
           className="text-base md:text-lg 2xl:text-xl 3xl:text-2xl 4xl:text-3xl max-w-screen"
-        >
-          Let's work together to design and build something truly remarkable.
-        </p>
+          as="p"
+          triggerOnScroll={true}
+          delay={0.1}
+        />
         <Link
           ref={rightCtaRef}
           href="/contact"

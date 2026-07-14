@@ -129,7 +129,7 @@ export default function ContactSection() {
     return (
         <section
             ref={sectionRef}
-            className="relative w-full bg-surface py-16 md:py-20 xl:py-24 2xl:py-32 overflow-hidden"
+            className="relative w-full bg-secondary py-16 md:py-20 xl:py-24 2xl:py-32 overflow-hidden"
         >
             {/* Background overlay */}
             <div
@@ -141,7 +141,7 @@ export default function ContactSection() {
             {/* Content */}
             <div className="relative z-10 max-w-screen mx-auto px-6 md:px-8 xl:px-12 2xl:px-16 flex flex-col md:flex-row items-center justify-between gap-8 xl:gap-12 2xl:gap-16">
                 {/* Left heading */}
-                <h2 className="text-white text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-semibold leading-tight max-w-2xl xl:max-w-3xl 2xl:max-w-4xl">
+                <h2 className="text-bg text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-semibold leading-tight max-w-2xl xl:max-w-3xl 2xl:max-w-4xl">
                     Ready to elevate your <br />
                     space with smart vending?
                 </h2>

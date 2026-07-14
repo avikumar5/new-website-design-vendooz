@@ -5,23 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useTransitionContext } from "../TransitionProvider";
-
-// ✅ Utility for splitting text into spans
-function splitTextToSpans(text: string) {
-  return text.split("").map((char, i) => (
-    <span key={i} className="inline-block">
-      {char === " " ? "\u00A0" : char}
-    </span>
-  ));
-}
+import SplitTextReveal from "../SplitTextReveal";
 
 export default function HeroSection() {
   const { isTransitionComplete } = useTransitionContext();
   const bandsRef = useRef<(HTMLDivElement | null)[]>([]);
   const lineRefs = useRef<(HTMLDivElement | null)[]>([]);
   const bandsWrapperRef = useRef<HTMLDivElement>(null);
-  const bandContentRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const bandContentRef = useRef<HTMLDivElement>(null);
   const currentBgRef = useRef<HTMLDivElement>(null);
   const nextBgRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -36,10 +26,6 @@ export default function HeroSection() {
 
   const setLineRef = (index: number) => (el: HTMLDivElement | null) => {
     lineRefs.current[index] = el;
-  };
-
-  const setBandContentRef = (index: number) => (el: HTMLDivElement | null) => {
-    bandContentRefs.current[index] = el;
   };
 
   // Background slideshow animation with crossfade
@@ -146,26 +132,6 @@ export default function HeroSection() {
         );
       }
 
-      const allSpans = bandContentRefs.current
-        .filter((ref): ref is HTMLDivElement => ref !== null)
-        .flatMap((el) => Array.from(el.querySelectorAll("span") ?? []));
-
-      if (allSpans.length) {
-        tl.fromTo(
-          allSpans,
-          { y: "100%", opacity: 0 },
-          {
-            y: "0%",
-            opacity: 1,
-            duration: 0.6,
-            delay: 2,
-            stagger: { each: 0.01 },
-            ease: "power3.out",
-          },
-          0,
-        );
-      }
-
       if (validBandRefs.length > 0) {
         tl.to(validBandRefs, { x: (i) => exitDirs[i], duration: 1 }, 1.5);
       }
@@ -265,18 +231,32 @@ export default function HeroSection() {
             className="text-right"
             style={{ paddingLeft: "0px", paddingRight: "42vw" }}
           >
-            <span className="text-md lg:text-[1.4vw] font-light block">
-              {splitTextToSpans("Corporate Snack & Coffee Solutions")}
-            </span>
+            {isTransitionComplete ? (
+              <SplitTextReveal
+                text="Corporate Snack & Coffee Solutions"
+                className="text-md lg:text-[1.4vw] font-light block text-right"
+                as="span"
+                delay={0.8}
+                stagger={0.01}
+              />
+            ) : (
+              <span className="text-md lg:text-[1.4vw] font-light block opacity-0">Corporate Snack & Coffee Solutions</span>
+            )}
           </div>
 
           {/* Heading below */}
           <div className="lg:text-left">
-            <div ref={setBandContentRef(1)}>
-              <h2 className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[0.9] tracking-tight font-sans">
-                {splitTextToSpans("Smart Vending")}
-              </h2>
-            </div>
+            {isTransitionComplete ? (
+              <SplitTextReveal
+                text="Smart Vending"
+                className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[0.9] tracking-tight font-sans"
+                as="h2"
+                delay={1.2}
+                stagger={0.02}
+              />
+            ) : (
+              <h2 className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[0.9] tracking-tight font-sans opacity-0">Smart Vending</h2>
+            )}
           </div>
         </div>
 
@@ -290,18 +270,32 @@ export default function HeroSection() {
             className="text-left"
             style={{ paddingLeft: "34vw", paddingRight: "0px" }}
           >
-            <span className="text-md lg:text-[1.4vw] font-light block">
-              {splitTextToSpans("Custom Automated Retail Spaces")}
-            </span>
+            {isTransitionComplete ? (
+              <SplitTextReveal
+                text="Custom Automated Retail Spaces"
+                className="text-md lg:text-[1.4vw] font-light block text-left"
+                as="span"
+                delay={1}
+                stagger={0.01}
+              />
+            ) : (
+              <span className="text-md lg:text-[1.4vw] font-light block opacity-0">Custom Automated Retail Spaces</span>
+            )}
           </div>
 
           {/* Heading below */}
           <div className="lg:text-right">
-            <div ref={setBandContentRef(2)}>
-              <h2 className="text-[11vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[6.8vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight">
-                {splitTextToSpans("kiosks & markets")}
-              </h2>
-            </div>
+            {isTransitionComplete ? (
+              <SplitTextReveal
+                text="kiosks & markets"
+                className="text-[11vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[6.8vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight text-right lg:text-right"
+                as="h2"
+                delay={1.4}
+                stagger={0.02}
+              />
+            ) : (
+              <h2 className="text-[11vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[6.8vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight opacity-0 text-right">kiosks & markets</h2>
+            )}
           </div>
         </div>
 
@@ -312,18 +306,32 @@ export default function HeroSection() {
         >
           {/* Subtitle at the very top */}
           <div className=" lg:text-right">
-            <span className="text-md lg:text-[1.4vw] font-light block">
-              {splitTextToSpans("Hospitality & Campus Kiosks")}
-            </span>
+            {isTransitionComplete ? (
+              <SplitTextReveal
+                text="Hospitality & Campus Kiosks"
+                className="text-md lg:text-[1.4vw] font-light block text-right"
+                as="span"
+                delay={1.2}
+                stagger={0.01}
+              />
+            ) : (
+              <span className="text-md lg:text-[1.4vw] font-light block opacity-0">Hospitality & Campus Kiosks</span>
+            )}
           </div>
 
           {/* Heading below */}
           <div className="lg:text-left">
-            <div ref={setBandContentRef(3)}>
-              <h2 className="text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight">
-                {splitTextToSpans("for modern spaces")}
-              </h2>
-            </div>
+            {isTransitionComplete ? (
+              <SplitTextReveal
+                text="for modern spaces"
+                className="text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight text-left lg:text-left"
+                as="h2"
+                delay={1.6}
+                stagger={0.02}
+              />
+            ) : (
+              <h2 className="text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight opacity-0 text-left">for modern spaces</h2>
+            )}
           </div>
         </div>
       </div>

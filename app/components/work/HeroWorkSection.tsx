@@ -5,13 +5,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { gsap } from 'gsap';
-import { SplitText } from 'gsap/SplitText';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WorkPageData, getImageUrl, getPublishedWorkCards } from '../../lib/static_data';
+import SplitTextReveal from '../SplitTextReveal';
 
 // Register GSAP plugins
 if (typeof window !== 'undefined') {
-  gsap.registerPlugin(SplitText, ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger);
 }
 
 interface HeroWorkSectionProps {
@@ -21,8 +21,6 @@ interface HeroWorkSectionProps {
 export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
   const pathname = usePathname();
 
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const descriptionRef = useRef<HTMLHeadingElement>(null);
   const stat1Ref = useRef<HTMLDivElement>(null);
   const stat2Ref = useRef<HTMLDivElement>(null);
   const galleryRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -37,28 +35,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
 
   // GSAP Animations
   useEffect(() => {
-    if (!titleRef.current || !descriptionRef.current) return;
-
-    const splitTitle = new SplitText(titleRef.current, { type: "chars, words" });
-    const splitDescription = new SplitText(descriptionRef.current, { type: "words" });
-
     const tl = gsap.timeline();
-
-    tl.from(splitTitle.words, {
-      y: 100,
-      opacity: 0,
-      stagger: 0.05,
-      ease: "power2.out",
-      duration: 1.2
-    });
-
-    tl.from(splitDescription.words, {
-      y: 50,
-      opacity: 0,
-      stagger: 0.02,
-      ease: "power1.out",
-      duration: 1,
-    }, "-=0.8");
 
     if (stat1Ref.current && stat2Ref.current) {
       tl.from([stat1Ref.current, stat2Ref.current], {
@@ -67,7 +44,8 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
         stagger: 0.2,
         ease: "power1.out",
         duration: 0.8,
-      }, "-=0.5");
+        delay: 0.5,
+      });
     }
 
     gsap.set(ctaRefs.current, { y: -20, opacity: 0 });
@@ -141,11 +119,15 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
       {/* Hero Content */}
       <div className="relative z-10 container max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 flex-grow flex flex-col justify-center py-10">
         {/* Main Title */}
-        <h1
-          ref={titleRef}
-          className="text-[7vw] font-bold leading-none mb-20 2xl:mb-28 3xl:mb-36">
-          {data.h1}
-        </h1>
+        <SplitTextReveal
+          text={data.h1}
+          className="text-[7vw] font-bold leading-none mb-20 2xl:mb-28 3xl:mb-36"
+          as="h1"
+          delay={0}
+          duration={1.2}
+          stagger={0.02}
+          ease="power2.out"
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 2xl:gap-28 3xl:gap-36 items-start">
           {/* Left Column - Stats */}
@@ -166,12 +148,15 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
 
           {/* Right Column - Description */}
           <div>
-            <h2
-              ref={descriptionRef}
+            <SplitTextReveal
+              text={data.description}
               className="text-xl sm:text-2xl md:text-3xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl font-medium leading-snug text-text-muted mb-6 sm:mb-8 2xl:mb-10 3xl:mb-12"
-            >
-              {data.description}
-            </h2>
+              as="h2"
+              delay={0.4}
+              duration={1}
+              stagger={0.01}
+              ease="power1.out"
+            />
           </div>
         </div>
 

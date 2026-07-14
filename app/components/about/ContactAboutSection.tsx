@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SplitTextReveal from "../SplitTextReveal";
 
 // Register GSAP plugins
 if (typeof window !== 'undefined') {
@@ -10,44 +11,11 @@ if (typeof window !== 'undefined') {
 }
 
 export default function ContactCTASection() {
-    const leftTitleRef = useRef<HTMLHeadingElement>(null);
-    const leftTextRef = useRef<HTMLParagraphElement>(null);
     const leftCtaRef = useRef<HTMLAnchorElement>(null);
-    const rightTitleRef = useRef<HTMLHeadingElement>(null);
-    const rightTextRef = useRef<HTMLParagraphElement>(null);
     const rightCtaRef = useRef<HTMLAnchorElement>(null);
 
     useEffect(() => {
-        // Left section animations
-        if (leftTitleRef.current) {
-            gsap.from(leftTitleRef.current, {
-                y: 80,
-                opacity: 0,
-                duration: 0.8,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: leftTitleRef.current,
-                    start: "top 85%",
-                    toggleActions: "play none none none"
-                }
-            });
-        }
-
-        if (leftTextRef.current) {
-            gsap.from(leftTextRef.current, {
-                y: 60,
-                opacity: 0,
-                duration: 0.8,
-                delay: 0.1,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: leftTextRef.current,
-                    start: "top 85%",
-                    toggleActions: "play none none none"
-                }
-            });
-        }
-
+        // Left CTA animation
         if (leftCtaRef.current) {
             gsap.from(leftCtaRef.current, {
                 y: 40,
@@ -63,36 +31,7 @@ export default function ContactCTASection() {
             });
         }
 
-        // Right section animations
-        if (rightTitleRef.current) {
-            gsap.from(rightTitleRef.current, {
-                y: 80,
-                opacity: 0,
-                duration: 0.8,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: rightTitleRef.current,
-                    start: "top 85%",
-                    toggleActions: "play none none none"
-                }
-            });
-        }
-
-        if (rightTextRef.current) {
-            gsap.from(rightTextRef.current, {
-                y: 60,
-                opacity: 0,
-                duration: 0.8,
-                delay: 0.1,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: rightTextRef.current,
-                    start: "top 85%",
-                    toggleActions: "play none none none"
-                }
-            });
-        }
-
+        // Right CTA animation
         if (rightCtaRef.current) {
             gsap.from(rightCtaRef.current, {
                 y: 40,
@@ -113,19 +52,19 @@ export default function ContactCTASection() {
         <section className="w-full flex flex-col md:flex-row">
             {/* Left Section */}
             <div className="w-full md:w-1/2 bg-primary text-white flex flex-col items-start justify-center p-8 sm:p-12 xl:p-16 2xl:p-20 gap-6 xl:gap-8 2xl:gap-10">
-                <h2
-                    ref={leftTitleRef}
+                <SplitTextReveal
+                    text="See the work we do."
                     className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl font-bold"
-                >
-                    See the work we do.
-                </h2>
-                <p
-                    ref={leftTextRef}
+                    as="h2"
+                    triggerOnScroll={true}
+                />
+                <SplitTextReveal
+                    text="Explore the projects that showcase our commitment to the craft."
                     className="text-base md:text-lg xl:text-xl 2xl:text-2xl max-w-screen"
-                >
-                    Explore the projects that showcase our
-                    commitment to the craft.
-                </p>
+                    as="p"
+                    triggerOnScroll={true}
+                    delay={0.1}
+                />
                 <div className="col-span-4 flex justify-end">
                     <Link
                         ref={leftCtaRef}
@@ -163,18 +102,19 @@ export default function ContactCTASection() {
 
             {/* Right Section */}
             <div className="w-full md:w-1/2 bg-secondary text-gray-900 flex flex-col items-start justify-center p-8 sm:p-12 xl:p-16 2xl:p-20 gap-6 xl:gap-8 2xl:gap-10">
-                <h2
-                    ref={rightTitleRef}
+                <SplitTextReveal
+                    text="Let's make it exceptional."
                     className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl font-bold"
-                >
-                    Let&apos;s make it exceptional.
-                </h2>
-                <p
-                    ref={rightTextRef}
+                    as="h2"
+                    triggerOnScroll={true}
+                />
+                <SplitTextReveal
+                    text="Let's create something truly exceptional together."
                     className="text-base md:text-lg xl:text-xl 2xl:text-2xl max-w-screen"
-                >
-                    Let&apos;s create something truly exceptional together.
-                </p>
+                    as="p"
+                    triggerOnScroll={true}
+                    delay={0.1}
+                />
                 <Link
                     ref={rightCtaRef}
                     href="/contact"

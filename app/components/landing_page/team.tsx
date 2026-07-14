@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SplitTextReveal from "../SplitTextReveal";
 
 // Register ScrollTrigger (only on client)
 if (typeof window !== "undefined") {
@@ -12,63 +13,18 @@ if (typeof window !== "undefined") {
 
 export default function TeamSection() {
     const sectionRef = useRef<HTMLDivElement>(null);
-    const headingRef = useRef<HTMLHeadingElement>(null);
     const imageRef = useRef<HTMLImageElement>(null);
 
     useEffect(() => {
-        if (!sectionRef.current || !headingRef.current) return;
-
-        // Function to recursively process text nodes and preserve HTML structure
-        const wrapWordsInTextNodes = (element: Element) => {
-            const walker = document.createTreeWalker(
-                element,
-                NodeFilter.SHOW_TEXT,
-                null
-            );
-
-            const textNodes = [];
-            let node;
-            while (node = walker.nextNode()) {
-                if (node.nodeValue && node.nodeValue.trim()) {
-                    textNodes.push(node);
-                }
-            }
-
-            textNodes.forEach(textNode => {
-                const words = textNode.nodeValue ? textNode.nodeValue.split(/(\s+)/) : [];
-                const fragment = document.createDocumentFragment();
-
-                words.forEach(word => {
-                    if (word.trim()) {
-                        // Create span for actual words
-                        const span = document.createElement('span');
-                        span.className = 'word-span';
-                        span.style.display = 'inline';
-                        span.style.transform = 'translateY(40px)';
-                        span.style.opacity = '0';
-                        span.textContent = word;
-                        fragment.appendChild(span);
-                    } else {
-                        // Preserve spaces as text nodes
-                        fragment.appendChild(document.createTextNode(word));
-                    }
-                });
-
-                textNode?.parentNode?.replaceChild(fragment, textNode);
-            });
-        };
-
-        // Wrap words while preserving HTML structure
-        wrapWordsInTextNodes(headingRef.current);
+        if (!sectionRef.current) return;
 
         const ctx = gsap.context(() => {
-            // Animate left content
+            // Animate left content container
             gsap.from(".team-left", {
                 x: -80,
                 opacity: 0,
                 duration: 1,
                 delay: 0.2,
-                stagger: 0.4,
                 ease: "power3.out",
                 scrollTrigger: {
                     trigger: sectionRef.current,
@@ -89,33 +45,13 @@ export default function TeamSection() {
                 },
             });
 
-            // Animate each word of heading with smoother stagger
-            if (headingRef.current) {
-                gsap.to(headingRef.current.querySelectorAll(".word-span"), {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.8,
-                    ease: "power2.out",
-                    delay: 0.5,
-                    stagger: {
-                        amount: 1.5, // Total time to stagger all words
-                        from: "start",
-                        ease: "power2.out"
-                    },
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: "top 70%",
-                    },
-                });
-            }
-
             // Animate image shrinking from larger size
             if (imageRef.current) {
                 gsap.from(imageRef.current, {
-                    scale: 2,        // Start at 130% size
+                    scale: 2,        // Start at 200% size
                     opacity: 0,        // Fade in
                     duration: 1.2,
-                    delay: 0.5,          // 1 second delay
+                    delay: 0.5,          // delay
                     ease: "power2.out",
                     scrollTrigger: {
                         trigger: imageRef.current,
@@ -157,17 +93,39 @@ export default function TeamSection() {
                         <div className="lg:col-span-8 team-left">
                             <div className="relative flex items-center gap-3 xl:gap-4 2xl:gap-5 mb-8 sm:mb-10 lg:mb-12 xl:mb-14 2xl:mb-16">
                                 <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-primary"></div>
-                                <span className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold">Our Team</span>
+                                <SplitTextReveal
+                                    text="Our Team"
+                                    className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold"
+                                    as="span"
+                                    triggerOnScroll={true}
+                                />
                                 <div className="absolute left-32 sm:left-40 lg:left-60 xl:left-72 2xl:left-80 top-1/2 -translate-y-1/2 w-screen h-px bg-border -z-10"></div>
                             </div>
 
-                            <h2
-                                ref={headingRef}
-                                className="team-heading text-2xl sm:text-3xl lg:text-[2.5rem] xl:text-5xl 2xl:text-6xl font-semibold leading-tight text-text mb-8 xl:mb-10 2xl:mb-12"
-                            >
-                                <span className="inline-block">
-                                    Since 2022, VENDOOZ has brought together a dynamic team of<span className="text-primary"> logistics coordinators and field technicians</span> who keep automated retail runs running flawlessly.
-                                </span>
+                            <h2 className="team-heading text-2xl sm:text-3xl lg:text-[2.5rem] xl:text-5xl 2xl:text-6xl font-semibold leading-tight text-text mb-8 xl:mb-10 2xl:mb-12">
+                                <SplitTextReveal
+                                    text="Since 2022, VENDOOZ has brought together a dynamic team of "
+                                    as="span"
+                                    className="inline"
+                                    triggerOnScroll={true}
+                                    stagger={0.01}
+                                />
+                                <SplitTextReveal
+                                    text="logistics coordinators and field technicians"
+                                    as="span"
+                                    className="text-primary inline"
+                                    triggerOnScroll={true}
+                                    stagger={0.01}
+                                    delay={0.5}
+                                />
+                                <SplitTextReveal
+                                    text=" who keep automated retail runs running flawlessly."
+                                    as="span"
+                                    className="inline"
+                                    triggerOnScroll={true}
+                                    stagger={0.01}
+                                    delay={0.9}
+                                />
                             </h2>
                         </div>
 

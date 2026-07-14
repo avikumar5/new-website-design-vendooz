@@ -4,14 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { gsap } from 'gsap';
-import { SplitText } from 'gsap/SplitText';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AboutPageData, getImageUrl } from '../../lib/static_data';
-
-// Register GSAP plugins
-if (typeof window !== 'undefined') {
-    gsap.registerPlugin(SplitText, ScrollTrigger);
-}
+import SplitTextReveal from '../SplitTextReveal';
 
 interface HeroAboutSectionProps {
     data: AboutPageData;
@@ -19,25 +13,10 @@ interface HeroAboutSectionProps {
 
 export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
     const pathname = usePathname();
-    const titleRef = useRef<HTMLHeadingElement>(null);
     const ctaRefs = useRef<(HTMLLinkElement | null)[]>([]);
     const imgRef = useRef<HTMLImageElement>(null);
 
     useEffect(() => {
-        if (!titleRef.current) return;
-
-        const splitTitle = new SplitText(titleRef.current, { type: "chars, words" });
-
-        // Animate hero text coming up from bottom on page load
-        gsap.from(splitTitle.chars, {
-            y: 100,
-            opacity: 0,
-            stagger: 0.02,
-            ease: "power3.out",
-            duration: 0.8,
-            delay: 0.2
-        });
-
         // Animate image scaling from center on page load
         if (imgRef.current) {
             gsap.from(imgRef.current, {
@@ -51,11 +30,6 @@ export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
         }
 
         gsap.set(ctaRefs.current, { y: -20, opacity: 0 });
-
-        // Cleanup function
-        return () => {
-            splitTitle.revert();
-        };
     }, []);
 
     const links = [
@@ -78,11 +52,15 @@ export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
             {/* Hero Content */}
             <div className="relative z-10 flex flex-col">
                 <div className="px-14 max-w-screen mx-auto w-full overflow-hidden">
-                    <h1
-                        ref={titleRef}
-                        className="text-[8vw] font-bold leading-none mb-8 lg:mb-12">
-                        {data.hero_h1}
-                    </h1>
+                    <SplitTextReveal
+                        text={data.hero_h1}
+                        className="text-[8vw] font-bold leading-none mb-8 lg:mb-12"
+                        as="h1"
+                        delay={0.2}
+                        duration={0.8}
+                        stagger={0.02}
+                        ease="power3.out"
+                    />
                 </div>
 
                 <div className="w-full relative overflow-hidden">

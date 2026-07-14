@@ -5,6 +5,7 @@ import gsap from "gsap";
 import Image from "next/image";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EmployeeType, getImageUrl, getPublishedEmployees } from '../../lib/static_data';
+import SplitTextReveal from "../SplitTextReveal";
 
 // Register ScrollTrigger (only on client)
 if (typeof window !== "undefined") {
@@ -18,10 +19,6 @@ interface TeamSectionProps {
 
 export default function TeamSection({ teamDescription, employees }: TeamSectionProps) {
     const aboutSectionRef = useRef<HTMLDivElement>(null);
-    const servicesSectionRef = useRef<HTMLDivElement>(null);
-    const aboutHeadingRef = useRef<HTMLHeadingElement>(null);
-    const aboutBadgeRef = useRef<HTMLDivElement>(null);
-    const servicesBadgeRef = useRef<HTMLDivElement>(null);
 
     // State for managing popup
     const [selectedMember, setSelectedMember] = useState<number | null>(null);
@@ -35,49 +32,6 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
         description: emp.description
     }));
 
-    // Function to recursively process text nodes and preserve HTML structure
-    const wrapWordsInTextNodes = (element: Element) => {
-        const walker = document.createTreeWalker(
-            element,
-            NodeFilter.SHOW_TEXT,
-            null
-        );
-
-        const textNodes = [];
-        let node: Node | null = walker.nextNode();
-        while (node) {
-            if (node.nodeValue && node.nodeValue.trim()) {
-                textNodes.push(node);
-            }
-            node = walker.nextNode();
-        }
-
-        textNodes.forEach(textNode => {
-            if (textNode.nodeValue !== null) {
-                const words = textNode.nodeValue.split(/(\s+)/);
-                const fragment = document.createDocumentFragment();
-
-                words.forEach(word => {
-                    if (word.trim()) {
-                        // Create span for actual words
-                        const span = document.createElement('span');
-                        span.className = 'word-span';
-                        span.style.display = 'inline';
-                        span.style.transform = 'translateY(40px)';
-                        span.style.opacity = '0';
-                        span.textContent = word;
-                        fragment.appendChild(span);
-                    } else {
-                        // Preserve spaces as text nodes
-                        fragment.appendChild(document.createTextNode(word));
-                    }
-                });
-
-                textNode.parentNode && textNode.parentNode.replaceChild(fragment, textNode);
-            }
-        });
-    };
-
     const handleMemberClick = (memberId: number) => {
         setSelectedMember(memberId);
     };
@@ -87,98 +41,19 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
     };
 
     useEffect(() => {
-        // Wrap words in all text elements
-        const elementsToAnimate = [
-            aboutHeadingRef.current,
-            aboutBadgeRef.current?.querySelector('span'),
-            servicesBadgeRef.current?.querySelector('span'),
-        ].filter(Boolean);
-
-        elementsToAnimate.forEach(element => {
-            if (element) wrapWordsInTextNodes(element);
-        });
-
         const ctx = gsap.context(() => {
             // About Section Animations
             if (aboutSectionRef.current) {
-                // Animate badge
-                gsap.from(aboutBadgeRef.current, {
-                    y: 50,
-                    opacity: 0,
-                    duration: 0.8,
-                    delay: 0.2,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: aboutSectionRef.current,
-                        start: "top 80%",
-                    },
-                });
-
-                // Animate badge text words
-                if (aboutBadgeRef.current) {
-                    gsap.to(aboutBadgeRef.current.querySelectorAll(".word-span"), {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.6,
-                        ease: "power2.out",
-                        delay: 0.4,
-                        stagger: {
-                            amount: 0.8,
-                            from: "start",
-                        },
-                        scrollTrigger: {
-                            trigger: aboutSectionRef.current,
-                            start: "top 80%",
-                        },
-                    });
-                }
-                // Animate main heading words
-                if (aboutHeadingRef.current) {
-                    gsap.to(aboutHeadingRef.current.querySelectorAll(".word-span"), {
-                        y: 80,
-                        scale: 0,
-                        opacity: 1,
-                        duration: 1,
-                        ease: "power3.out",
-                        delay: 0.6,
-                        stagger: {
-                            amount: 2,
-                            from: "start",
-                            ease: "power2.out"
-                        },
-                        scrollTrigger: {
-                            trigger: aboutSectionRef.current,
-                            start: "top 70%",
-                        },
-                    });
-                }
-
                 // Animate CTA button
                 gsap.from(".about-cta", {
                     y: 80,
                     opacity: 0,
                     duration: 1,
                     ease: "power3.out",
-                    delay: 1.5,
+                    delay: 0.8,
                     scrollTrigger: {
                         trigger: aboutSectionRef.current,
                         start: "top 70%",
-                    },
-                });
-            }
-
-            // Services Section Animations
-            if (servicesSectionRef.current) {
-                // Animate services badge
-                gsap.from(servicesBadgeRef.current, {
-                    y: 50,
-                    opacity: 0,
-                    duration: 0.8,
-                    delay: 0.2,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: servicesSectionRef.current,
-                        start: "top 80%",
                     },
                 });
             }
@@ -199,19 +74,24 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                         {/* Left Content */}
                         <div className="lg:col-span-8">
                             {/* Badge */}
-                            <div ref={aboutBadgeRef} className="relative flex items-center gap-3 xl:gap-4 2xl:gap-5 mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
+                            <div className="relative flex items-center gap-3 xl:gap-4 2xl:gap-5 mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
                                 <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-primary" />
-                                <span className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-secondary font-bold">
-                                    The team
-                                </span>
+                                <SplitTextReveal
+                                    text="The team"
+                                    className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-secondary font-bold"
+                                    as="span"
+                                    triggerOnScroll={true}
+                                />
                                 <div className="hidden sm:block absolute left-60 xl:left-72 2xl:left-80 top-1/2 -translate-y-1/2 w-screen h-px bg-gray-200/90 -z-10"></div>
                             </div>
 
                             {/* Heading - Dynamic from CMS */}
-                            <h2
-                                ref={aboutHeadingRef}
+                            <SplitTextReveal
+                                text={teamDescription}
                                 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] xl:text-5xl 2xl:text-6xl font-semibold leading-snug sm:leading-tight text-secondary mb-6 sm:mb-8 xl:mb-10 2xl:mb-12"
-                                dangerouslySetInnerHTML={{ __html: teamDescription }}
+                                as="h2"
+                                triggerOnScroll={true}
+                                stagger={0.01}
                             />
                         </div>
                         <div className="lg:col-span-4 flex justify-end mt-6 lg:mt-0">

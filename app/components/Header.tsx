@@ -6,6 +6,7 @@ import { VscClose } from 'react-icons/vsc';
 import Image from 'next/image';
 import { FaInstagram, FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import gsap from 'gsap';
+import { usePathname } from 'next/navigation';
 
 interface Address {
     address: string;
@@ -28,6 +29,14 @@ interface FooterContent {
 }
 
 export default function Header() {
+    const pathname = usePathname();
+    const menuLinks = [
+        { href: "/", label: "Home" },
+        { href: "/services", label: "Services" },
+        { href: "/work", label: "Work" },
+        { href: "/about", label: "About" },
+        { href: "/contact", label: "Contact" },
+    ];
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isHeaderVisible, setIsHeaderVisible] = useState(true);
     const [footerContent, setFooterContent] = useState<FooterContent | null>({
@@ -276,14 +285,22 @@ export default function Header() {
 
                     {/* Right Side: Navigation */}
                     <div className="flex flex-col justify-center items-start md:justify-start pt-0 md:pt-10 space-y-8 text-5xl 2xl:text-6xl 3xl:text-7xl 4xl:text-8xl font-bold text-secondary h-full">
-                        <Link href="/" onClick={toggleMenu} className="menu-nav-link">Home</Link>
-                        <Link href="/services" onClick={toggleMenu} className="menu-nav-link flex items-center gap-3 2xl:gap-4 3xl:gap-5">
-                            <span className="w-3 h-3 2xl:w-4 2xl:h-4 3xl:w-5 3xl:h-5 bg-yellow-400 rounded-full"></span>
-                            Services
-                        </Link>
-                        <Link href="/work" onClick={toggleMenu} className="menu-nav-link">Work</Link>
-                        <Link href="/about" onClick={toggleMenu} className="menu-nav-link">About</Link>
-                        <Link href="/contact" onClick={toggleMenu} className="menu-nav-link">Contact</Link>
+                        {menuLinks.map((link) => {
+                            const isActive = pathname === link.href;
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={toggleMenu}
+                                    className="menu-nav-link flex items-center gap-3 2xl:gap-4 3xl:gap-5"
+                                >
+                                    {isActive && (
+                                        <span className="w-3 h-3 2xl:w-4 2xl:h-4 3xl:w-5 3xl:h-5 bg-yellow-400 rounded-full" />
+                                    )}
+                                    <span>{link.label}</span>
+                                </Link>
+                            );
+                        })}
                     </div>
                 </div>
             </div>
