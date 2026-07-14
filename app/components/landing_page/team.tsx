@@ -166,7 +166,7 @@ export default function TeamSection() {
                                 className="team-heading text-2xl sm:text-3xl lg:text-[2.5rem] xl:text-5xl 2xl:text-6xl font-semibold leading-tight text-text mb-8 xl:mb-10 2xl:mb-12"
                             >
                                 <span className="inline-block">
-                                    Since 2016, VIHANTECHNO has brought together a dynamic team of<span className="text-primary"> young and ambitious architects and engineers</span>  who approach projects from a unique perspective.
+                                    Since 2022, VENDOOZ has brought together a dynamic team of<span className="text-primary"> logistics coordinators and field technicians</span> who keep automated retail runs running flawlessly.
                                 </span>
                             </h2>
                         </div>

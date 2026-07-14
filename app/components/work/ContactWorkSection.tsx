@@ -112,7 +112,7 @@ export default function ServicesCTASection() {
   return (
     <section className="w-full flex flex-col md:flex-row">
       {/* Left Section */}
-      <div className="w-full md:w-1/2 bg-surface text-white flex flex-col items-start justify-center p-12 2xl:p-16 3xl:p-24 gap-6 2xl:gap-8 3xl:gap-12">
+      <div className="w-full md:w-1/2 bg-primary text-white flex flex-col items-start justify-center p-12 2xl:p-16 3xl:p-24 gap-6 2xl:gap-8 3xl:gap-12">
         <h2
           ref={leftTitleRef}
           className="text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl 4xl:text-8xl font-bold"
@@ -158,9 +158,9 @@ export default function ServicesCTASection() {
           </Link>
         </div>
       </div>
- 
+
       {/* Right Section */}
-      <div className="w-full md:w-1/2 bg-accent text-bg flex flex-col items-start justify-center p-12 2xl:p-16 3xl:p-24 gap-6 2xl:gap-8 3xl:gap-12">
+      <div className="w-full md:w-1/2 bg-secondary text-bg flex flex-col items-start justify-center p-12 2xl:p-16 3xl:p-24 gap-6 2xl:gap-8 3xl:gap-12">
         <h2
           ref={rightTitleRef}
           className="text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl 4xl:text-8xl font-bold"
@@ -184,7 +184,7 @@ export default function ServicesCTASection() {
               Work With Us
             </span>
           </span>
- 
+
           {/* Circle with growing dot */}
           <div className="relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 2xl:w-12 2xl:h-12 3xl:w-14 3xl:h-14 rounded-full bg-primary  overflow-hidden">
             <svg

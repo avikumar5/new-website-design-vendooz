@@ -80,8 +80,8 @@ const Projects = () => {
                 <div className="lg:col-span-2">
                     <div className="relative overflow-hidden">
                         <Image
-                            src="/placeholder.jfif"
-                            alt="Modern residential building with white facade and landscaped garden"
+                            src="/Professional.avif"
+                            alt="Cashless Smart Vending machines installation"
                             className="project-image object-cover w-full h-auto"
                             width={1200}
                             height={600}
@@ -94,12 +94,12 @@ const Projects = () => {
                 <div className="space-y-6 xl:space-y-8 2xl:space-y-10">
                     <div>
                         <h2 className="text-lg sm:text-xl xl:text-2xl 2xl:text-3xl font-light mb-4 xl:mb-5 2xl:mb-6">
-                            744.Athougia
+                            Metro Station Cashless Setup
                         </h2>
                         <div className="space-y-1 xl:space-y-2 text-gray-400 text-sm sm:text-base xl:text-lg 2xl:text-xl">
-                            <p>Residential</p>
+                            <p>Transportation Hub</p>
                             <p>2024</p>
-                            <p>Cascais</p>
+                            <p>Central Hub</p>
                         </div>
                     </div>
 

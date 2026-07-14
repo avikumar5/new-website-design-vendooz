@@ -112,7 +112,7 @@ export default function ContactCTASection() {
     return (
         <section className="w-full flex flex-col md:flex-row">
             {/* Left Section */}
-            <div className="w-full md:w-1/2 bg-[#FAFAE4] text-white flex flex-col items-start justify-center p-8 sm:p-12 xl:p-16 2xl:p-20 gap-6 xl:gap-8 2xl:gap-10">
+            <div className="w-full md:w-1/2 bg-primary text-white flex flex-col items-start justify-center p-8 sm:p-12 xl:p-16 2xl:p-20 gap-6 xl:gap-8 2xl:gap-10">
                 <h2
                     ref={leftTitleRef}
                     className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl font-bold"
@@ -140,7 +140,7 @@ export default function ContactCTASection() {
                         </span>
 
                         {/* Circle with growing dot */}
-                        <div className="relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 2xl:w-14 2xl:h-14 rounded-full bg-[#B13053] overflow-hidden">
+                        <div className="relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 2xl:w-14 2xl:h-14 rounded-full bg-primary overflow-hidden">
 
                             <svg
                                 className="absolute left-1/2 -translate-x-1/2 opacity-100 group-hover:opacity-0 transition-all duration-300 w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7"
@@ -162,7 +162,7 @@ export default function ContactCTASection() {
             </div>
 
             {/* Right Section */}
-            <div className="w-full md:w-1/2 bg-[#f5b800] text-gray-900 flex flex-col items-start justify-center p-8 sm:p-12 xl:p-16 2xl:p-20 gap-6 xl:gap-8 2xl:gap-10">
+            <div className="w-full md:w-1/2 bg-secondary text-gray-900 flex flex-col items-start justify-center p-8 sm:p-12 xl:p-16 2xl:p-20 gap-6 xl:gap-8 2xl:gap-10">
                 <h2
                     ref={rightTitleRef}
                     className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl font-bold"
@@ -188,7 +188,7 @@ export default function ContactCTASection() {
                     </span>
 
                     {/* Circle with growing dot */}
-                    <div className="relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 2xl:w-14 2xl:h-14 rounded-full bg-[#B13053] overflow-hidden">
+                    <div className="relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 2xl:w-14 2xl:h-14 rounded-full bg-primary overflow-hidden">
 
                         <svg
                             className="absolute left-1/2 -translate-x-1/2 opacity-100 group-hover:opacity-0 transition-all duration-300 w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7"

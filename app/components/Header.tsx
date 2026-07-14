@@ -29,9 +29,21 @@ interface FooterContent {
 
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isHeaderVisible, setIsHeaderVisible] = useState(false);
-    const [footerContent, setFooterContent] = useState<FooterContent | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+    const [footerContent, setFooterContent] = useState<FooterContent | null>({
+        phone_number: "+91 99999 99999",
+        email: "contact@vendooz.com",
+        addresses: [
+            { label: "Corporate Office", address: "Vihan Techno Park, Sec 62, Noida, UP, India" }
+        ],
+        social_links: {
+            instagram: "https://instagram.com/vendooz",
+            facebook: "https://facebook.com/vendooz",
+            linkedin: "https://linkedin.com/company/vendooz"
+        },
+        isActive: true
+    });
+    const [loading, setLoading] = useState(false);
     const lastScrollY = useRef(0);
 
     const handleScroll = () => {
@@ -55,27 +67,6 @@ export default function Header() {
             window.removeEventListener('scroll', handleScroll);
         };
     }, [isMenuOpen]);
-
-    // Fetch footer content from API
-    useEffect(() => {
-        const fetchFooterContent = async () => {
-            try {
-                const apiUrl = process.env.NEXT_PUBLIC_PAYLOAD_API_URL || 'http://localhost:3000';
-                const response = await fetch(`${apiUrl}/api/footer-content?where[isActive][equals]=true&limit=1`);
-                const data = await response.json();
-
-                if (data.docs && data.docs.length > 0) {
-                    setFooterContent(data.docs[0]);
-                }
-            } catch (error) {
-                console.error('Error fetching footer content:', error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchFooterContent();
-    }, []);
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
@@ -134,8 +125,10 @@ export default function Header() {
         <>
             {/* Main Header */}
             <header
-                className={`fixed top-0 left-0 right-0 z-50 flex items-center border-b border-gray-700 justify-between px-6 2xl:px-8 3xl:px-12 py-4 2xl:py-5 3xl:py-6 bg-surface text-secondary transition-transform duration-500 ease-in-out ${isMenuOpen ? 'translate-y-0' : (isHeaderVisible ? 'translate-y-0' : '-translate-y-full')
-                    }`}
+                className="fixed top-0 left-0 right-0 z-50 flex items-center border-b border-gray-700 justify-between px-6 2xl:px-8 3xl:px-12 py-4 2xl:py-5 3xl:py-6 bg-[#1A1A1A] text-secondary transition-transform duration-500 ease-in-out"
+                style={{
+                    transform: (isMenuOpen || isHeaderVisible) ? 'translateY(0)' : 'translateY(-100%)',
+                }}
             >
                 {/* Logo */}
                 <Link href="/" className="flex flex-col items-start">
@@ -201,9 +194,12 @@ export default function Header() {
 
             {/* Full-Screen Menu Overlay */}
             <div
-                className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-700 ease-in-out bg-surface ${isMenuOpen ? 'translate-y-0' : '-translate-y-full'
-                    }`}
-                style={{ height: '100vh' }}
+                className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-700 ease-in-out bg-[#1A1A1A] ${isMenuOpen ? 'overflow-y-auto' : 'overflow-hidden'}`}
+                style={{ 
+                    height: '100vh',
+                    transform: isMenuOpen ? 'translateY(0)' : 'translateY(-100%)',
+                    pointerEvents: isMenuOpen ? 'auto' : 'none'
+                }}
             >
                 {/* Close Button - Removed since it's now in the header */}
 
@@ -212,7 +208,7 @@ export default function Header() {
                     {/* Vertical Divider Line */}
                     <div className="absolute top-0 bottom-0 left-1/2 w-px bg-gray-700 hidden md:block"></div>
                     {/* Left Side: Contact Info */}
-                    <div className="flex flex-col justify-start pt-10 text-gray-300">
+                    <div className="hidden md:flex flex-col justify-start pt-10 text-gray-300">
                         {!loading && footerContent ? (
                             <>
                                 <div>
@@ -279,7 +275,7 @@ export default function Header() {
                     </div>
 
                     {/* Right Side: Navigation */}
-                    <div className="flex flex-col justify-start items-start pt-10 space-y-8 text-5xl 2xl:text-6xl 3xl:text-7xl 4xl:text-8xl font-bold text-secondary">
+                    <div className="flex flex-col justify-center items-start md:justify-start pt-0 md:pt-10 space-y-8 text-5xl 2xl:text-6xl 3xl:text-7xl 4xl:text-8xl font-bold text-secondary h-full">
                         <Link href="/" onClick={toggleMenu} className="menu-nav-link">Home</Link>
                         <Link href="/services" onClick={toggleMenu} className="menu-nav-link flex items-center gap-3 2xl:gap-4 3xl:gap-5">
                             <span className="w-3 h-3 2xl:w-4 2xl:h-4 3xl:w-5 3xl:h-5 bg-yellow-400 rounded-full"></span>

@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { WorkPageData, getImageUrl, getPublishedWorkCards } from '../../lib/work_payload';
+import { WorkPageData, getImageUrl, getPublishedWorkCards } from '../../lib/static_data';
 
 // Register GSAP plugins
 if (typeof window !== 'undefined') {

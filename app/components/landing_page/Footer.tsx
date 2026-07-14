@@ -34,8 +34,20 @@ export default function Footer() {
     const footerRef = useRef<HTMLDivElement>(null);
     const verticalLineRef = useRef<HTMLDivElement>(null);
     const horizontalLineRef = useRef<HTMLDivElement>(null);
-    const [footerContent, setFooterContent] = useState<FooterContent | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [footerContent, setFooterContent] = useState<FooterContent | null>({
+        phone_number: "+91 99999 99999",
+        email: "contact@vendooz.com",
+        addresses: [
+            { label: "Corporate Office", address: "Vihan Techno Park, Sec 62, Noida, UP, India" }
+        ],
+        social_links: {
+            instagram: "https://instagram.com/vendooz",
+            facebook: "https://facebook.com/vendooz",
+            linkedin: "https://linkedin.com/company/vendooz"
+        },
+        isActive: true
+    });
+    const [loading, setLoading] = useState(false);
 
     const navLinks = [
         { label: "Home", href: "/" },
@@ -44,27 +56,6 @@ export default function Footer() {
         { label: "About", href: "/about" },
         { label: "Contact", href: "/contact" },
     ];
-
-    // Fetch footer content from API
-    useEffect(() => {
-        const fetchFooterContent = async () => {
-            try {
-                const apiUrl = process.env.NEXT_PUBLIC_PAYLOAD_API_URL || 'http://localhost:3000';
-                const response = await fetch(`${apiUrl}/api/footer-content?where[isActive][equals]=true&limit=1`);
-                const data = await response.json();
-
-                if (data.docs && data.docs.length > 0) {
-                    setFooterContent(data.docs[0]);
-                }
-            } catch (error) {
-                console.error('Error fetching footer content:', error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchFooterContent();
-    }, []);
 
     // GSAP animations
     useEffect(() => {

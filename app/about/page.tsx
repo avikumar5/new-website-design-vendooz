@@ -6,25 +6,13 @@ import TeamSection from '../components/about/TeamSection';
 import YearsSection from '../components/about/YearsAboutSection';
 import Header2 from '../components/header2';
 import HeroAboutSection from '../components/about/HeroAboutSection';
-import { getAboutPageData } from '../lib/about_payload';
-
-export const revalidate = 60; // Revalidate every 60 seconds
+import { staticAboutData } from '../lib/static_data';
 
 export default async function AboutPage() {
-    // Fetch data from Payload CMS
-    const aboutData = await getAboutPageData();
-
-    // Fallback if no data is available
-    if (!aboutData) {
-        return (
-            <div className="  flex items-center justify-center">
-                <p className="text-gray-600">Unable to load about page content. Please try again later.</p>
-            </div>
-        );
-    }
+    const aboutData = staticAboutData;
 
     return (
-        <div className='bg-white'>
+        <div className="bg-surface ">
             <Header />
             <Header2 />
             <HeroAboutSection data={aboutData} />

@@ -5,7 +5,7 @@ import Lenis from "@studio-freight/lenis";
 export default function LenisProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         const lenis = new Lenis({
-            duration: 0.4,     // scroll speed
+            duration: 0.2,     // scroll speed
             easing: (t) => t,  // default linear easing
         });
 

@@ -372,7 +372,7 @@ export default function AboutSection() {
                             <div ref={aboutBadgeRef} className="relative flex items-center gap-3 xl:gap-4 2xl:gap-5 mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
                                 <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-primary" />
                                 <span className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold">
-                                    Our construction zones
+                                    Our installation zones
                                 </span>
                                 <div className="hidden sm:block absolute left-60 xl:left-72 2xl:left-80 top-1/2 -translate-y-1/2 w-screen h-px bg-border -z-10"></div>
                             </div>
@@ -382,8 +382,8 @@ export default function AboutSection() {
                                 ref={aboutHeadingRef}
                                 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] xl:text-5xl 2xl:text-6xl font-semibold leading-snug sm:leading-tight text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12"
                             >
-                                With extensive expertise in high-end design and build services, we create luxurious residential, professional and leisure spaces tailored to exceed your expectations.
-                                <span className="text-primary font-semibold"> Building in a better way</span> is at the heart of everything we do.
+                                With extensive expertise in automated retail and vending machine setups, we create smart hydration, snack, and micro-market hubs tailored to exceed your expectations.
+                                <span className="text-primary font-semibold"> Smart automated retail</span> is at the heart of everything we do.
                             </h2>
                         </div>
 
@@ -437,10 +437,10 @@ export default function AboutSection() {
                             <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-8 sm:py-12 xl:py-14 2xl:py-16 flex-grow">
                                 <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">01</span>
                                 <h3 ref={col1HeadingRef} className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight">
-                                    Residential and<br />Signature Properties
+                                    Office Breakrooms &<br />Pantries
                                 </h3>
                                 <div ref={col1TextRef} className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
-                                    <p>Your dream home with bespoke designs and premium finishes...</p>
+                                    <p>Premium coffee brewers and high-capacity snack options tailored to office sizes...</p>
                                 </div>
                             </div>
                             <div className="w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
@@ -453,10 +453,10 @@ export default function AboutSection() {
                             <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-8 sm:py-12 xl:py-14 2xl:py-16 flex-grow">
                                 <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">02</span>
                                 <h3 ref={col2HeadingRef} className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight">
-                                    Professional and<br />Adaptive Spaces
+                                    Transit Hubs &<br />High-Traffic Zones
                                 </h3>
                                 <div ref={col2TextRef} className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
-                                    <p>Innovative and versatile environments designed to elevate productivity...</p>
+                                    <p>Rugged cashless vending networks designed for long-lasting public reliability...</p>
                                 </div>
                             </div>
                             <div className="w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
@@ -469,10 +469,10 @@ export default function AboutSection() {
                             <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-8 sm:py-12 xl:py-14 2xl:py-16 flex-grow">
                                 <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">03</span>
                                 <h3 ref={col3HeadingRef} className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight">
-                                    Hospitality and<br />Wellness Complexes
+                                    Colleges &<br />Campus Kiosks
                                 </h3>
                                 <div ref={col3TextRef} className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
-                                    <p>World-class facilities with premium accommodations for a memorable guest experience...</p>
+                                    <p>Subsidized snack plans and touchless automated hydration points for campus life...</p>
                                 </div>
                             </div>
                             <div className="w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">

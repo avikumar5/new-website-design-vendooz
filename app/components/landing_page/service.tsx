@@ -151,10 +151,10 @@ const Services = () => {
                         ref={textRef}
                         className="video-text-animated flex items-center gap-4 text-[30vw] md:text-[15vw] font-bold whitespace-nowrap"
                     >
-                        <span className="part-1 text-primary">From concept</span>
+                        <span className="part-1 text-primary">From installation</span>
                         <div className="part-2 flex items-center gap-4">
                             <span className="text-primary">─────</span>
-                            <span className="text-white">to completion</span>
+                            <span className="text-white">to stocking</span>
                         </div>
                     </div>
                 </div>

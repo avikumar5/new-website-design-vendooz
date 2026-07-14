@@ -255,7 +255,7 @@ export default function HeroSection() {
         {/* Top spacer for header */}
         <div className="h-20 sm:h-24 lg:h-28 xl:h-32 2xl:h-36"></div>
 
-        {/* Band 1 - High-end (25% from top) */}
+        {/* Band 1 - Smart Vending (25% from top) */}
         <div
           className="absolute left-4 sm:left-6 md:left-8 lg:left-12 right-4 sm:right-6 md:right-8 lg:right-12 max-w-screen mx-auto"
           style={{ top: "37%", transform: "translateY(-50%)" }}
@@ -266,7 +266,7 @@ export default function HeroSection() {
             style={{ paddingLeft: "0px", paddingRight: "42vw" }}
           >
             <span className="text-md lg:text-[1.4vw] font-light block">
-              {splitTextToSpans("Residential and Signature Properties")}
+              {splitTextToSpans("Corporate Snack & Coffee Solutions")}
             </span>
           </div>
 
@@ -274,13 +274,13 @@ export default function HeroSection() {
           <div className="lg:text-left">
             <div ref={setBandContentRef(1)}>
               <h2 className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[0.9] tracking-tight font-sans">
-                {splitTextToSpans("High-end")}
+                {splitTextToSpans("Smart Vending")}
               </h2>
             </div>
           </div>
         </div>
 
-        {/* Band 2 - Design + Build (50% from top) */}
+        {/* Band 2 - kiosks & markets (50% from top) */}
         <div
           className="absolute left-4 sm:left-6 md:left-8 lg:left-12 right-4 sm:right-6 md:right-8 lg:right-12 max-w-screen mx-auto"
           style={{ top: "63%", transform: "translateY(-50%)" }}
@@ -291,7 +291,7 @@ export default function HeroSection() {
             style={{ paddingLeft: "34vw", paddingRight: "0px" }}
           >
             <span className="text-md lg:text-[1.4vw] font-light block">
-              {splitTextToSpans("Professional and Adaptive Spaces")}
+              {splitTextToSpans("Custom Automated Retail Spaces")}
             </span>
           </div>
 
@@ -299,13 +299,13 @@ export default function HeroSection() {
           <div className="lg:text-right">
             <div ref={setBandContentRef(2)}>
               <h2 className="text-[11vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[6.8vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight">
-                {splitTextToSpans("Design + Build")}
+                {splitTextToSpans("kiosks & markets")}
               </h2>
             </div>
           </div>
         </div>
 
-        {/* Band 3 - for elevated living (90% from top) */}
+        {/* Band 3 - for modern spaces (90% from top) */}
         <div
           className="absolute left-4 sm:left-6 md:left-8 lg:left-12 right-4 sm:right-6 md:right-8 lg:right-12 max-w-screen mx-auto"
           style={{ top: "85%", transform: "translateY(-50%)" }}
@@ -313,7 +313,7 @@ export default function HeroSection() {
           {/* Subtitle at the very top */}
           <div className=" lg:text-right">
             <span className="text-md lg:text-[1.4vw] font-light block">
-              {splitTextToSpans("Hospitality and Wellness Complexes")}
+              {splitTextToSpans("Hospitality & Campus Kiosks")}
             </span>
           </div>
 
@@ -321,7 +321,7 @@ export default function HeroSection() {
           <div className="lg:text-left">
             <div ref={setBandContentRef(3)}>
               <h2 className="text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight">
-                {splitTextToSpans("for elevated living")}
+                {splitTextToSpans("for modern spaces")}
               </h2>
             </div>
           </div>

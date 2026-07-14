@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Image from "next/image";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { EmployeeType, getImageUrl, getPublishedEmployees } from '../../lib/about_payload';
+import { EmployeeType, getImageUrl, getPublishedEmployees } from '../../lib/static_data';
 
 // Register ScrollTrigger (only on client)
 if (typeof window !== "undefined") {
@@ -192,7 +192,7 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
             {/* About Section */}
             <section
                 ref={aboutSectionRef}
-                className="relative w-full bg-white flex items-center font-sans overflow-hidden"
+                className="relative w-full bg-surface flex items-center font-sans overflow-hidden"
             >
                 <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 py-12 sm:py-16 lg:py-24 xl:py-28 2xl:py-36 w-full">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 2xl:gap-16 items-center">
@@ -200,8 +200,8 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                         <div className="lg:col-span-8">
                             {/* Badge */}
                             <div ref={aboutBadgeRef} className="relative flex items-center gap-3 xl:gap-4 2xl:gap-5 mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
-                                <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-[#B13053]" />
-                                <span className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-gray-800 font-bold">
+                                <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-primary" />
+                                <span className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-secondary font-bold">
                                     The team
                                 </span>
                                 <div className="hidden sm:block absolute left-60 xl:left-72 2xl:left-80 top-1/2 -translate-y-1/2 w-screen h-px bg-gray-200/90 -z-10"></div>
@@ -210,20 +210,20 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                             {/* Heading - Dynamic from CMS */}
                             <h2
                                 ref={aboutHeadingRef}
-                                className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] xl:text-5xl 2xl:text-6xl font-semibold leading-snug sm:leading-tight text-gray-900 mb-6 sm:mb-8 xl:mb-10 2xl:mb-12"
+                                className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] xl:text-5xl 2xl:text-6xl font-semibold leading-snug sm:leading-tight text-secondary mb-6 sm:mb-8 xl:mb-10 2xl:mb-12"
                                 dangerouslySetInnerHTML={{ __html: teamDescription }}
                             />
                         </div>
                         <div className="lg:col-span-4 flex justify-end mt-6 lg:mt-0">
                             <Link
                                 href="/contact"
-                                className="about-cta group relative flex items-center gap-3 sm:gap-4 xl:gap-5 2xl:gap-6 px-5 sm:px-6 xl:px-7 2xl:px-9 py-2.5 sm:py-3 xl:py-3.5 2xl:py-4 rounded-full border border-gray-300 bg-white text-gray-900 text-sm sm:text-base xl:text-lg 2xl:text-xl font-medium transition-all duration-300 hover:bg-gray-100"
+                                className="about-cta group relative flex items-center gap-3 sm:gap-4 xl:gap-5 2xl:gap-6 px-5 sm:px-6 xl:px-7 2xl:px-9 py-2.5 sm:py-3 xl:py-3.5 2xl:py-4 rounded-full border border-gray-300 bg-surface text-secondary text-sm sm:text-base xl:text-lg 2xl:text-xl font-medium transition-all duration-300 hover:bg-gray-100"
                             >
                                 <span>Get in touch</span>
-                                <div className="relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 2xl:w-14 2xl:h-14 rounded-full bg-gray-200 group-hover:bg-gray-300 transition-colors duration-300 overflow-hidden">
+                                <div className="relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 2xl:w-14 2xl:h-14 rounded-full bg-secondary group-hover:bg-primary transition-colors duration-300 overflow-hidden">
                                     {/* Arrow Icons */}
                                     <svg
-                                        className="absolute left-1/2 -translate-x-1/2 opacity-100 group-hover:opacity-0 transition-all duration-300 w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7"
+                                        className="absolute left-1/2 -translate-x-1/2 text-surface opacity-100 group-hover:opacity-0 transition-all duration-300 w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7"
                                         viewBox="0 0 24 24" fill="none"
                                     >
                                         <path d="M4 12H20M20 12L14 6M20 12L14 18"

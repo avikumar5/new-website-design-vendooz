@@ -143,7 +143,7 @@ export default function ContactSection() {
                 {/* Left heading */}
                 <h2 className="text-white text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-semibold leading-tight max-w-2xl xl:max-w-3xl 2xl:max-w-4xl">
                     Ready to elevate your <br />
-                    life with the right team?
+                    space with smart vending?
                 </h2>
 
                 {/* Middle line */}

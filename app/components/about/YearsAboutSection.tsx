@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ProjectType } from "../../lib/about_payload";
+import { ProjectType } from "../../lib/static_data";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 

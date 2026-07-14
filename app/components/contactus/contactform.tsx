@@ -420,41 +420,15 @@ const ContactForm: React.FC = () => {
     setSubmitError(null);
 
     try {
-      const apiUrl =
-        process.env.NEXT_PUBLIC_PAYLOAD_API_URL || "http://localhost:3000";
-
-      const response = await fetch(`${apiUrl}/api/contact-submissions`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim().toLowerCase(),
-          phone: formData.phone.trim(),
-          interestedIn: formData.interestedIn,
-          city: formData.city.trim(),
-          description: formData.aboutProject.trim(),
-        }),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || "Failed to submit form");
-      }
-
-      const data = await response.json();
-      console.log("Form submitted successfully:", data);
+      // Mock successful local submission
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      console.log("Mock form submission:", formData);
 
       // Move to step 3 (success page)
       setCurrentStep(3);
     } catch (error) {
       console.error("Error submitting form:", error);
-      setSubmitError(
-        error instanceof Error
-          ? error.message
-          : "An error occurred while submitting the form. Please try again.",
-      );
+      setSubmitError("An error occurred while submitting the form. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

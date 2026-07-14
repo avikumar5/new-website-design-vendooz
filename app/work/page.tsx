@@ -4,24 +4,11 @@ import Header from "../components/Header";
 import Footer from "../components/landing_page/Footer";
 import HeroWorkSection from "../components/work/HeroWorkSection";
 import ContactWorkSection from "../components/work/ContactWorkSection";
-import { getWorkPageData } from "../lib/work_payload";
+import { staticWorkData } from "../lib/static_data";
 import Header2 from "../components/header2";
-export const revalidate = 60; // Revalidate every 60 seconds
 
 export default async function WorkPage() {
-  // Fetch data from Payload CMS
-  const workData = await getWorkPageData();
-
-  // Fallback if no data is available
-  if (!workData) {
-    return (
-      <div className="  flex items-center justify-center bg-surface text-text">
-        <p className="text-text-muted">
-          Unable to load work page content. Please try again later.
-        </p>
-      </div>
-    );
-  }
+  const workData = staticWorkData;
 
   return (
     <div className="bg-surface ">
