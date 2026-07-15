@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import disposableDomains from "disposable-email-domains";
 import SplitTextReveal from "../SplitTextReveal";
+import { useTransitionContext } from "../TransitionProvider";
 
 interface ContactFormData {
   name: string;
@@ -44,6 +45,7 @@ const ContactForm: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const pathname = usePathname();
+  const { isTransitionComplete } = useTransitionContext();
 
   // Refs for animations
   const headerRef = useRef<HTMLElement>(null);
@@ -232,19 +234,6 @@ const ContactForm: React.FC = () => {
     return isValid;
   };
 
-  const splitTextIntoWords = (element: HTMLElement) => {
-    if (!element) return;
-    const text = element.innerText;
-    element.innerHTML = "";
-
-    text.split(" ").forEach((word, index) => {
-      const span = document.createElement("span");
-      span.innerText = word;
-      span.style.display = "inline-block";
-      span.style.marginRight = "0.25em"; // Add space between words
-      element.appendChild(span);
-    });
-  };
   const animateStepContent = (stepNumber: number) => {
     const currentSectionRef =
       stepNumber === 1
@@ -255,31 +244,6 @@ const ContactForm: React.FC = () => {
     const section = currentSectionRef.current;
     if (!section) return;
 
-    const headings = section.querySelectorAll("h1, h2, h3, h4, h5, h6");
-    const paragraphs = section.querySelectorAll("p, span, label");
-
-    // Split headings into words
-    headings.forEach((heading) => splitTextIntoWords(heading as HTMLElement));
-
-    // Split paragraphs into words (or keep letters if you prefer)
-    paragraphs.forEach((p) => splitTextIntoWords(p as HTMLElement));
-
-    // Set initial state for words
-    gsap.set(
-      section.querySelectorAll(
-        "h1 > span, h2 > span, h3 > span, h4 > span, h5 > span, h6 > span",
-      ),
-      {
-        y: 100,
-        opacity: 0,
-      },
-    );
-
-    gsap.set(section.querySelectorAll("p > span, label > span"), {
-      y: 50,
-      opacity: 0,
-    });
-
     gsap.set(
       section.querySelectorAll(
         "form, .space-y-6, .space-y-8, .space-y-4, input, textarea, select, button, .bg-gray-50, .border-2",
@@ -289,30 +253,6 @@ const ContactForm: React.FC = () => {
         opacity: 0,
       },
     );
-
-    // Animate words with stagger
-    gsap.to(
-      section.querySelectorAll(
-        "h1 > span, h2 > span, h3 > span, h4 > span, h5 > span, h6 > span",
-      ),
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power3.out",
-        stagger: 0.08, // Stagger between words (adjust timing as needed)
-        delay: 1,
-      },
-    );
-
-    gsap.to(section.querySelectorAll("p > span, label > span"), {
-      y: 0,
-      opacity: 1,
-      duration: 0.6,
-      ease: "power3.out",
-      stagger: 0.05, // Stagger for paragraph words
-      delay: 1.2,
-    });
 
     gsap.to(
       section.querySelectorAll("form, .space-y-6, .space-y-8, .space-y-4"),
@@ -457,7 +397,7 @@ const ContactForm: React.FC = () => {
   const getInputClassName = (fieldName: string) => {
     const hasError = errors[fieldName as keyof FormErrors];
     const baseClasses =
-      "w-full px-4 py-3 xl:px-5 xl:py-4 2xl:px-6 2xl:py-5 text-base xl:text-lg 2xl:text-xl border focus:outline-none bg-transparent placeholder-gray-400 text-text transition-colors duration-200";
+      "w-full px-4 py-3 xl:px-5 xl:py-4 2xl:px-6 2xl:py-5 text-base xl:text-lg 2xl:text-xl border focus:outline-none bg-surface placeholder-gray-400 text-text transition-colors duration-200";
 
     if (hasError) {
       return `${baseClasses} border-red-500 focus:border-red-600 focus:ring-1 focus:ring-red-400`;
@@ -510,11 +450,17 @@ const ContactForm: React.FC = () => {
           </div>
 
           <div className={`${currentStep === 1 ? "block" : "hidden"}`}>
-            <SplitTextReveal
-              text="Let's get started with your contact information"
-              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16"
-              as="h2"
-            />
+            {isTransitionComplete && (
+              <SplitTextReveal
+                key={`step1-title-${currentStep}`}
+                text="Let's get started with your contact information"
+                className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16"
+                as="h2"
+                delay={1.2}
+                duration={0.8}
+                stagger={0.01}
+              />
+            )}
 
             <form className="space-y-6 xl:space-y-8 2xl:space-y-10 max-w-screen mx-auto">
               <div>
@@ -660,11 +606,17 @@ const ContactForm: React.FC = () => {
           </div>
 
           <div className={`${currentStep === 2 ? "block" : "hidden"}`}>
-            <SplitTextReveal
-              text="Tell us about your project"
-              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16"
-              as="h2"
-            />
+            {isTransitionComplete && (
+              <SplitTextReveal
+                key={`step2-title-${currentStep}`}
+                text="Tell us about your project"
+                className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16"
+                as="h2"
+                delay={1.2}
+                duration={0.8}
+                stagger={0.01}
+              />
+            )}
 
             <form
               onSubmit={handleSubmit}
@@ -826,11 +778,17 @@ const ContactForm: React.FC = () => {
           </div>
 
           <div className={`${currentStep === 3 ? "block" : "hidden"}`}>
-            <SplitTextReveal
-              text="Schedule your consultation"
-              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16"
-              as="h2"
-            />
+            {isTransitionComplete && (
+              <SplitTextReveal
+                key={`step3-title-${currentStep}`}
+                text="Schedule your consultation"
+                className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16"
+                as="h2"
+                delay={1.2}
+                duration={0.8}
+                stagger={0.01}
+              />
+            )}
 
             <div className="space-y-8 xl:space-y-10 2xl:space-y-12 max-w-screen mx-auto">
               <div className="text-center p-6 xl:p-8 2xl:p-10 border-2 border-dashed border-border rounded-lg xl:rounded-xl 2xl:rounded-2xl">
@@ -849,17 +807,22 @@ const ContactForm: React.FC = () => {
                     />
                   </svg>
                 </div>
-                <SplitTextReveal
-                  text="Thank You!"
-                  className="text-xl xl:text-2xl 2xl:text-3xl font-medium text-text mb-2 xl:mb-3 2xl:mb-4"
-                  as="h3"
-                />
-                <SplitTextReveal
-                  text="Your project details have been submitted successfully."
-                  className="text-base xl:text-lg 2xl:text-xl text-text-muted mb-6 xl:mb-7 2xl:mb-8"
-                  as="p"
-                  stagger={0.015}
-                />
+                {isTransitionComplete && (
+                  <>
+                    <SplitTextReveal
+                      key={`step3-thankyou-${currentStep}`}
+                      text="Thank You!"
+                      className="text-xl xl:text-2xl 2xl:text-3xl font-medium text-text mb-2 xl:mb-3 2xl:mb-4"
+                      as="h3"
+                    />
+                    <SplitTextReveal
+                      key={`step3-desc-${currentStep}`}
+                      text="Your project details have been submitted successfully."
+                      className="text-base xl:text-lg 2xl:text-xl text-text-muted mb-6 xl:mb-7 2xl:mb-8"
+                      as="p"
+                    />
+                  </>
+                )}
 
                 <div className="space-y-4 flex justify-center">
                   <button

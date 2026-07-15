@@ -23,9 +23,9 @@ export default function SplitTextReveal({
   className = "",
   as = "h3",
   delay = 0,
-  duration = 1,
-  stagger = 0.01,
-  ease = "back.out(1.7)",
+  duration = 0.55,
+  stagger = 0.1,
+  ease = "power1.out",
   triggerOnScroll = false,
 }: SplitTextRevealProps) {
   const textRef = useRef<HTMLElement>(null);
@@ -34,13 +34,16 @@ export default function SplitTextReveal({
     const element = textRef.current;
     if (!element) return;
 
-    // Create SplitText instance splitting by chars
-    const split = new SplitText(element, { type: "chars, words" });
+    // Create SplitText instance splitting by lines, words, chars
+    const split = new SplitText(element, { 
+      type: "lines, words, chars",
+      linesClass: "overflow-hidden"
+    });
 
     // Prepare animation configuration
     const animConfig: gsap.TweenVars = {
-      y: 50,
-      opacity: 0,
+      y: "100%",
+      opacity: 1,
       stagger: stagger,
       duration: duration,
       ease: ease,
@@ -58,8 +61,8 @@ export default function SplitTextReveal({
       };
     }
 
-    // Run GSAP animation
-    const animation = gsap.from(split.chars, animConfig);
+    // Run GSAP animation on the word spans
+    const animation = gsap.from(split.words, animConfig);
 
     // Cleanup on unmount
     return () => {

@@ -6,7 +6,7 @@ import Footer from "../components/landing_page/Footer";
 import Header2 from '../components/header2';
 const ContactPage: React.FC = () => {
     return (
-        <div>
+        <div className="pt-16 lg:pt-0">
             <Header />
             <Header2 backgroundColor="var(--color-surface)" />
             <ContactForm />

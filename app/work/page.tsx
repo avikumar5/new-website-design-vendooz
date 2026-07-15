@@ -11,7 +11,7 @@ export default async function WorkPage() {
   const workData = staticWorkData;
 
   return (
-    <div className="bg-surface ">
+    <div className="bg-surface pt-16 lg:pt-0">
       <Header />
       <Header2 textColor="white" logoFilter="brightness(10) contrast(200%)" />
 

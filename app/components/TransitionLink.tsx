@@ -4,23 +4,29 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
-import { useRef } from "react";
 
 export default function TransitionLink({
     href,
     children,
     className,
+    onClick,
 }: {
     href: string;
     children: React.ReactNode;
     className?: string;
+    onClick?: (e: React.MouseEvent) => void;
 }) {
     const router = useRouter();
-    const overlayRef = document.getElementById("page-transition-overlay");
 
     const handleClick = (e: React.MouseEvent) => {
         e.preventDefault();
-        if (!overlayRef) {
+
+        if (onClick) {
+            onClick(e);
+        }
+
+        const overlay = document.getElementById("page-transition-overlay");
+        if (!overlay) {
             router.push(href);
             return;
         }
@@ -32,7 +38,7 @@ export default function TransitionLink({
         });
 
         // Animate curtain in before navigation
-        tl.to(overlayRef, {
+        tl.to(overlay, {
             x: "0%",
             duration: 0.5,
             ease: "power4.inOut",
@@ -40,8 +46,8 @@ export default function TransitionLink({
     };
 
     return (
-        <a href={href} onClick={handleClick} className={className}>
+        <Link href={href} onClick={handleClick} className={className}>
             {children}
-        </a>
+        </Link>
     );
 }

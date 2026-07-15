@@ -17,29 +17,42 @@ export default function PageTransition() {
 
         if (!overlayRef.current) return;
 
-        // Reset overlay instantly before animation (so it covers page immediately)
-        gsap.set(overlayRef.current, { x: "-100%" });
+        // Check if the overlay is already covering the page (value is near 0)
+        // gsap.getProperty returns number 0 or string like "0px" / "0%"
+        const currentX = gsap.getProperty(overlayRef.current, "x");
+        const isCovered = currentX === "0%" || currentX === 0 || currentX === "0px";
 
         const tl = gsap.timeline();
 
-        // 👇 bring it in instantly to cover new page
-        tl.to(overlayRef.current, {
-            x: "0%",
-            duration: 0.3,
-            ease: "power4.inOut",
-        });
-
-        // 👇 wipe it out to the right to reveal page
-        tl.to(overlayRef.current, {
-            x: "100%",
-            duration: 0.6,
-            ease: "power4.inOut",
-            delay: 0.15,
-        });
+        if (isCovered) {
+            // Already covering page (curtain was animated in by TransitionLink)
+            // Just reveal the page by sliding the curtain out to the right
+            tl.to(overlayRef.current, {
+                x: "100%",
+                duration: 0.6,
+                ease: "power4.inOut",
+                delay: 0.15,
+            });
+        } else {
+            // Fallback for standard links or history navigation
+            gsap.set(overlayRef.current, { x: "-100%" });
+            tl.to(overlayRef.current, {
+                x: "0%",
+                duration: 0.3,
+                ease: "power4.inOut",
+            });
+            tl.to(overlayRef.current, {
+                x: "100%",
+                duration: 0.6,
+                ease: "power4.inOut",
+                delay: 0.15,
+            });
+        }
     }, [pathname]);
 
     return (
         <div
+            id="page-transition-overlay"
             ref={overlayRef}
             className="fixed inset-0 bg-primary z-[9999] pointer-events-none"
             style={{ transform: "translateX(-100%)" }}

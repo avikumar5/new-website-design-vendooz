@@ -12,7 +12,7 @@ export default async function AboutPage() {
     const aboutData = staticAboutData;
 
     return (
-        <div className="bg-surface ">
+        <div className="bg-surface pt-16 lg:pt-0">
             <Header />
             <Header2 />
             <HeroAboutSection data={aboutData} />

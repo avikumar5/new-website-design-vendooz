@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef, useEffect } from 'react';
 import Image from "next/image";
-import Link from "next/link";
+import TransitionLink from "./TransitionLink";
 import { usePathname } from "next/navigation";
 import { gsap } from 'gsap';
 import { useTransitionContext } from './TransitionProvider';
@@ -54,7 +54,7 @@ const Header2: React.FC<Header2Props> = ({
             style={{ backgroundColor }}
         >
             <div className="relative w-36 h-16 sm:w-48 sm:h-20 lg:w-60 lg:h-28 xl:w-72 xl:h-36 2xl:w-84 2xl:h-44">
-                <Link href="/" className="relative w-36 h-16 sm:w-48 sm:h-20 lg:w-60 lg:h-28 xl:w-72 xl:h-36 2xl:w-84 2xl:h-44 block transition-opacity hover:opacity-80">
+                <TransitionLink href="/" className="relative w-36 h-16 sm:w-48 sm:h-20 lg:w-60 lg:h-28 xl:w-72 xl:h-36 2xl:w-84 2xl:h-44 block transition-opacity hover:opacity-80">
                     <Image
                         src={logoSrc}
                         alt={logoAlt}
@@ -62,14 +62,14 @@ const Header2: React.FC<Header2Props> = ({
                         className="object-contain scale-[1.5]"
                         priority
                     />
-                </Link>
+                </TransitionLink>
             </div>
 
             <nav className="flex flex-wrap justify-center sm:justify-end items-center gap-3 sm:gap-6 lg:gap-10 xl:gap-12 2xl:gap-16">
                 {links.map((link) => {
                     const isActive = pathname === link.href;
                     return (
-                        <Link
+                        <TransitionLink
                             key={link.href}
                             href={link.href}
                             className="flex items-center gap-2 xl:gap-3 text-sm sm:text-base lg:text-lg xl:text-xl 2xl:text-2xl transition-all duration-300"
@@ -78,7 +78,7 @@ const Header2: React.FC<Header2Props> = ({
                             <span className={isActive ? "font-semibold" : "font-light"}>
                                 {link.label}
                             </span>
-                        </Link>
+                        </TransitionLink>
                     );
                 })}
             </nav>

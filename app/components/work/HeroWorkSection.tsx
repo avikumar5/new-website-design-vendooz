@@ -8,6 +8,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WorkPageData, getImageUrl, getPublishedWorkCards } from '../../lib/static_data';
 import SplitTextReveal from '../SplitTextReveal';
+import { useTransitionContext } from '../TransitionProvider';
 
 // Register GSAP plugins
 if (typeof window !== 'undefined') {
@@ -20,6 +21,7 @@ interface HeroWorkSectionProps {
 
 export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
   const pathname = usePathname();
+  const { isTransitionComplete } = useTransitionContext();
 
   const stat1Ref = useRef<HTMLDivElement>(null);
   const stat2Ref = useRef<HTMLDivElement>(null);
@@ -35,17 +37,22 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
 
   // GSAP Animations
   useEffect(() => {
+    if (!isTransitionComplete) return;
+
     const tl = gsap.timeline();
 
     if (stat1Ref.current && stat2Ref.current) {
-      tl.from([stat1Ref.current, stat2Ref.current], {
-        y: 50,
-        opacity: 0,
-        stagger: 0.2,
-        ease: "power1.out",
-        duration: 0.8,
-        delay: 0.5,
-      });
+      tl.fromTo([stat1Ref.current, stat2Ref.current],
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.2,
+          ease: "power1.out",
+          duration: 0.8,
+          delay: 0.5,
+        }
+      );
     }
 
     gsap.set(ctaRefs.current, { y: -20, opacity: 0 });
@@ -80,7 +87,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
       clearTimeout(timeoutId);
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     };
-  }, []);
+  }, [isTransitionComplete]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -119,26 +126,28 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
       {/* Hero Content */}
       <div className="relative z-10 container max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 flex-grow flex flex-col justify-center py-10">
         {/* Main Title */}
-        <SplitTextReveal
-          text={data.h1}
-          className="text-[7vw] font-bold leading-none mb-20 2xl:mb-28 3xl:mb-36"
-          as="h1"
-          delay={0}
-          duration={1.2}
-          stagger={0.02}
-          ease="power2.out"
-        />
+        {isTransitionComplete && (
+          <SplitTextReveal
+            text={data.h1}
+            className="text-[7vw] font-bold leading-none mb-20 2xl:mb-28 3xl:mb-36"
+            as="h1"
+            delay={1}
+            duration={0.8}
+            stagger={0.02}
+            ease="power2.out"
+          />
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 2xl:gap-28 3xl:gap-36 items-start">
           {/* Left Column - Stats */}
           <div className="flex space-x-12 2xl:space-x-16 3xl:space-x-20">
-            <div className="flex items-start" ref={stat1Ref}>
+            <div className="flex items-start" ref={stat1Ref} style={{ opacity: 0 }}>
               <span className="text-accent text-xl 2xl:text-2xl 3xl:text-3xl font-bold mr-3 ">+</span>
               <div>
                 <p className="text-xl 2xl:text-xl 3xl:text-xl font-regular">{data.perks.perk1}</p>
               </div>
             </div>
-            <div className="flex items-start" ref={stat2Ref}>
+            <div className="flex items-start" ref={stat2Ref} style={{ opacity: 0 }}>
               <span className="text-accent text-xl 2xl:text-2xl 3xl:text-3xl font-bold mr-3 ">+</span>
               <div>
                 <p className="text-xl 2xl:text-xl 3xl:text-xl font-regular">{data.perks.perk2}</p>
@@ -148,15 +157,17 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
 
           {/* Right Column - Description */}
           <div>
-            <SplitTextReveal
-              text={data.description}
-              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl font-medium leading-snug text-text-muted mb-6 sm:mb-8 2xl:mb-10 3xl:mb-12"
-              as="h2"
-              delay={0.4}
-              duration={1}
-              stagger={0.01}
-              ease="power1.out"
-            />
+            {isTransitionComplete && (
+              <SplitTextReveal
+                text={data.description}
+                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl font-medium leading-snug text-text-muted mb-6 sm:mb-8 2xl:mb-10 3xl:mb-12"
+                as="h2"
+                delay={1.2}
+                duration={0.8}
+                stagger={0.01}
+                ease="power1.out"
+              />
+            )}
           </div>
         </div>
 
