@@ -7,8 +7,8 @@ import LenisProvider from "./components/providers/LenisProvider";
 import PageTransition from "./components/PageTransition";
 
 export const metadata: Metadata = {
-  title: "Vihan Tech",
-  description: "Vihan Tech Website",
+  title: "Vendooz",
+  description: "Vendooz Website",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Image from "next/image";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,6 +14,105 @@ if (typeof window !== "undefined") {
 export default function AboutSection() {
     const aboutSectionRef = useRef<HTMLDivElement>(null);
     const servicesSectionRef = useRef<HTMLDivElement>(null);
+
+    const [activeCol, setActiveCol] = useState<number | null>(null);
+    const [prevActiveCol, setPrevActiveCol] = useState<number | null>(null);
+
+    const handleColumnMouseEnter = (index: number) => {
+        setPrevActiveCol(activeCol);
+        setActiveCol(index);
+    };
+
+    const handleMouseLeaveSection = () => {
+        setPrevActiveCol(activeCol);
+        setActiveCol(null);
+    };
+
+    // Parallax mouse-direction hover slide animation for columns
+    useEffect(() => {
+        if (typeof window === "undefined" || window.innerWidth < 1024) return;
+
+        const images = document.querySelectorAll(".service-image-container");
+        if (images.length === 0) return;
+
+        if (activeCol !== null) {
+            let enterFrom = "100%";
+            let exitTo = "-100%";
+
+            if (prevActiveCol !== null) {
+                if (activeCol > prevActiveCol) {
+                    // Moving Left to Right:
+                    // Previous active image slides out to the right (exitTo: "100%")
+                    // New active image slides in from the left (enterFrom: "-100%")
+                    enterFrom = "-100%";
+                    exitTo = "100%";
+                } else if (activeCol < prevActiveCol) {
+                    // Moving Right to Left:
+                    // Previous active image slides out to the left (exitTo: "-100%")
+                    // New active image slides in from the right (enterFrom: "100%")
+                    enterFrom = "100%";
+                    exitTo = "-100%";
+                }
+            } else {
+                // First entry - slide in from the right
+                enterFrom = "100%";
+            }
+
+            images.forEach((img, i) => {
+                const imgElement = img.querySelector("img");
+                if (!imgElement) return;
+
+                if (i === activeCol) {
+                    gsap.fromTo(
+                        imgElement,
+                        { x: enterFrom },
+                        { x: "0%", duration: 0.6, ease: "power2.out" }
+                    );
+                } else if (i === prevActiveCol) {
+                    gsap.to(imgElement, {
+                        x: exitTo,
+                        duration: 0.6,
+                        ease: "power2.out",
+                    });
+                } else {
+                    // Instantly place other images outside boundaries
+                    gsap.set(imgElement, { x: i < activeCol ? "-100%" : "100%" });
+                }
+            });
+        } else {
+            // Mouse leaves columns
+            images.forEach((img, i) => {
+                const imgElement = img.querySelector("img");
+                if (!imgElement) return;
+
+                if (i === prevActiveCol) {
+                    // Slide the last active image out to the right
+                    gsap.to(imgElement, {
+                        x: "100%",
+                        duration: 0.4,
+                        ease: "power2.out",
+                    });
+                } else {
+                    gsap.set(imgElement, { x: "100%" });
+                }
+            });
+        }
+    }, [activeCol, prevActiveCol]);
+
+    // Cleanup animations on viewport resize back to mobile
+    useEffect(() => {
+        const handleResize = () => {
+            const images = document.querySelectorAll(".service-image");
+            if (window.innerWidth < 1024) {
+                images.forEach((img) => {
+                    gsap.set(img, { clearProps: "all" });
+                });
+            }
+        };
+
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -189,9 +288,15 @@ export default function AboutSection() {
                 </div>
 
                 <div className="relative z-10 w-full py-8 sm:py-12 lg:py-16 xl:py-20 2xl:py-24">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
+                    <div 
+                        className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0"
+                        onMouseLeave={handleMouseLeaveSection}
+                    >
                         {/* Column 1 */}
-                        <div className="service-col-1 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer">
+                        <div 
+                            className="service-col-1 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer"
+                            onMouseEnter={() => handleColumnMouseEnter(0)}
+                        >
                             <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-8 sm:py-12 xl:py-14 2xl:py-16 flex-grow">
                                 <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">01</span>
                                 <SplitTextReveal
@@ -211,13 +316,16 @@ export default function AboutSection() {
                                     />
                                 </div>
                             </div>
-                            <div className="w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
-                                <Image src="/Residential.avif" alt="Residential" fill className="service-image object-cover translate-x-0 opacity-100 lg:translate-x-full lg:opacity-0 transition-all duration-300 ease-in-out lg:group-hover:translate-x-0 lg:group-hover:opacity-100" />
+                            <div className="service-image-container w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
+                                <Image src="/Residential.avif" alt="Residential" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
                             </div>
                         </div>
 
                         {/* Column 2 */}
-                        <div className="service-col-2 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer">
+                        <div 
+                            className="service-col-2 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer"
+                            onMouseEnter={() => handleColumnMouseEnter(1)}
+                        >
                             <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-8 sm:py-12 xl:py-14 2xl:py-16 flex-grow">
                                 <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">02</span>
                                 <SplitTextReveal
@@ -237,13 +345,16 @@ export default function AboutSection() {
                                     />
                                 </div>
                             </div>
-                            <div className="w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
-                                <Image src="/Professional.avif" alt="Professional" fill className="service-image object-cover translate-x-0 opacity-100 lg:translate-x-full lg:opacity-0 transition-all duration-300 ease-in-out lg:group-hover:translate-x-0 lg:group-hover:opacity-100" />
+                            <div className="service-image-container w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
+                                <Image src="/Professional.avif" alt="Professional" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
                             </div>
                         </div>
 
                         {/* Column 3 */}
-                        <div className="service-col-3 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer">
+                        <div 
+                            className="service-col-3 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer"
+                            onMouseEnter={() => handleColumnMouseEnter(2)}
+                        >
                             <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-8 sm:py-12 xl:py-14 2xl:py-16 flex-grow">
                                 <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">03</span>
                                 <SplitTextReveal
@@ -263,8 +374,8 @@ export default function AboutSection() {
                                     />
                                 </div>
                             </div>
-                            <div className="w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
-                                <Image src="/Wellness.avif" alt="Hospitality" fill className="service-image object-cover translate-x-0 opacity-100 lg:translate-x-full lg:opacity-0 transition-all duration-300 ease-in-out lg:group-hover:translate-x-0 lg:group-hover:opacity-100" />
+                            <div className="service-image-container w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
+                                <Image src="/Wellness.avif" alt="Hospitality" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
                             </div>
                         </div>
                     </div>
