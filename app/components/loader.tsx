@@ -6,10 +6,9 @@ import { useTransitionContext } from "./TransitionProvider";
 
 export default function Loader() {
   const [isClient, setIsClient] = useState(false);
-  const [showLoader, setShowLoader] = useState(true); // NEW
+  const [showLoader, setShowLoader] = useState(true);
   const { setTransitionComplete } = useTransitionContext();
   const vRef = useRef<HTMLImageElement>(null);
-  const tRef = useRef<HTMLImageElement>(null);
   const vtRef = useRef<HTMLImageElement>(null);
   const loaderRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -36,25 +35,21 @@ export default function Loader() {
 
     sessionStorage.setItem("loaderPlayed", "true"); // mark as played
 
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    const tl = gsap.timeline({ defaults: { ease: "power1.out" } });
 
-    // (1) Logo + text intro
+    // (1) Logo + text intro - Slide reveal animation (SplitText style)
+    // /logo.png slides down from top (-100%) to center (0%)
+    // /logo_text.png slides up from bottom (100%) to center (0%)
     tl.fromTo(
       vRef.current,
-      { x: -10, y: -20, opacity: 0 },
-      { x: 20, y: 0, opacity: 1, duration: 1, delay: 0.1 },
+      { y: "-100%" },
+      { y: "0%", duration: 0.5, delay: 0.1 }
     )
       .fromTo(
-        tRef.current,
-        { x: 10, y: -20, opacity: 0 },
-        { x: -20, y: 0, opacity: 1, duration: 1, delay: 0.1 },
-        "<",
-      )
-      .fromTo(
         vtRef.current,
-        { y: 10, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, delay: 0.2 },
-        "<",
+        { y: "100%" },
+        { y: "0%", duration: 0.5, delay: 0.1 },
+        "<"
       );
 
     const validLineRefs = lineRefs.current.filter(
@@ -69,14 +64,14 @@ export default function Loader() {
           transformOrigin: (i) =>
             i % 2 === 0 ? "right center" : "left center",
         },
-        { scaleX: 1, duration: 0.8, stagger: 0.15 },
-        "+=0.1",
+        { scaleX: 1, duration: 0.5, stagger: 0.1 },
+        "-=0.2",
       );
     }
 
-    tl.to(vRef.current, { y: -15, opacity: 0, duration: 0.2 })
-      .to(tRef.current, { y: -15, opacity: 0, duration: 0.2 }, "<")
-      .to(vtRef.current, { y: 15, opacity: 0, duration: 0.2 }, "<");
+    // Exit animation - Logo elements slide back into masks
+    tl.to(vRef.current, { y: "-100%", duration: 0.4, ease: "power1.in" }, "+=0.05")
+      .to(vtRef.current, { y: "100%", duration: 0.4, ease: "power1.in" }, "<");
 
     const validSectionRefs = sectionRefs.current.filter(
       (ref): ref is HTMLDivElement => ref !== null,
@@ -137,65 +132,49 @@ export default function Loader() {
       <div
         className="flex flex-col items-center justify-center relative z-20"
         style={{
-          marginTop: "30vh", // Fixed top margin - adjust this value as needed
+          marginTop: "25vh", // Fixed top margin - adjust this value as needed
         }}
       >
-        {/* V and T logos container */}
-        <div
-          className="flex items-center justify-center z-10"
-          style={{
-            marginLeft: "0px", // Fixed spacing between V and T - adjust as needed
-          }}
-        >
+        {/* V and T logos container - overflow hidden mask */}
+        <div className="overflow-hidden flex items-center justify-center p-1">
           <Image
             ref={vRef}
-            src="/V.png"
-            alt="V"
+            src="/logo.png"
+            alt="Logo Symbol"
             width={80}
             height={80}
             priority
-            className="opacity-0"
+            className="block"
             style={{
-              willChange: "transform",
-              filter: "brightness(10) contrast(200%)",
-              height: "80px", // Fixed height - adjust as needed
-              width: "auto",
-            }}
-          />
-          <Image
-            ref={tRef}
-            src="/T.png"
-            alt="T"
-            width={80}
-            height={80}
-            priority
-            className="opacity-0"
-            style={{
-              willChange: "transform",
-              filter: "brightness(10) contrast(200%)",
-              height: "80px", // Fixed height - adjust as needed
-              width: "auto",
+              height: "auto",
+              width: "80px",
+              transform: "translateY(-100%)", // Pre-hide outside the overflow mask on initial load
             }}
           />
         </div>
 
-        {/* VT text logo */}
-        <Image
-          ref={vtRef}
-          src="/VT.png"
-          alt="VT text"
-          width={160}
-          height={160}
-          priority
-          className="z-10 opacity-0"
+        {/* VT text logo - overflow hidden mask */}
+        <div
+          className="overflow-hidden flex items-center justify-center p-1"
           style={{
-            willChange: "transform",
-            filter: "brightness(10) contrast(200%)",
-            marginTop: "-140px", // Fixed negative margin - adjust as needed
-            height: "160px", // Fixed height - adjust as needed
-            width: "auto",
+            marginTop: "-80px" // Move the text logo wrapper closer to the symbol (simulating vRef a bit down / vtRef a bit up without clipping)
           }}
-        />
+        >
+          <Image
+            ref={vtRef}
+            src="/logo_text.png"
+            alt="Logo Text"
+            width={160}
+            height={40}
+            priority
+            className="block"
+            style={{
+              height: "auto",
+              width: "160px",
+              transform: "translateY(100%)", // Pre-hide outside the overflow mask on initial load
+            }}
+          />
+        </div>
       </div>
     </div>
   );

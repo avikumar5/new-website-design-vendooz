@@ -159,10 +159,13 @@ export const staticAboutData: AboutPageData = {
 export const staticServiceData: ServicePageData = {
     hero_h1: [
         { text: "Smart Vending Systems", id: "h1-1" },
-        { text: "Seamless Logistics", id: "h1-2" }
+        { text: "Seamless Logistics", id: "h1-2" },
+        { text: "To Installation", id: "h1-3" },
     ],
     hero_side_text: [
-        { text: "From machine delivery to smart cashless integration, we manage all your workspace vending operations.", id: "side-1" }
+        { text: "Services", id: "side-1" },
+        { text: "Logistics", id: "side-2" },
+        { text: "Installation", id: "side-3" }
     ],
     card_data: [
         {

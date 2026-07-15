@@ -2,6 +2,7 @@
 import React, { useRef, useEffect } from 'react';
 import Image from "next/image";
 import TransitionLink from "./TransitionLink";
+import SplitTextReveal from "./SplitTextReveal";
 import { usePathname } from "next/navigation";
 import { gsap } from 'gsap';
 import { useTransitionContext } from './TransitionProvider';
@@ -75,9 +76,11 @@ const Header2: React.FC<Header2Props> = ({
                             className="flex items-center gap-2 xl:gap-3 text-sm sm:text-base lg:text-lg xl:text-xl 2xl:text-2xl transition-all duration-300"
                         >
                             {isActive && <span className="w-2 h-2 xl:w-2.5 xl:h-2.5 2xl:w-3 2xl:h-3 rounded-full bg-primary" />}
-                            <span className={isActive ? "font-semibold" : "font-light"}>
-                                {link.label}
-                            </span>
+                            <SplitTextReveal
+                                text={link.label}
+                                className={isActive ? "font-semibold" : "font-light"}
+                                as="span"
+                            />
                         </TransitionLink>
                     );
                 })}

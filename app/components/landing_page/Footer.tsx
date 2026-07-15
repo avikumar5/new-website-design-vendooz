@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import TransitionLink from "../TransitionLink";
+import SplitTextReveal from "../SplitTextReveal";
 import { usePathname } from "next/navigation";
 import { FaInstagram, FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import { useEffect, useRef, useState } from "react";
@@ -155,23 +157,19 @@ export default function Footer() {
                             const isActive = pathname === link.href;
                             return (
                                 <li key={link.href}>
-                                    <Link
+                                    <TransitionLink
                                         href={link.href}
                                         className="flex items-center gap-2 xl:gap-3 2xl:gap-4 hover:text-white transition"
                                     >
                                         {isActive && (
                                             <span className="w-2 h-2 xl:w-3 xl:h-3 2xl:w-4 2xl:h-4 rounded-full bg-yellow-400" />
                                         )}
-                                        <span
-                                            className={
-                                                isActive
-                                                    ? "text-white font-semibold"
-                                                    : ""
-                                            }
-                                        >
-                                            {link.label}
-                                        </span>
-                                    </Link>
+                                        <SplitTextReveal
+                                            text={link.label}
+                                            className={isActive ? "text-white font-semibold" : ""}
+                                            as="span"
+                                        />
+                                    </TransitionLink>
                                 </li>
                             );
                         })}
@@ -282,12 +280,12 @@ export default function Footer() {
 
                 {/* Policies */}
                 <div className="flex gap-4 xl:gap-6 2xl:gap-8">
-                    <Link href="/privacy" className="hover:text-white">
-                        Privacy Policy
-                    </Link>
-                    <Link href="/cookies" className="hover:text-white">
-                        Cookie Policy
-                    </Link>
+                    <a href="/privacy" className="hover:text-white">
+                        <SplitTextReveal text="Privacy Policy" as="span" />
+                    </a>
+                    <a href="/cookies" className="hover:text-white">
+                        <SplitTextReveal text="Cookie Policy" as="span" />
+                    </a>
                 </div>
             </div>
         </footer>

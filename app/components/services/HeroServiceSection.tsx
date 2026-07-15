@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTransitionContext } from "../TransitionProvider";
+import SplitTextReveal from "../SplitTextReveal";
 import React from "react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -234,7 +235,7 @@ export default function HeroServiceSection({
   return (
     <>
       <section ref={sectionRef} className="relative w-full overflow-hidden">
-        <div className="absolute inset-0 -z-10 hero-bg bg-white">
+        <div className="absolute inset-0 z-0 hero-bg bg-white">
           <Image
             src="/hero-bg.avif"
             alt="Luxury interior"
@@ -341,16 +342,24 @@ export default function HeroServiceSection({
           >
             {/* Subtitle at the very top */}
             <div className="lg:text-right">
-              <span className="side-text text-lg xl:text-xl 2xl:text-2xl 3xl:text-3xl font-light block">
-                {splitTextToSpans(sideTexts[0]?.text || "")}
-              </span>
+              {isTransitionComplete && (
+                <SplitTextReveal
+                  text={sideTexts[0]?.text || ""}
+                  className="side-text text-lg xl:text-xl 2xl:text-2xl 3xl:text-3xl font-light block"
+                  as="span"
+                />
+              )}
             </div>
 
             {/* Heading below */}
             <div className="lg:text-left">
-              <h2 className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight">
-                {splitTextToSpans(heroHeadings[0]?.text || "Services")}
-              </h2>
+              {isTransitionComplete && (
+                <SplitTextReveal
+                  text={heroHeadings[0]?.text || "Services"}
+                  className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight"
+                  as="h2"
+                />
+              )}
             </div>
           </div>
 
@@ -360,20 +369,25 @@ export default function HeroServiceSection({
             style={{ top: "60%", transform: "translateY(-50%)" }}
           >
             {/* Subtitle at the very top */}
-            <div
-              className="text-left"
-              style={{ paddingLeft: "50vw", paddingRight: "0px" }}
-            >
-              <span className="side-text text-lg xl:text-xl 2xl:text-2xl 3xl:text-3xl font-light block">
-                {splitTextToSpans(sideTexts[1]?.text || "")}
-              </span>
+            <div className="lg:text-left">
+              {isTransitionComplete && (
+                <SplitTextReveal
+                  text={sideTexts[1]?.text || ""}
+                  className="side-text text-lg xl:text-xl 2xl:text-2xl 3xl:text-3xl font-light block"
+                  as="span"
+                />
+              )}
             </div>
 
             {/* Heading below */}
             <div className="lg:text-right">
-              <h2 className="h2-right text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight">
-                {splitTextToSpans(heroHeadings[1]?.text || "from concept")}
-              </h2>
+              {isTransitionComplete && (
+                <SplitTextReveal
+                  text={heroHeadings[1]?.text || "from concept"}
+                  className="h2-right text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight"
+                  as="h2"
+                />
+              )}
             </div>
           </div>
 
@@ -384,16 +398,24 @@ export default function HeroServiceSection({
           >
             {/* Subtitle at the very top */}
             <div className="lg:text-right">
-              <span className="side-text text-lg xl:text-xl 2xl:text-2xl 3xl:text-3xl font-light block">
-                {splitTextToSpans(sideTexts[2]?.text || "")}
-              </span>
+              {isTransitionComplete && (
+                <SplitTextReveal
+                  text={sideTexts[2]?.text || ""}
+                  className="side-text text-lg xl:text-xl 2xl:text-2xl 3xl:text-3xl font-light block"
+                  as="span"
+                />
+              )}
             </div>
 
             {/* Heading below */}
             <div className="lg:text-left">
-              <h2 className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight">
-                {splitTextToSpans(heroHeadings[2]?.text || "to completion")}
-              </h2>
+              {isTransitionComplete && (
+                <SplitTextReveal
+                  text={heroHeadings[2]?.text || "to completion"}
+                  className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight"
+                  as="h2"
+                />
+              )}
             </div>
           </div>
         </div>
@@ -448,8 +470,8 @@ export default function HeroServiceSection({
                       <button
                         onClick={() => setCurrentSlide(slideIndex)}
                         className={`text-lg font-mono transition-opacity ${currentSlide === slideIndex
-                            ? "font-bold opacity-100"
-                            : "font-light opacity-40"
+                          ? "font-bold opacity-100"
+                          : "font-light opacity-40"
                           }`}
                       >
                         0{slideIndex + 1}
@@ -457,8 +479,8 @@ export default function HeroServiceSection({
                       {idx === 0 && (
                         <div
                           className={`w-8 h-px ml-4 transition-opacity ${currentSlide === 2
-                              ? "bg-current opacity-100"
-                              : "bg-current opacity-20"
+                            ? "bg-current opacity-100"
+                            : "bg-current opacity-20"
                             }`}
                         />
                       )}

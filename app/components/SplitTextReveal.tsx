@@ -22,8 +22,8 @@ export default function SplitTextReveal({
   text,
   className = "",
   as = "h3",
-  delay = 0,
-  duration = 0.55,
+  delay = 0.5,
+  duration = 0.8,
   stagger = 0.1,
   ease = "power1.out",
   triggerOnScroll = false,
@@ -35,7 +35,7 @@ export default function SplitTextReveal({
     if (!element) return;
 
     // Create SplitText instance splitting by lines, words, chars
-    const split = new SplitText(element, { 
+    const split = new SplitText(element, {
       type: "lines, words, chars",
       linesClass: "overflow-hidden"
     });
@@ -72,9 +72,10 @@ export default function SplitTextReveal({
   }, [text, delay, duration, stagger, ease, triggerOnScroll]);
 
   const Component = as;
+  const displayClass = as === "span" ? "inline-block" : "";
 
   return (
-    <Component ref={textRef as any} className={className}>
+    <Component ref={textRef as any} className={`${displayClass} ${className}`.trim()}>
       {text}
     </Component>
   );
