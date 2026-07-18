@@ -36,7 +36,7 @@ export default function Footer() {
     const footerRef = useRef<HTMLDivElement>(null);
     const verticalLineRef = useRef<HTMLDivElement>(null);
     const horizontalLineRef = useRef<HTMLDivElement>(null);
-    const [footerContent, setFooterContent] = useState<FooterContent | null>({
+    const [footerContent] = useState<FooterContent | null>({
         phone_number: "+91 99999 99999",
         email: "contact@vendooz.com",
         addresses: [
@@ -49,7 +49,7 @@ export default function Footer() {
         },
         isActive: true
     });
-    const [loading, setLoading] = useState(false);
+    const [loading] = useState(false);
 
     const navLinks = [
         { label: "Home", href: "/" },

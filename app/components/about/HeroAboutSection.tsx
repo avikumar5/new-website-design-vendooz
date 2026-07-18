@@ -1,8 +1,6 @@
 'use client'
 import React, { useEffect, useRef } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
 import { gsap } from 'gsap';
 import { AboutPageData, getImageUrl } from '../../lib/static_data';
 import SplitTextReveal from '../SplitTextReveal';
@@ -13,7 +11,6 @@ interface HeroAboutSectionProps {
 }
 
 export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
-    const pathname = usePathname();
     const { isTransitionComplete } = useTransitionContext();
     const ctaRefs = useRef<(HTMLLinkElement | null)[]>([]);
     const imgRef = useRef<HTMLImageElement>(null);
@@ -38,14 +35,6 @@ export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
 
         gsap.set(ctaRefs.current, { y: -20, opacity: 0 });
     }, [isTransitionComplete]);
-
-    const links = [
-        { href: "/", label: "Home" },
-        { href: "/services", label: "Services" },
-        { href: "/work", label: "Work" },
-        { href: "/about", label: "About" },
-        { href: "/contact", label: "Contact" },
-    ];
 
     return (
         <section className="bg-surface text-text flex flex-col relative">
@@ -73,10 +62,12 @@ export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
                 </div>
 
                 <div className="w-full relative overflow-hidden">
-                    <img
+                    <Image
                         ref={imgRef}
                         src={getImageUrl(data.hero_photo)}
-                        loading="eager"
+                        priority
+                        width={1920}
+                        height={1080}
                         sizes="(max-width: 2500px) 100vw, 2500px"
                         alt="Hero"
                         className="img_full w-full h-auto object-contain"

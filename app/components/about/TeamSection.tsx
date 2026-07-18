@@ -132,9 +132,10 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                                 className="relative w-full h-auto aspect-[3/2] cursor-pointer"
                                 onClick={() => handleMemberClick(member.id)}
                             >
-                                <img
+                                <Image
                                     src={member.image}
                                     alt={member.name}
+                                    fill
                                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 sm:group-hover:scale-105"
                                 />
                             </div>
@@ -184,10 +185,11 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                         </button>
 
                         {/* Member Image */}
-                        <div className="w-full aspect-[4/3]">
-                            <img
-                                src={teamMembers.find(m => m.id === selectedMember)?.image}
-                                alt={teamMembers.find(m => m.id === selectedMember)?.name}
+                        <div className="w-full aspect-[4/3] relative">
+                            <Image
+                                src={teamMembers.find(m => m.id === selectedMember)?.image || "/placeholder.jfif"}
+                                alt={teamMembers.find(m => m.id === selectedMember)?.name || ""}
+                                fill
                                 className="w-full h-full object-cover"
                             />
                         </div>

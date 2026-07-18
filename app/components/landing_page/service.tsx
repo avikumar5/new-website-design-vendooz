@@ -23,7 +23,6 @@ const Services = () => {
         video.muted = true;
 
         const animationDuration = 4; // Use only first 4 seconds
-        let videoDuration = video.duration || 7; // Total video duration
 
         const initAnimations = () => {
             const scrollDistance = animationDuration * 200; // pixels for 4 seconds
@@ -105,7 +104,6 @@ const Services = () => {
         };
 
         const handleLoadedMetadata = () => {
-            videoDuration = video.duration || 7;
             initAnimations();
         };
 

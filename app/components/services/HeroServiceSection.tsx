@@ -2,8 +2,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTransitionContext } from "../TransitionProvider";
@@ -19,17 +17,7 @@ interface HeroServiceSectionProps {
     title: string;
     description: string;
   }>;
-}
-
-function splitTextToSpans(text: string) {
-  return text.split("").map((char, i) => (
-    <span key={i} className="inline-block">
-      {char === " " ? "\u00A0" : char}
-    </span>
-  ));
-}
-
-export default function HeroServiceSection({
+}export default function HeroServiceSection({
   heroHeadings,
   sideTexts,
   cardData,
@@ -46,7 +34,6 @@ export default function HeroServiceSection({
   const { isTransitionComplete } = useTransitionContext();
   const lineRefs = useRef<(HTMLDivElement | null)[]>([]);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
   const blockRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isSmallScreen, setIsSmallScreen] = useState(false);
@@ -63,14 +50,6 @@ export default function HeroServiceSection({
   const setLineRef = (index: number) => (el: HTMLDivElement | null) => {
     lineRefs.current[index] = el;
   };
-
-  const links = [
-    { href: "/", label: "Home" },
-    { href: "/services", label: "Services" },
-    { href: "/work", label: "Work" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-  ];
 
   // Check screen size
   useEffect(() => {

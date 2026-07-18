@@ -41,7 +41,7 @@ export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isHeaderVisible, setIsHeaderVisible] = useState(true);
     const [hasScrolled, setHasScrolled] = useState(false);
-    const [footerContent, setFooterContent] = useState<FooterContent | null>({
+    const [footerContent] = useState<FooterContent | null>({
         phone_number: "+91 99999 99999",
         email: "contact@vendooz.com",
         addresses: [
@@ -54,7 +54,7 @@ export default function Header() {
         },
         isActive: true
     });
-    const [loading, setLoading] = useState(false);
+    const [loading] = useState(false);
     const lastScrollY = useRef(0);
 
     const handleScroll = () => {
@@ -84,6 +84,7 @@ export default function Header() {
         return () => {
             window.removeEventListener('scroll', handleScroll);
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isMenuOpen, hasScrolled]);
 
     const toggleMenu = () => {
@@ -143,7 +144,7 @@ export default function Header() {
         <>
             {/* Main Header */}
             <header
-                className={`fixed top-0 left-0 right-0 z-50 flex items-center border-b border-gray-700 justify-between px-6 2xl:px-8 3xl:px-12 py-2 md:py-4 2xl:py-5 3xl:py-6 bg-[#1A1A1A] text-secondary transition-transform duration-500 ease-in-out ${(isMenuOpen || isHeaderVisible) ? 'translate-y-0' : '-translate-y-full'
+                className={`fixed top-0 left-0 right-0 z-50 flex items-center border-b border-border justify-between px-6 2xl:px-8 3xl:px-12 py-2 md:py-4 2xl:py-5 3xl:py-6 bg-surface text-secondary transition-transform duration-500 ease-in-out ${(isMenuOpen || isHeaderVisible) ? 'translate-y-0' : '-translate-y-full'
                     } ${!hasScrolled ? 'lg:-translate-y-full' : ''}`}
             >
                 {/* Logo */}
@@ -210,7 +211,7 @@ export default function Header() {
 
             {/* Full-Screen Menu Overlay */}
             <div
-                className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-700 ease-in-out bg-[#1A1A1A] ${isMenuOpen ? 'overflow-y-auto' : 'overflow-hidden'}`}
+                className={`fixed top-0 left-0 right-0 z-40 transition-transform duration-700 ease-in-out bg-surface ${isMenuOpen ? 'overflow-y-auto' : 'overflow-hidden'}`}
                 style={{
                     height: '100vh',
                     transform: isMenuOpen ? 'translateY(0)' : 'translateY(-100%)',

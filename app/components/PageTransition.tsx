@@ -48,6 +48,7 @@ export default function PageTransition() {
                 delay: 0.15,
             });
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [pathname]);
 
     return (

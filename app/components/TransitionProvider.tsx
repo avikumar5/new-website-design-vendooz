@@ -5,7 +5,7 @@ import { createContext, useContext, useState } from "react";
 
 const TransitionContext = createContext({
     isTransitionComplete: false,
-    setTransitionComplete: (isComplete: boolean) => { },
+    setTransitionComplete: (_isComplete: boolean) => { void _isComplete; },
 });
 
 export const useTransitionContext = () => useContext(TransitionContext);

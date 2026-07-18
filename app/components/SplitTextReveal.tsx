@@ -2,9 +2,10 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(SplitText);
+  gsap.registerPlugin(SplitText, ScrollTrigger);
 }
 
 interface SplitTextRevealProps {
@@ -51,9 +52,6 @@ export default function SplitTextReveal({
     };
 
     if (triggerOnScroll) {
-      const { ScrollTrigger } = require("gsap/ScrollTrigger");
-      gsap.registerPlugin(ScrollTrigger);
-
       animConfig.scrollTrigger = {
         trigger: element,
         start: "top 85%",
@@ -75,7 +73,7 @@ export default function SplitTextReveal({
   const displayClass = as === "span" ? "inline-block" : "";
 
   return (
-    <Component ref={textRef as any} className={`${displayClass} ${className}`.trim()}>
+    <Component ref={textRef as unknown as React.RefObject<HTMLHeadingElement>} className={`${displayClass} ${className}`.trim()}>
       {text}
     </Component>
   );

@@ -1,8 +1,5 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import disposableDomains from "disposable-email-domains";
 import SplitTextReveal from "../SplitTextReveal";
@@ -44,7 +41,6 @@ const ContactForm: React.FC = () => {
   const [isValidating, setIsValidating] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const pathname = usePathname();
   const { isTransitionComplete } = useTransitionContext();
 
   // Refs for animations
@@ -53,20 +49,6 @@ const ContactForm: React.FC = () => {
   const section1Ref = useRef<HTMLDivElement>(null);
   const section2Ref = useRef<HTMLDivElement>(null);
   const section3Ref = useRef<HTMLDivElement>(null);
-
-  const steps = [
-    { number: 1, title: "Contact information" },
-    { number: 2, title: "Project details" },
-    { number: 3, title: "Booking" },
-  ];
-
-  const links = [
-    { href: "/", label: "Home" },
-    { href: "/services", label: "Services" },
-    { href: "/work", label: "Work" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-  ];
 
   const interestedOptions = [
     "Residential Design",
@@ -298,6 +280,7 @@ const ContactForm: React.FC = () => {
     }
 
     tl.call(() => animateStepContent(currentStep), [], 0.2);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

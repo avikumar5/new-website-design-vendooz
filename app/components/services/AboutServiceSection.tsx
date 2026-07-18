@@ -55,8 +55,9 @@ export default function AboutServiceSection({
           }
         });
 
-        textNode.parentNode &&
+        if (textNode.parentNode) {
           textNode.parentNode.replaceChild(fragment, textNode);
+        }
       }
     });
   };

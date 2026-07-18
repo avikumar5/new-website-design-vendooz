@@ -137,9 +137,11 @@ const ConstructionService: React.FC<ConstructionServiceProps> = ({ constructionC
       }, PROGRESS_INTERVAL);
     });
 
+    const currentIntervals = intervalRefs.current;
+
     // Cleanup intervals
     return () => {
-      intervalRefs.current.forEach(interval => {
+      currentIntervals.forEach(interval => {
         if (interval) clearInterval(interval);
       });
     };

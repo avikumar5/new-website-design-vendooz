@@ -5,7 +5,6 @@ import TransitionLink from "./TransitionLink";
 import SplitTextReveal from "./SplitTextReveal";
 import { usePathname } from "next/navigation";
 import { gsap } from 'gsap';
-import { useTransitionContext } from './TransitionProvider';
 
 interface Header2Props {
     logoSrc?: string;
@@ -17,9 +16,7 @@ interface Header2Props {
 
 const Header2: React.FC<Header2Props> = ({
     logoSrc = "/logo_full.png",
-    logoAlt = "VIHAN TECHNO Logo",
-    textColor = 'black',
-    logoFilter = '',
+    logoAlt = "Vendooz Logo",
     backgroundColor = 'transparent'
 }) => {
     const headerRef = useRef<HTMLElement>(null);

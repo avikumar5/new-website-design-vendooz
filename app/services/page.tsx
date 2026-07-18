@@ -1,6 +1,5 @@
 import React from 'react';
 import Header from '../components/Header';
-import HeroServiceSection from "../components/services/HeroServiceSection";
 import Footer from "../components/landing_page/Footer";
 import AboutServiceSection from "../components/services/AboutServiceSection";
 import ContactSection from "../components/landing_page/contactSection";

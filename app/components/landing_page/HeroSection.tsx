@@ -1,8 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useTransitionContext } from "../TransitionProvider";
 import SplitTextReveal from "../SplitTextReveal";
@@ -14,7 +12,6 @@ export default function HeroSection() {
   const bandsWrapperRef = useRef<HTMLDivElement>(null);
   const currentBgRef = useRef<HTMLDivElement>(null);
   const nextBgRef = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [nextImageIndex, setNextImageIndex] = useState(1);
@@ -143,14 +140,6 @@ export default function HeroSection() {
       );
     }
   }, [isTransitionComplete]);
-
-  const links = [
-    { href: "/", label: "Home" },
-    { href: "/services", label: "Services" },
-    { href: "/work", label: "Work" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-  ];
 
   return (
     <section className="relative w-full overflow-hidden">

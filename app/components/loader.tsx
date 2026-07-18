@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { useTransitionContext } from "./TransitionProvider";
 
 export default function Loader() {
-  const [isClient, setIsClient] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const { setTransitionComplete } = useTransitionContext();
   const vRef = useRef<HTMLImageElement>(null);
@@ -23,8 +22,6 @@ export default function Loader() {
   };
 
   useEffect(() => {
-    setIsClient(true);
-
     // 👉 check if loader has already played this session
     const hasPlayed = sessionStorage.getItem("loaderPlayed");
     if (hasPlayed) {

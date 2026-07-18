@@ -19,6 +19,29 @@ const splitText = (element: HTMLElement) => {
         .join("");
 };
 
+const perks = [
+    {
+        title: "Smart Site Survey",
+        label: "Survey it",
+        text: `We carefully assess your space layout, foot-traffic channels, and power plug proximity to select the optimal automated kiosk setup.`,
+    },
+    {
+        title: "Live Telemetry",
+        label: "Plan it",
+        text: `Our digital stocking systems monitor product inventory levels in real-time, forecasting delivery schedules for maximum availability.`,
+    },
+    {
+        title: "Cashless Systems",
+        label: "Pay it",
+        text: `Enjoy super fast touchless payments including Apple Pay, Google Pay, and campus card integrations for dynamic grab-and-go convenience.`,
+    },
+    {
+        title: "Worry-free Support",
+        label: "Rest easy",
+        text: `Our operations team provides proactive repairs, hygiene upkeep, and prompt response times to keep machines running perfectly 24/7.`,
+    },
+];
+
 export default function PerksSection() {
     const sectionRef = useRef<HTMLDivElement>(null);
     const headingRef = useRef<HTMLHeadingElement>(null);
@@ -28,29 +51,6 @@ export default function PerksSection() {
     const lineRef = useRef<HTMLDivElement>(null);
     const labelTextRef = useRef<HTMLSpanElement>(null);
     const labelWrapperRef = useRef<HTMLDivElement>(null);
-
-    const perks = [
-        {
-            title: "Smart Site Survey",
-            label: "Survey it",
-            text: `We carefully assess your space layout, foot-traffic channels, and power plug proximity to select the optimal automated kiosk setup.`,
-        },
-        {
-            title: "Live Telemetry",
-            label: "Plan it",
-            text: `Our digital stocking systems monitor product inventory levels in real-time, forecasting delivery schedules for maximum availability.`,
-        },
-        {
-            title: "Cashless Systems",
-            label: "Pay it",
-            text: `Enjoy super fast touchless payments including Apple Pay, Google Pay, and campus card integrations for dynamic grab-and-go convenience.`,
-        },
-        {
-            title: "Worry-free Support",
-            label: "Rest easy",
-            text: `Our operations team provides proactive repairs, hygiene upkeep, and prompt response times to keep machines running perfectly 24/7.`,
-        },
-    ];
 
     useEffect(() => {
         if (
@@ -143,9 +143,9 @@ export default function PerksSection() {
                 },
             });
 
-            perks.forEach((_, index) => {
+            for (let i = 0; i < perks.length; i++) {
                 tl.to({}, { duration: 1 });
-            });
+            }
 
             // FIXED: Horizontal videos scroll - use same scroll range
             if (videosRef.current) {

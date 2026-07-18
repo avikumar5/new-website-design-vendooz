@@ -3,7 +3,6 @@ import React from 'react';
 import { useEffect, useRef } from "react";
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WorkPageData, getImageUrl, getPublishedWorkCards } from '../../lib/static_data';
@@ -20,7 +19,6 @@ interface HeroWorkSectionProps {
 }
 
 export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
-  const pathname = usePathname();
   const { isTransitionComplete } = useTransitionContext();
 
   const stat1Ref = useRef<HTMLDivElement>(null);
@@ -105,14 +103,6 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
   const handleMouseLeave = (index: number) => {
     gsap.to(ctaRefs.current[index], { y: -20, opacity: 0, duration: 0.4, ease: "power2.out" });
   };
-
-  const links = [
-    { href: "/", label: "Home" },
-    { href: "/services", label: "Services" },
-    { href: "/work", label: "Work" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-  ];
 
   return (
     <section className="bg-surface text-text flex flex-col relative">
