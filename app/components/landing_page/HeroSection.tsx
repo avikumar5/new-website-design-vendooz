@@ -167,13 +167,13 @@ export default function HeroSection() {
             {isTransitionComplete ? (
               <SplitTextReveal
                 text="Smart Vending"
-                className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[0.9] tracking-tight font-sans"
+                className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[1.1] tracking-tight font-sans"
                 as="h2"
                 delay={1.2}
                 stagger={0.02}
               />
             ) : (
-              <h2 className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[0.9] tracking-tight font-sans opacity-0">Smart Vending</h2>
+              <h2 className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[1.1] tracking-tight font-sans opacity-0">Smart Vending</h2>
             )}
           </div>
         </div>
@@ -206,13 +206,13 @@ export default function HeroSection() {
             {isTransitionComplete ? (
               <SplitTextReveal
                 text="kiosks & markets"
-                className="text-[11vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[6.8vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight text-right lg:text-right"
+                className="text-[11vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[6.8vw] xl:text-[6vw] font-bold leading-[1.1] tracking-tight text-right lg:text-right"
                 as="h2"
                 delay={1.4}
                 stagger={0.02}
               />
             ) : (
-              <h2 className="text-[11vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[6.8vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight opacity-0 text-right">kiosks & markets</h2>
+              <h2 className="text-[11vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[6.8vw] xl:text-[6vw] font-bold leading-[1.1] tracking-tight opacity-0 text-right">kiosks & markets</h2>
             )}
           </div>
         </div>
@@ -242,13 +242,13 @@ export default function HeroSection() {
             {isTransitionComplete ? (
               <SplitTextReveal
                 text="for modern spaces"
-                className="text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight text-left lg:text-left"
+                className="text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] font-bold leading-[1.1] tracking-tight text-left lg:text-left"
                 as="h2"
                 delay={1.6}
                 stagger={0.02}
               />
             ) : (
-              <h2 className="text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] font-bold leading-[0.9] tracking-tight opacity-0 text-left">for modern spaces</h2>
+              <h2 className="text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] font-bold leading-[1.1] tracking-tight opacity-0 text-left">for modern spaces</h2>
             )}
           </div>
         </div>

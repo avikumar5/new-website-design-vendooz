@@ -339,7 +339,7 @@ interface HeroServiceSectionProps {
               {isTransitionComplete && (
                 <SplitTextReveal
                   text={heroHeadings[0]?.text || "Services"}
-                  className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight"
+                  className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[1.1] tracking-tight"
                   as="h2"
                   delay={1}
                   duration={0.8}
@@ -375,7 +375,7 @@ interface HeroServiceSectionProps {
               {isTransitionComplete && (
                 <SplitTextReveal
                   text={heroHeadings[1]?.text || "from concept"}
-                  className="h2-right text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight"
+                  className="h2-right text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[1.1] tracking-tight"
                   as="h2"
                   delay={1}
                   duration={0.8}
@@ -411,7 +411,7 @@ interface HeroServiceSectionProps {
               {isTransitionComplete && (
                 <SplitTextReveal
                   text={heroHeadings[2]?.text || "to completion"}
-                  className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight"
+                  className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[1.1] tracking-tight"
                   as="h2"
                   delay={1}
                   duration={0.8}

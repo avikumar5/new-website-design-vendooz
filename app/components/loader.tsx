@@ -6,7 +6,6 @@ import { useTransitionContext } from "./TransitionProvider";
 const greetings = [
   "Hello", // English
   "नमस्ते", // Hindi
-  "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ", // Punjabi
   "નમસ્તે", // Gujarati
 ];
 
@@ -15,18 +14,9 @@ export default function Loader() {
   const { setTransitionComplete } = useTransitionContext();
   const loaderRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLHeadingElement>(null);
+  const logoContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Check if loader has already played in this session
-    const hasPlayed = sessionStorage.getItem("loaderPlayed");
-    if (hasPlayed) {
-      setTransitionComplete(true);
-      setShowLoader(false);
-      return;
-    }
-
-    sessionStorage.setItem("loaderPlayed", "true");
-
     // Lock body scroll
     const body = document.body;
     body.style.overflow = "hidden";
@@ -48,6 +38,41 @@ export default function Loader() {
         return span;
       });
       return words;
+    }
+
+    function showLogoTransition() {
+      if (!preloader || !logoContainerRef.current) return;
+
+      // Animate the logo container in smoothly with scale
+      gsap.fromTo(
+        logoContainerRef.current,
+        { opacity: 0, scale: 0.95 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.6,
+          ease: "power2.out",
+          onComplete: () => {
+            // Hold the logo on screen for a moment
+            setTimeout(() => {
+              // Dispatch completion event at the start of the slide-up
+              window.dispatchEvent(new Event("preloader-complete"));
+              setTransitionComplete(true);
+
+              // Final slide-up transition of the preloader screen
+              gsap.to(preloader, {
+                yPercent: -100,
+                duration: 0.8,
+                ease: "power4.inOut",
+                onComplete: () => {
+                  body.style.overflow = "";
+                  setShowLoader(false);
+                },
+              });
+            }, 900);
+          },
+        }
+      );
     }
 
     function runAnimationCycle() {
@@ -87,24 +112,12 @@ export default function Loader() {
             if (currentIndex < greetings.length) {
               runAnimationCycle();
             } else {
-              // Dispatch completion event at the start of the slide-up
-              window.dispatchEvent(new Event("preloader-complete"));
-              setTransitionComplete(true);
-
-              // Final slide-up transition of the preloader screen
-              gsap.to(preloader, {
-                yPercent: -100,
-                duration: 0.8,
-                ease: "power4.inOut",
-                onComplete: () => {
-                  body.style.overflow = "";
-                  setShowLoader(false);
-                },
-              });
+              // Cycle finished - transition to the brand logo!
+              showLogoTransition();
             }
           },
         });
-      }, 750); // Reading delay duration before starting out animation
+      }, 700); // Reading delay duration before starting out animation
     }
 
     // Wait for custom fonts to load completely before running the animation to prevent FOUC / resizing flash
@@ -129,9 +142,9 @@ export default function Loader() {
       id="preloader"
       className="fixed inset-0 z-[999] flex items-center justify-center bg-primary"
     >
-      <div className="flex flex-col items-center gap-6">
+      <div className="flex flex-col items-center justify-center relative w-full h-full">
         {/* Greeting Text Container */}
-        <div className="flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center">
           <h2
             ref={textRef}
             id="preloader-text"
@@ -139,6 +152,23 @@ export default function Loader() {
           >
             Hello
           </h2>
+        </div>
+
+        {/* Logo Container */}
+        <div
+          ref={logoContainerRef}
+          className="absolute inset-0 flex items-center justify-center opacity-0 pointer-events-none"
+        >
+          <div className="flex flex-col items-center justify-center">
+            <span className="text-xl sm:text-2xl font-bold text-white uppercase tracking-widest text-white/80 select-none">
+              Let's
+            </span>
+            <img
+              src="/logo_full1.png"
+              alt="Vendooz Logo"
+              className="w-[75vw] max-w-[340px] sm:max-w-[440px] md:max-w-[540px] lg:max-w-[600px] object-contain select-none -mt-20 sm:-mt-28 md:-mt-36"
+            />
+          </div>
         </div>
       </div>
     </div>
