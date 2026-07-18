@@ -742,7 +742,7 @@ const ContactForm: React.FC = () => {
             )}
             <div
               className={`w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full transition-colors duration-300 ${3 === currentStep
-                ? "bg-primary"
+                ? "bg-accent"
                 : 3 < currentStep
                   ? "bg-primary"
                   : "bg-surface-2"

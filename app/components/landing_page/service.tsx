@@ -14,6 +14,11 @@ const Services = () => {
     const gradientRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
+        if (typeof window !== "undefined") {
+            const mediaQuery = window.matchMedia("(min-width: 1024px)");
+            if (!mediaQuery.matches) return;
+        }
+
         const video = videoRef.current;
         const section = sectionRef.current;
         if (!video || !section) return;
@@ -121,7 +126,7 @@ const Services = () => {
     }, []);
 
     return (
-        <section ref={sectionRef} className="services-section relative w-full overflow-hidden">
+        <section ref={sectionRef} className="services-section relative w-full overflow-hidden hidden lg:block">
             {/* ✅ Top Heading Bar */}
             <div className="absolute top-0 left-0 w-full bg-surface z-20"></div>
 

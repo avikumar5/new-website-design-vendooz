@@ -210,7 +210,7 @@ const ConstructionService: React.FC<ConstructionServiceProps> = ({ constructionC
         <div className="bg-surface text-secondary py-8 2xl:py-12 3xl:py-16 px-6 2xl:px-10 3xl:px-14 flex items-center">
           <div className="max-w-screen mx-auto w-full">
             <div className="flex items-center mb-8 2xl:mb-10 3xl:mb-12">
-              <div className="w-3 h-3 2xl:w-4 2xl:h-4 3xl:w-5 3xl:h-5 bg-yellow-400 rounded-full mr-4 2xl:mr-5 3xl:mr-6"></div>
+              <div className="w-3 h-3 2xl:w-4 2xl:h-4 3xl:w-5 3xl:h-5 bg-primary rounded-full mr-4 2xl:mr-5 3xl:mr-6"></div>
               <h2 className="text-lg 2xl:text-xl 3xl:text-2xl font-medium text-secondary">Our construction zones</h2>
             </div>
 

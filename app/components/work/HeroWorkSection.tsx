@@ -25,6 +25,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
   const stat2Ref = useRef<HTMLDivElement>(null);
   const galleryRefs = useRef<(HTMLDivElement | null)[]>([]);
   const ctaRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const titleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
 
   // Filter published work cards and prepare image URLs
   const publishedCards = getPublishedWorkCards(data.workCards).map(card => ({
@@ -54,6 +55,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
     }
 
     gsap.set(ctaRefs.current, { y: -20, opacity: 0 });
+    gsap.set(titleRefs.current, { y: 20, opacity: 0 });
 
     const setupScrollTriggers = () => {
       galleryRefs.current.forEach((el) => {
@@ -98,10 +100,12 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
 
   const handleMouseEnter = (index: number) => {
     gsap.to(ctaRefs.current[index], { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" });
+    gsap.to(titleRefs.current[index], { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" });
   };
 
   const handleMouseLeave = (index: number) => {
     gsap.to(ctaRefs.current[index], { y: -20, opacity: 0, duration: 0.4, ease: "power2.out" });
+    gsap.to(titleRefs.current[index], { y: 20, opacity: 0, duration: 0.4, ease: "power2.out" });
   };
 
   return (
@@ -114,12 +118,12 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
         </div>
       </div>
       {/* Hero Content */}
-      <div className="relative z-10 container max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 flex-grow flex flex-col justify-center py-10">
+      <div className="relative z-10 container max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 flex-grow flex flex-col justify-center pb-12 md:pb-20">
         {/* Main Title */}
         {isTransitionComplete && (
           <SplitTextReveal
             text={data.h1}
-            className="text-[7vw] font-bold leading-none mb-20 2xl:mb-28 3xl:mb-36"
+            className="text-[7vw] font-bold leading-none mb-10"
             as="h1"
             delay={1}
             duration={0.8}
@@ -152,10 +156,10 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
                 text={data.description}
                 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl font-medium leading-snug text-text-muted mb-6 sm:mb-8 2xl:mb-10 3xl:mb-12"
                 as="h2"
-                delay={1.2}
+                delay={1}
                 duration={0.8}
-                stagger={0.01}
-                ease="power1.out"
+                stagger={0.02}
+                ease="power3.out"
               />
             )}
           </div>
@@ -163,7 +167,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
 
         {/* Portfolio Gallery */}
         {publishedCards.length > 0 ? (
-          <div className="mt-32 2xl:mt-40 3xl:mt-52 mb-20 2xl:mb-28 3xl:mb-36">
+          <div className="py-12 md:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 2xl:gap-x-20 3xl:gap-x-28 gap-y-20 2xl:gap-y-28 3xl:gap-y-36">
               {publishedCards.map((card, index) => (
                 <div
@@ -184,9 +188,12 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="mt-4 2xl:mt-6 3xl:mt-8 flex justify-between items-center">
+                  <div className="mt-4 flex justify-between items-center">
                     <div>
-                      <h3 className="text-text text-sm 2xl:text-base 3xl:text-lg font-medium">
+                      <h3
+                        ref={el => { titleRefs.current[index] = el; }}
+                        className="text-text text-sm 2xl:text-base 3xl:text-lg font-medium"
+                      >
                         {String(index + 1).padStart(3, '0')}.{card.type.toUpperCase()} <span className="text-accent">•</span> {card.name}
                       </h3>
                     </div>

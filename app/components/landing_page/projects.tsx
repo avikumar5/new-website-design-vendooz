@@ -10,16 +10,7 @@ if (typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
 }
 
-const splitText = (element: HTMLElement) => {
-    if (!element) return;
-    const words = element.innerText.split(" ");
-    element.innerHTML = words
-        .map(
-            (word) =>
-                `<span class="inline-block opacity-0 translate-y-6">${word}&nbsp;</span>`
-        )
-        .join("");
-};
+
 
 const Projects = () => {
     const sectionRef = useRef<HTMLDivElement>(null);
@@ -28,22 +19,7 @@ const Projects = () => {
         const section = sectionRef.current;
         if (!section) return;
 
-        const textEls = section.querySelectorAll("h2, span, p, .button-text");
-        textEls.forEach((el) => splitText(el as HTMLElement));
 
-        gsap.utils.toArray<HTMLElement>(".inline-block").forEach((word, i) => {
-            gsap.to(word, {
-                scrollTrigger: {
-                    trigger: word,
-                    start: "top 90%",
-                },
-                y: 0,
-                opacity: 1,
-                ease: "power3.out",
-                duration: 0.6,
-                delay: (i % 10) * 0.03,
-            });
-        });
 
         const img = section.querySelector(".project-image");
         if (img) {
@@ -67,7 +43,7 @@ const Projects = () => {
     return (
         <div
             ref={sectionRef}
-            className="bg-surface py-16 sm:py-20 xl:py-24 2xl:py-32 px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-20 text-white"
+            className="bg-surface py-12 md:py-20 px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-20 text-white"
         >
             {/* Header Section */}
             <div className="relative flex items-center gap-3 xl:gap-4 2xl:gap-5 mb-10 xl:mb-12 2xl:mb-16">
@@ -100,18 +76,49 @@ const Projects = () => {
                 {/* Project Details */}
                 <div className="space-y-6 xl:space-y-8 2xl:space-y-10">
                     <div>
-                        <h2 className="text-lg sm:text-xl xl:text-2xl 2xl:text-3xl font-light mb-4 xl:mb-5 2xl:mb-6">
+                        <h2 className="text-lg sm:text-xl xl:text-2xl 2xl:text-3xl mb-4 xl:mb-5 2xl:mb-6">
                             <SplitTextReveal
                                 text="Metro Station Cashless Setup"
                                 className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold"
                                 as="span"
                                 triggerOnScroll={true}
+                                delay={1}
+                                duration={0.8}
+                                stagger={0.02}
+                                ease="power3.out"
                             />
                         </h2>
-                        <div className="space-y-1 xl:space-y-2 text-gray-400 text-sm sm:text-base xl:text-lg 2xl:text-xl">
-                            <p>Transportation Hub</p>
-                            <p>2024</p>
-                            <p>Central Hub</p>
+                        <div className="space-y-1 xl:space-y-2 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl">
+                            <SplitTextReveal
+                                text="Transportation Hub"
+                                className="block"
+                                as="p"
+                                triggerOnScroll={true}
+                                delay={1}
+                                duration={0.8}
+                                stagger={0.02}
+                                ease="power3.out"
+                            />
+                            <SplitTextReveal
+                                text="2024"
+                                className="block"
+                                as="p"
+                                triggerOnScroll={true}
+                                delay={1}
+                                duration={0.8}
+                                stagger={0.02}
+                                ease="power3.out"
+                            />
+                            <SplitTextReveal
+                                text="Central Hub"
+                                className="block"
+                                as="p"
+                                triggerOnScroll={true}
+                                delay={1}
+                                duration={0.8}
+                                stagger={0.02}
+                                ease="power3.out"
+                            />
                         </div>
                     </div>
 

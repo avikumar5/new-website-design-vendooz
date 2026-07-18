@@ -326,6 +326,10 @@ interface HeroServiceSectionProps {
                   text={sideTexts[0]?.text || ""}
                   className="side-text text-lg xl:text-xl 2xl:text-2xl 3xl:text-3xl font-light block"
                   as="span"
+                  delay={1}
+                  duration={0.8}
+                  stagger={0.02}
+                  ease="power3.out"
                 />
               )}
             </div>
@@ -337,6 +341,10 @@ interface HeroServiceSectionProps {
                   text={heroHeadings[0]?.text || "Services"}
                   className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight"
                   as="h2"
+                  delay={1}
+                  duration={0.8}
+                  stagger={0.02}
+                  ease="power3.out"
                 />
               )}
             </div>
@@ -354,6 +362,10 @@ interface HeroServiceSectionProps {
                   text={sideTexts[1]?.text || ""}
                   className="side-text text-lg xl:text-xl 2xl:text-2xl 3xl:text-3xl font-light block"
                   as="span"
+                  delay={1}
+                  duration={0.8}
+                  stagger={0.02}
+                  ease="power3.out"
                 />
               )}
             </div>
@@ -365,6 +377,10 @@ interface HeroServiceSectionProps {
                   text={heroHeadings[1]?.text || "from concept"}
                   className="h2-right text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight"
                   as="h2"
+                  delay={1}
+                  duration={0.8}
+                  stagger={0.02}
+                  ease="power3.out"
                 />
               )}
             </div>
@@ -382,6 +398,10 @@ interface HeroServiceSectionProps {
                   text={sideTexts[2]?.text || ""}
                   className="side-text text-lg xl:text-xl 2xl:text-2xl 3xl:text-3xl font-light block"
                   as="span"
+                  delay={1}
+                  duration={0.8}
+                  stagger={0.02}
+                  ease="power3.out"
                 />
               )}
             </div>
@@ -393,6 +413,10 @@ interface HeroServiceSectionProps {
                   text={heroHeadings[2]?.text || "to completion"}
                   className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[0.9] tracking-tight"
                   as="h2"
+                  delay={1}
+                  duration={0.8}
+                  stagger={0.02}
+                  ease="power3.out"
                 />
               )}
             </div>

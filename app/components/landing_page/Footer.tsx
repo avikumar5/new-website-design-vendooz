@@ -149,7 +149,7 @@ export default function Footer() {
             className="bg-surface text-text-muted overflow-hidden"
         >
             {/* Top Section */}
-            <div className="max-w-screen mx-auto px-6 md:px-8 xl:px-12 2xl:px-16 py-12 md:py-16 xl:py-20 2xl:py-24 grid grid-cols-1 md:grid-cols-2 gap-12 xl:gap-16 2xl:gap-20 border-b border-border relative">
+            <div className="max-w-screen mx-auto px-6 md:px-8 xl:px-12 2xl:px-16 py-12 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-12 xl:gap-16 2xl:gap-20 border-b border-border relative">
                 {/* Left: Navigation */}
                 <div className="footer-left">
                     <ul className="space-y-2 md:space-y-3 xl:space-y-4 text-xl md:text-2xl xl:text-3xl 2xl:text-4xl px-8 xl:px-12 2xl:px-16">
@@ -257,7 +257,7 @@ export default function Footer() {
             ></div>
 
             {/* Bottom Section */}
-            <div className="footer-bottom max-w-screen mx-auto px-12 md:px-20 xl:px-24 2xl:px-32 py-6 xl:py-8 2xl:py-10 flex flex-col md:flex-row items-center justify-between text-xs md:text-sm xl:text-base 2xl:text-lg text-text-muted gap-2 xl:gap-3">
+            <div className="footer-bottom max-w-screen mx-auto px-12 md:px-20 xl:px-24 2xl:px-32 py-6 flex flex-col md:flex-row items-center justify-between text-xs md:text-sm xl:text-base 2xl:text-lg text-text-muted gap-2 xl:gap-3">
                 {/* Left Logo */}
                 <div className="relative w-32 h-12 md:w-40 md:h-16 xl:w-48 xl:h-20 2xl:w-56 2xl:h-24">
                     <Image

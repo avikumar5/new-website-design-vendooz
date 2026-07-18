@@ -69,7 +69,7 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                 ref={aboutSectionRef}
                 className="relative w-full bg-surface flex items-center font-sans overflow-hidden"
             >
-                <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 py-12 sm:py-16 lg:py-24 xl:py-28 2xl:py-36 w-full">
+                <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 py-12 md:py-20 w-full">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 2xl:gap-16 items-center">
                         {/* Left Content */}
                         <div className="lg:col-span-8">
