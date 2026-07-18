@@ -89,3 +89,14 @@ body {
   border: 2px solid #FAF9F6;
   /* adds a light border around thumb */
 }
+
+/* Override global scrollbar rules to hide scrollbars on specific containers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}

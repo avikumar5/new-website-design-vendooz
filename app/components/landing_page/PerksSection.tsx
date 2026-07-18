@@ -1,7 +1,8 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useTransitionContext } from "../TransitionProvider";
 
 if (typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
@@ -33,7 +34,7 @@ const perks = [
     {
         title: "Cashless Systems",
         label: "Pay it",
-        text: `Enjoy super fast touchless payments including Apple Pay, Google Pay, and campus card integrations for dynamic grab-and-go convenience.`,
+        text: `Enjoy super fast touchless payments including Apple Pay, Google Pay, and campus card integrations for grab-and-go convenience.`,
     },
     {
         title: "Worry-free Support",
@@ -43,6 +44,7 @@ const perks = [
 ];
 
 export default function PerksSection() {
+    const { isTransitionComplete } = useTransitionContext();
     const sectionRef = useRef<HTMLDivElement>(null);
     const headingRef = useRef<HTMLHeadingElement>(null);
     const descRef = useRef<HTMLParagraphElement>(null);
@@ -52,7 +54,28 @@ export default function PerksSection() {
     const labelTextRef = useRef<HTMLSpanElement>(null);
     const labelWrapperRef = useRef<HTMLDivElement>(null);
 
+    const [activeMobileIndex, setActiveMobileIndex] = useState(0);
+
+    const handleMobileScroll = (e: React.UIEvent<HTMLDivElement>) => {
+        const container = e.currentTarget;
+        const scrollLeft = container.scrollLeft;
+        const scrollWidth = container.scrollWidth;
+        const clientWidth = container.clientWidth;
+        
+        const maxScroll = scrollWidth - clientWidth;
+        if (maxScroll <= 0) return;
+        
+        const percentage = scrollLeft / maxScroll;
+        const index = Math.min(
+            Math.round(percentage * (perks.length - 1)),
+            perks.length - 1
+        );
+        setActiveMobileIndex(index);
+    };
+
     useEffect(() => {
+        if (!isTransitionComplete) return;
+
         if (
             !sectionRef.current ||
             !headingRef.current ||
@@ -65,179 +88,177 @@ export default function PerksSection() {
         )
             return;
 
-        // Split initial text into spans
-        splitText(headingRef.current);
-        splitText(descRef.current);
-
         let currentIndex = 0;
-        let isAnimating = false;
 
         const ctx = gsap.context(() => {
-            // Animate intro text
-            gsap.fromTo(
-                [headingRef.current?.querySelectorAll("span"), descRef.current?.querySelectorAll("span")],
-                { y: 20, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    stagger: 0.01,
-                    duration: 0.6,
-                    ease: "power2.out"
-                }
-            );
+            let mm = gsap.matchMedia();
 
-            // Function to animate text changes
-            const animateTextChange = (index: number) => {
-                if (isAnimating || index === currentIndex) return;
+            mm.add("(min-width: 768px)", () => {
+                // Split initial text into spans for desktop animations
+                if (headingRef.current) splitText(headingRef.current);
+                if (descRef.current) splitText(descRef.current);
 
-                isAnimating = true;
-                const perk = perks[index];
+                // Animate intro text
+                gsap.fromTo(
+                    [headingRef.current?.querySelectorAll("span"), descRef.current?.querySelectorAll("span")],
+                    { y: 20, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        stagger: 0.01,
+                        duration: 0.6,
+                        ease: "power2.out"
+                    }
+                );
 
-                gsap.to([
-                    headingRef.current?.querySelectorAll("span"),
-                    descRef.current?.querySelectorAll("span")
-                ], {
-                    y: -20,
-                    opacity: 0,
-                    stagger: 0.02,
-                    duration: 0.4,
-                    ease: "power2.in",
-                    onComplete: () => {
+                // Synchronized function to animate label and text changes
+                const transitionToPerk = (index: number) => {
+                    if (index === currentIndex) return;
+
+                    currentIndex = index;
+                    const perk = perks[index];
+
+                    // Kill running tweens on these elements to avoid overlap conflicts
+                    gsap.killTweensOf([headingRef.current, descRef.current, labelTextRef.current]);
+                    if (headingRef.current) gsap.killTweensOf(headingRef.current.querySelectorAll("span"));
+                    if (descRef.current) gsap.killTweensOf(descRef.current.querySelectorAll("span"));
+
+                    // 1. Label fade-out and fade-in
+                    if (labelTextRef.current) {
+                        gsap.to(labelTextRef.current, {
+                            opacity: 0,
+                            x: -10,
+                            duration: 0.2,
+                            ease: "power2.in",
+                            onComplete: () => {
+                                if (labelTextRef.current && currentIndex === index) {
+                                    labelTextRef.current.innerText = perk.label;
+                                    gsap.fromTo(labelTextRef.current, {
+                                        opacity: 0,
+                                        x: 10
+                                    }, {
+                                        opacity: 1,
+                                        x: 0,
+                                        duration: 0.25,
+                                        ease: "power2.out"
+                                    });
+                                }
+                            }
+                        });
+                    }
+
+                    // 2. Title & Description fade-out and fade-in
+                    const headingSpans = headingRef.current?.querySelectorAll("span");
+                    const descSpans = descRef.current?.querySelectorAll("span");
+                    const targets = [];
+                    if (headingSpans) targets.push(...Array.from(headingSpans));
+                    if (descSpans) targets.push(...Array.from(descSpans));
+
+                    if (targets.length > 0) {
+                        gsap.to(targets, {
+                            y: -15,
+                            opacity: 0,
+                            stagger: 0.006,
+                            duration: 0.2,
+                            ease: "power2.in",
+                            onComplete: () => {
+                                if (headingRef.current && descRef.current && currentIndex === index) {
+                                    headingRef.current.innerText = perk.title;
+                                    descRef.current.innerText = perk.text;
+                                    splitText(headingRef.current);
+                                    splitText(descRef.current);
+
+                                    const newHeadingSpans = headingRef.current.querySelectorAll("span");
+                                    const newDescSpans = descRef.current.querySelectorAll("span");
+                                    const newTargets = [...Array.from(newHeadingSpans), ...Array.from(newDescSpans)];
+
+                                    gsap.fromTo(
+                                        newTargets,
+                                        { y: 15, opacity: 0 },
+                                        {
+                                            y: 0,
+                                            opacity: 1,
+                                            stagger: 0.01,
+                                            duration: 0.4,
+                                            ease: "power2.out"
+                                        }
+                                    );
+                                }
+                            }
+                        });
+                    } else {
                         if (headingRef.current && descRef.current) {
                             headingRef.current.innerText = perk.title;
                             descRef.current.innerText = perk.text;
                             splitText(headingRef.current);
                             splitText(descRef.current);
-
-                            gsap.fromTo(
-                                [headingRef.current.querySelectorAll("span"), descRef.current.querySelectorAll("span")],
-                                { y: 20, opacity: 0 },
-                                {
-                                    y: 0,
-                                    opacity: 1,
-                                    stagger: 0.03,
-                                    duration: 0.6,
-                                    ease: "power2.out",
-                                    onComplete: () => {
-                                        isAnimating = false;
-                                        currentIndex = index;
-                                    }
-                                }
-                            );
                         }
                     }
-                });
-            };
+                };
 
-            // FIXED: Use consistent scroll range for all animations
-            const scrollEnd = "+=1000"; // Same end point for all animations
+                const setupAnimations = () => {
+                    const container = sectionRef.current;
+                    const wrapper = labelWrapperRef.current;
+                    const videosElement = videosRef.current;
+                    if (!container || !wrapper || !videosElement) return;
 
-            // Main scroll-driven timeline
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top top",
-                    end: scrollEnd, // Use consistent scroll range
-                    pin: true,
-                    scrub: 0.4,
-                },
-            });
-
-            for (let i = 0; i < perks.length; i++) {
-                tl.to({}, { duration: 1 });
-            }
-
-            // FIXED: Horizontal videos scroll - use same scroll range
-            if (videosRef.current) {
-                gsap.fromTo(videosRef.current,
-                    {
-                        x: 0      // Start at the beginning (first video fully visible)
-                    }, {
-                    x: () => -(videosRef.current!.scrollWidth - window.innerWidth),
-                    ease: "none",
-                    duration: 0.3,
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: "top top",
-                        end: scrollEnd, // FIXED: Use same end point as other animations
-                        scrub: 0.4,
-                    },
-                });
-            }
-
-            // Animate labelWrapper (dot + line + text) together
-            if (labelWrapperRef.current && sectionRef.current) {
-                gsap.delayedCall(0.1, () => {
-                    const container = sectionRef.current!;
-                    const wrapper = labelWrapperRef.current!;
-
-                    const containerRect = container.getBoundingClientRect();
-                    const containerInnerWidth = container.querySelector('.max-w-screen')?.clientWidth || containerRect.width;
+                    const containerInnerWidth = container.querySelector('.max-w-screen')?.clientWidth || container.clientWidth;
                     const wrapperWidth = wrapper.offsetWidth;
+                    const maxMovement = containerInnerWidth - wrapperWidth;
+                    const videosScrollMax = -(videosElement.scrollWidth - window.innerWidth);
 
-                    const maxMovement = Math.max(containerInnerWidth - wrapperWidth + 500, 1000);
-
-                    gsap.fromTo(labelWrapperRef.current, {
-                        x: 0
-                    }, {
-                        x: maxMovement,
-                        ease: "none",
+                    const tl = gsap.timeline({
                         scrollTrigger: {
-                            trigger: sectionRef.current,
+                            trigger: container,
                             start: "top top",
-                            end: scrollEnd, // FIXED: Use same end point
-                            scrub: 0.2,
+                            end: "+=2400", // Pinned scroll range
+                            pin: true,
+                            scrub: 0.4,
+                            onUpdate: (self) => {
+                                const progress = self.progress;
+                                const targetIndex = Math.min(
+                                    Math.floor(progress * perks.length),
+                                    perks.length - 1
+                                );
+
+                                if (targetIndex !== currentIndex) {
+                                    transitionToPerk(targetIndex);
+                                }
+                            }
                         },
                     });
-                });
 
-                // Label text changes
-                ScrollTrigger.create({
-                    trigger: sectionRef.current,
-                    start: "top top",
-                    end: scrollEnd, // FIXED: Use same end point
-                    scrub: 0.4,
-                    onUpdate: (self) => {
-                        const progress = self.progress;
-                        const sectionProgress = progress * (perks.length - 1);
-                        const targetIndex = Math.min(Math.floor(sectionProgress + 0.15), perks.length - 1);
+                    // Attach horizontal scroll animations to the main pinned timeline
+                    tl.fromTo(wrapper,
+                        { x: 0 },
+                        { x: maxMovement, ease: "none" },
+                        0
+                    );
 
-                        if (labelTextRef.current && labelTextRef.current.innerText !== perks[targetIndex].label) {
-                            gsap.to(labelTextRef.current, {
-                                opacity: 0,
-                                x: -10,
-                                duration: 0.3,
-                                ease: "power2.in",
-                                onComplete: () => {
-                                    if (labelTextRef.current) {
-                                        labelTextRef.current.innerText = perks[targetIndex].label;
-                                        gsap.fromTo(labelTextRef.current, {
-                                            opacity: 0,
-                                            x: 10
-                                        }, {
-                                            opacity: 1,
-                                            x: 0,
-                                            duration: 0.4,
-                                            ease: "power2.out"
-                                        });
-                                    }
-                                }
-                            });
-                        }
+                    tl.fromTo(videosElement,
+                        { x: 0 },
+                        { x: videosScrollMax, ease: "none" },
+                        0
+                    );
+                };
 
-                        const delayedIndex = Math.min(Math.floor(sectionProgress + 0.4), perks.length - 1);
-                        if (delayedIndex !== currentIndex && !isAnimating) {
-                            gsap.delayedCall(0.2, () => {
-                                animateTextChange(delayedIndex);
-                            });
-                        }
-                    }
-                });
-            }
+                let timeoutId: NodeJS.Timeout;
+
+                timeoutId = setTimeout(() => {
+                    setupAnimations();
+                    ScrollTrigger.refresh();
+                }, 100);
+
+                return () => {
+                    clearTimeout(timeoutId);
+                };
+            });
         }, sectionRef);
 
-        return () => ctx.revert();
-    }, []);
+        return () => {
+            ctx.revert();
+        };
+    }, [isTransitionComplete]);
 
     const videos = [
         "/Capture it-transcode.mp4",
@@ -249,13 +270,14 @@ export default function PerksSection() {
     return (
         <section
             ref={sectionRef}
-            className="w-full h-screen bg-surface py-20 px-6 md:px-12 lg:px-20 relative flex flex-col"
+            className="w-full md:h-screen bg-surface py-12 md:py-20 px-6 md:px-12 lg:px-20 relative flex flex-col overflow-hidden"
         >
-            <div className="max-w-screen mx-auto relative flex-1 flex flex-col" style={{ zIndex: 1 }}>
+            {/* Desktop Layout */}
+            <div className="hidden md:flex max-w-screen mx-auto relative flex-1 flex flex-col w-full" style={{ zIndex: 1 }}>
                 {/* Label wrapper (dot + line + label move together) */}
                 <div
                     ref={labelWrapperRef}
-                    className="flex items-center gap-2 mb-4 relative mt-8 md:mt-12 lg:mt-16"
+                    className="flex items-center gap-2 mb-4 relative mt-8 md:mt-12 lg:mt-16 w-fit"
                 >
                     {/* Line behind the dot */}
                     <div
@@ -312,6 +334,64 @@ export default function PerksSection() {
                                 className="w-[800px] h-[300px] object-cover"
                             />
                         ))}
+                    </div>
+                </div>
+            </div>
+
+            {/* Mobile Layout */}
+            <div className="block md:hidden w-full relative z-10" style={{ zIndex: 1 }}>
+                {/* Header with dot and horizontal line */}
+                <div className="flex items-center gap-2 mb-6 w-full">
+                    <div className="w-2.5 h-2.5 rounded-full bg-primary" />
+                    <span className="text-text font-bold uppercase tracking-wider text-xs">Our perks</span>
+                    <div className="flex-1 h-[1px] bg-border/40 ml-2" />
+                </div>
+                
+                {/* Horizontal scroll container for cards */}
+                <div 
+                    onScroll={handleMobileScroll}
+                    className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 -mx-6 px-6 no-scrollbar"
+                >
+                    {perks.map((perk, index) => (
+                        <div 
+                            key={index} 
+                            className="w-[82vw] shrink-0 snap-start flex flex-col px-1"
+                        >
+                            {/* Video */}
+                            <div className="w-full aspect-[16/10] rounded-xl overflow-hidden bg-black/10">
+                                <video
+                                    src={videos[index]}
+                                    muted
+                                    loop
+                                    autoPlay
+                                    playsInline
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                            {/* Text content */}
+                            <h3 className="text-3xl font-semibold text-text mt-4 tracking-tight">
+                                {perk.title}
+                            </h3>
+                            <p className="text-text-muted text-base leading-relaxed mt-2 pr-4">
+                                {perk.text}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Slider progress indicator on bottom right */}
+                <div className="flex flex-col items-end gap-1.5 mt-4 pr-2">
+                    <div className="flex items-center justify-between w-20 text-xs font-semibold">
+                        <span className="text-text">0{activeMobileIndex + 1}</span>
+                        <span className="text-text-muted/40">0{perks.length}</span>
+                    </div>
+                    <div className="w-20 h-[2px] bg-border/40 relative">
+                        <div 
+                            className="absolute top-0 bottom-0 left-0 bg-primary transition-all duration-300"
+                            style={{
+                                width: `${((activeMobileIndex + 1) / perks.length) * 100}%`
+                            }}
+                        />
                     </div>
                 </div>
             </div>
