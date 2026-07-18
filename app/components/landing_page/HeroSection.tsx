@@ -7,9 +7,7 @@ import SplitTextReveal from "../SplitTextReveal";
 
 export default function HeroSection() {
   const { isTransitionComplete } = useTransitionContext();
-  const bandsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const lineRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const bandsWrapperRef = useRef<HTMLDivElement>(null);
+
   const currentBgRef = useRef<HTMLDivElement>(null);
   const nextBgRef = useRef<HTMLDivElement>(null);
 
@@ -17,13 +15,7 @@ export default function HeroSection() {
   const [nextImageIndex, setNextImageIndex] = useState(1);
   const images = ["/hero-bg.avif", "/hero_2.avif", "/hero_3.avif"];
 
-  const setBandRef = (index: number) => (el: HTMLDivElement | null) => {
-    bandsRef.current[index] = el;
-  };
 
-  const setLineRef = (index: number) => (el: HTMLDivElement | null) => {
-    lineRefs.current[index] = el;
-  };
 
   // Background slideshow animation with crossfade
   useEffect(() => {
@@ -94,72 +86,11 @@ export default function HeroSection() {
     return () => clearInterval(interval);
   }, [isTransitionComplete, currentImageIndex, images.length]);
 
-  useEffect(() => {
-    if (isTransitionComplete) {
-      const entryDirs = ["-100%", "100%", "-100%", "100%"];
-      const exitDirs = ["100%", "-100%", "100%", "-100%"];
 
-      const tl = gsap.timeline({ defaults: { ease: "power4.inOut" } });
-      const validBandRefs = bandsRef.current.filter(
-        (ref): ref is HTMLDivElement => ref !== null,
-      );
-      const validLineRefs = lineRefs.current.filter(
-        (ref): ref is HTMLDivElement => ref !== null,
-      );
-
-      if (validBandRefs.length > 0) {
-        tl.fromTo(
-          validBandRefs,
-          { x: (i) => entryDirs[i] },
-          { x: "0%", duration: 1 },
-          0,
-        );
-      }
-
-      if (validLineRefs.length > 0) {
-        tl.fromTo(
-          validLineRefs,
-          {
-            scaleX: 0,
-            transformOrigin: (i) =>
-              i % 2 === 0 ? "right center" : "left center",
-          },
-          { scaleX: 1, duration: 1, ease: "power3.out" },
-          0,
-        );
-      }
-
-      if (validBandRefs.length > 0) {
-        tl.to(validBandRefs, { x: (i) => exitDirs[i], duration: 1 }, 1.5);
-      }
-
-      tl.set(bandsWrapperRef.current, { pointerEvents: "none" }).set(
-        bandsWrapperRef.current,
-        { display: "none" },
-        "+=0.1",
-      );
-    }
-  }, [isTransitionComplete]);
 
   return (
     <section className="relative w-full overflow-hidden">
-      {/* PAGE BANDS */}
-      <div
-        ref={bandsWrapperRef}
-        className="absolute inset-0 flex flex-col z-40 pointer-events-none"
-      >
-        {[0, 1, 2, 3].map((i) => (
-          <div
-            key={i}
-            ref={setBandRef(i)}
-            className="flex-1 bg-primary"
-            style={{
-              willChange: "transform",
-              transform: `translateX(${["-100%", "100%", "-100%", "100%"][i]})`,
-            }}
-          />
-        ))}
-      </div>
+
 
       {/* Background with slideshow - Two layers for crossfade */}
       <div className="absolute inset-0 -z-10">
@@ -192,14 +123,12 @@ export default function HeroSection() {
           />
         </div>
       </div>
-
       {/* Decorative Lines */}
       <div className="absolute inset-0 z-30 pointer-events-none">
         {[25, 50, 75].map((percent, i) => (
           <div
             key={i}
-            ref={setLineRef(i)}
-            className="absolute left-0 w-full border-t border-white opacity-30 scale-x-0"
+            className="absolute left-0 w-full border-t border-white opacity-30"
             style={{ top: `${percent}%` }}
           />
         ))}

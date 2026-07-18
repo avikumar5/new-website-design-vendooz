@@ -1,176 +1,144 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { useTransitionContext } from "./TransitionProvider";
+
+const greetings = [
+  "Hello", // English
+  "नमस्ते", // Hindi
+  "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ", // Punjabi
+  "નમસ્તે", // Gujarati
+];
 
 export default function Loader() {
   const [showLoader, setShowLoader] = useState(true);
   const { setTransitionComplete } = useTransitionContext();
-  const vRef = useRef<HTMLImageElement>(null);
-  const vtRef = useRef<HTMLImageElement>(null);
   const loaderRef = useRef<HTMLDivElement>(null);
-  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const lineRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  const setSectionRef = (index: number) => (el: HTMLDivElement | null) => {
-    sectionRefs.current[index] = el;
-  };
-
-  const setLineRef = (index: number) => (el: HTMLDivElement | null) => {
-    lineRefs.current[index] = el;
-  };
+  const textRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    // 👉 check if loader has already played this session
+    // Check if loader has already played in this session
     const hasPlayed = sessionStorage.getItem("loaderPlayed");
     if (hasPlayed) {
       setTransitionComplete(true);
-      setShowLoader(false); // skip rendering loader
+      setShowLoader(false);
       return;
     }
 
-    sessionStorage.setItem("loaderPlayed", "true"); // mark as played
+    sessionStorage.setItem("loaderPlayed", "true");
 
-    const tl = gsap.timeline({ defaults: { ease: "power1.out" } });
+    // Lock body scroll
+    const body = document.body;
+    body.style.overflow = "hidden";
 
-    // (1) Logo + text intro - Slide reveal animation (SplitText style)
-    // /logo.png slides down from top (-100%) to center (0%)
-    // /logo_text.png slides up from bottom (100%) to center (0%)
-    tl.fromTo(
-      vRef.current,
-      { y: "-100%" },
-      { y: "0%", duration: 0.5, delay: 0.1 }
-    )
-      .fromTo(
-        vtRef.current,
-        { y: "100%" },
-        { y: "0%", duration: 0.5, delay: 0.1 },
-        "<"
-      );
+    let currentIndex = 0;
+    const textEl = textRef.current;
+    const preloader = loaderRef.current;
 
-    const validLineRefs = lineRefs.current.filter(
-      (ref): ref is HTMLDivElement => ref !== null,
-    );
+    // Custom SplitText implementation for words
+    function splitWords(element: HTMLElement) {
+      const text = element.textContent?.trim() || "";
+      element.textContent = "";
 
-    if (validLineRefs.length > 0) {
-      tl.fromTo(
-        validLineRefs,
+      const words = text.split(" ").map((word) => {
+        const span = document.createElement("span");
+        span.textContent = word + "\u00A0"; // Preserve spacing
+        span.style.display = "inline-block";
+        element.appendChild(span);
+        return span;
+      });
+      return words;
+    }
+
+    function runAnimationCycle() {
+      if (!textEl || !preloader) return;
+
+      // Set greeting content
+      textEl.textContent = greetings[currentIndex];
+      // Make text visible
+      textEl.classList.remove("opacity-0");
+
+      // Split text into words
+      const words = splitWords(textEl);
+
+      // GSAP Staggered Fade In using fromTo to prevent layout flash
+      gsap.fromTo(
+        words,
+        { opacity: 0, y: 15 },
         {
-          scaleX: 0,
-          transformOrigin: (i) =>
-            i % 2 === 0 ? "right center" : "left center",
-        },
-        { scaleX: 1, duration: 0.5, stagger: 0.1 },
-        "-=0.2",
+          opacity: 1,
+          y: 0,
+          stagger: 0.06,
+          duration: 0.5,
+          ease: "power2.out",
+        }
       );
-    }
 
-    // Exit animation - Logo elements slide back into masks
-    tl.to(vRef.current, { y: "-100%", duration: 0.4, ease: "power1.in" }, "+=0.05")
-      .to(vtRef.current, { y: "100%", duration: 0.4, ease: "power1.in" }, "<");
-
-    const validSectionRefs = sectionRefs.current.filter(
-      (ref): ref is HTMLDivElement => ref !== null,
-    );
-
-    if (validSectionRefs.length > 0) {
-      tl.to(validSectionRefs, {
-        x: (i) => (i % 2 === 0 ? "100%" : "-100%"),
-        duration: 1,
-        ease: "power4.inOut",
-        stagger: 0.1,
-      })
-        .call(() => setTransitionComplete(true), undefined, "<+=0.1")
-        .to(loaderRef.current, {
+      // Hold, then animate out and transition to the next greeting
+      setTimeout(() => {
+        gsap.to(words, {
           opacity: 0,
-          duration: 0.1,
-          pointerEvents: "none",
-        })
-        .set(loaderRef.current, { display: "none" });
+          y: -15,
+          stagger: 0.04,
+          duration: 0.3,
+          ease: "power2.in",
+          onComplete: () => {
+            currentIndex++;
+            if (currentIndex < greetings.length) {
+              runAnimationCycle();
+            } else {
+              // Dispatch completion event at the start of the slide-up
+              window.dispatchEvent(new Event("preloader-complete"));
+              setTransitionComplete(true);
+
+              // Final slide-up transition of the preloader screen
+              gsap.to(preloader, {
+                yPercent: -100,
+                duration: 0.8,
+                ease: "power4.inOut",
+                onComplete: () => {
+                  body.style.overflow = "";
+                  setShowLoader(false);
+                },
+              });
+            }
+          },
+        });
+      }, 750); // Reading delay duration before starting out animation
     }
+
+    // Wait for custom fonts to load completely before running the animation to prevent FOUC / resizing flash
+    if (typeof document !== "undefined" && document.fonts) {
+      document.fonts.ready.then(() => {
+        runAnimationCycle();
+      });
+    } else {
+      runAnimationCycle();
+    }
+
+    return () => {
+      body.style.overflow = "";
+    };
   }, [setTransitionComplete]);
 
-  if (!showLoader) return null; // 👈 completely skip rendering after first load
+  if (!showLoader) return null;
 
   return (
     <div
       ref={loaderRef}
-      className="loader fixed inset-0 bg-primary z-[100] py-4 sm:py-6 md:py-8 overflow-hidden"
+      id="preloader"
+      className="fixed inset-0 z-[999] flex items-center justify-center bg-primary"
     >
-      {/* Loader Bands */}
-      <div className="absolute inset-0 flex flex-col pointer-events-none">
-        {[0, 1, 2, 3].map((i) => (
-          <div
-            key={i}
-            ref={setSectionRef(i)}
-            className="flex-1 bg-primary"
-            style={{
-              willChange: "transform",
-              transform: `translateX(0%)`,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Lines */}
-      <div className="absolute inset-0 z-10">
-        {[0, 1, 2].map((_, i) => (
-          <div
-            key={i}
-            ref={setLineRef(i)}
-            className="absolute left-0 w-full border-t border-white opacity-30 scale-x-0"
-            style={{ top: `${(i + 1) * 25}%` }}
-          />
-        ))}
-      </div>
-
-      {/* Logo + text - Fixed positioning */}
-      <div
-        className="flex flex-col items-center justify-center relative z-20"
-        style={{
-          marginTop: "25vh", // Fixed top margin - adjust this value as needed
-        }}
-      >
-        {/* V and T logos container - overflow hidden mask */}
-        <div className="overflow-hidden flex items-center justify-center p-1">
-          <Image
-            ref={vRef}
-            src="/logo.png"
-            alt="Logo Symbol"
-            width={80}
-            height={80}
-            priority
-            className="block"
-            style={{
-              height: "auto",
-              width: "80px",
-              transform: "translateY(-100%)", // Pre-hide outside the overflow mask on initial load
-            }}
-          />
-        </div>
-
-        {/* VT text logo - overflow hidden mask */}
-        <div
-          className="overflow-hidden flex items-center justify-center p-1"
-          style={{
-            marginTop: "-80px" // Move the text logo wrapper closer to the symbol (simulating vRef a bit down / vtRef a bit up without clipping)
-          }}
-        >
-          <Image
-            ref={vtRef}
-            src="/logo_text.png"
-            alt="Logo Text"
-            width={160}
-            height={40}
-            priority
-            className="block"
-            style={{
-              height: "auto",
-              width: "160px",
-              transform: "translateY(100%)", // Pre-hide outside the overflow mask on initial load
-            }}
-          />
+      <div className="flex flex-col items-center gap-6">
+        {/* Greeting Text Container */}
+        <div className="flex items-center justify-center">
+          <h2
+            ref={textRef}
+            id="preloader-text"
+            className="text-4xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tighter text-white opacity-0"
+          >
+            Hello
+          </h2>
         </div>
       </div>
     </div>

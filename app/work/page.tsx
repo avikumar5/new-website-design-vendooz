@@ -13,7 +13,7 @@ export default async function WorkPage() {
   return (
     <div className="bg-surface pt-16 lg:pt-0">
       <Header />
-      <Header2 textColor="white" logoFilter="brightness(10) contrast(200%)" />
+      <Header2 />
 
       <HeroWorkSection data={workData} />
       <ContactWorkSection />

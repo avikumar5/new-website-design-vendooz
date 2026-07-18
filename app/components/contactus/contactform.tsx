@@ -414,7 +414,7 @@ const ContactForm: React.FC = () => {
           <div className="flex items-center mb-8 xl:mb-10 2xl:mb-12">
             <div
               className={`w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full transition-colors duration-300 ${1 === currentStep
-                ? "bg-accent"
+                ? "bg-primary"
                 : 1 < currentStep
                   ? "bg-primary"
                   : "bg-surface-2"
@@ -570,7 +570,7 @@ const ContactForm: React.FC = () => {
             )}
             <div
               className={`w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full transition-colors duration-300 ${2 === currentStep
-                ? "bg-accent"
+                ? "bg-primary"
                 : 2 < currentStep
                   ? "bg-primary"
                   : "bg-surface-2"
@@ -742,7 +742,7 @@ const ContactForm: React.FC = () => {
             )}
             <div
               className={`w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full transition-colors duration-300 ${3 === currentStep
-                ? "bg-accent"
+                ? "bg-primary"
                 : 3 < currentStep
                   ? "bg-primary"
                   : "bg-surface-2"

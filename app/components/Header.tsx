@@ -163,7 +163,7 @@ export default function Header() {
                 {/* Menu Button with Slide Animation */}
                 <button
                     onClick={toggleMenu}
-                    className="relative flex items-center justify-center px-4 2xl:px-5 3xl:px-6 py-2 2xl:py-2.5 3xl:py-3 border border-gray-600 rounded-full transition-all duration-100 hover:bg-gray-800 focus:outline-none overflow-hidden"
+                    className="relative flex items-center justify-center px-4 2xl:px-5 3xl:px-6 py-2 2xl:py-2.5 3xl:py-3 border border-border rounded-full transition-all duration-300 hover:bg-secondary hover:text-surface focus:outline-none overflow-hidden"
                 >
                     {/* Text Container with Slide */}
                     <div className="relative w-12 2xl:w-14 3xl:w-16 h-5 2xl:h-6 3xl:h-7 overflow-hidden">
@@ -194,8 +194,8 @@ export default function Header() {
                                 : 'translate-y-0 opacity-100'
                                 }`}
                         >
-                            <span className="block w-full h-0.5 bg-white"></span>
-                            <span className="block w-full h-0.5 bg-white"></span>
+                            <span className="block w-full h-0.5 bg-current"></span>
+                            <span className="block w-full h-0.5 bg-current"></span>
                         </span>
 
                         {/* Close Icon */}
@@ -223,27 +223,27 @@ export default function Header() {
                 {/* Overlay Content (Two Columns) */}
                 <div className="grid grid-cols-1 md:grid-cols-2 h-full px-12 2xl:px-16 3xl:px-24 py-20 2xl:py-28 3xl:py-36 gap-12 2xl:gap-16 3xl:gap-20 relative">
                     {/* Vertical Divider Line */}
-                    <div className="absolute top-0 bottom-0 left-1/2 w-px bg-gray-700 hidden md:block"></div>
+                    <div className="absolute top-0 bottom-0 left-1/2 w-px bg-border hidden md:block"></div>
                     {/* Left Side: Contact Info */}
-                    <div className="hidden md:flex flex-col justify-start pt-10 text-gray-300">
+                    <div className="hidden md:flex flex-col justify-start pt-10 text-text-muted">
                         {!loading && footerContent ? (
                             <>
                                 <div>
                                     <h4 className="menu-contact-heading uppercase text-sm 2xl:text-base 3xl:text-lg mb-1 flex items-center gap-2 2xl:gap-3 3xl:gap-4 pt-10 pb-20">
-                                        <span className="w-2 h-2 2xl:w-3 2xl:h-3 3xl:w-4 3xl:h-4 bg-yellow-400 rounded-full inline-block"></span>
+                                        <span className="w-2 h-2 2xl:w-3 2xl:h-3 3xl:w-4 3xl:h-4 bg-primary rounded-full inline-block"></span>
                                         Contact us
                                     </h4>
-                                    <p className="menu-contact-info text-lg 2xl:text-xl 3xl:text-2xl font-medium">{footerContent.phone_number}</p>
-                                    <p className="menu-contact-info text-lg 2xl:text-xl 3xl:text-2xl font-medium">{footerContent.email}</p>
+                                    <p className="menu-contact-info text-lg 2xl:text-xl 3xl:text-2xl font-medium text-text">{footerContent.phone_number}</p>
+                                    <p className="menu-contact-info text-lg 2xl:text-xl 3xl:text-2xl font-medium text-text">{footerContent.email}</p>
                                 </div>
 
                                 <div className="pt-20 space-y-6 2xl:space-y-8 3xl:space-y-10">
                                     {footerContent.addresses.map((addr, index) => (
                                         <div key={addr.id || index} className="menu-address">
                                             {addr.label && (
-                                                <h5 className="text-sm 2xl:text-base 3xl:text-lg text-gray-400">{addr.label}</h5>
+                                                <h5 className="text-sm 2xl:text-base 3xl:text-lg text-text-subtle">{addr.label}</h5>
                                             )}
-                                            <p className="whitespace-pre-line text-base 2xl:text-lg 3xl:text-xl">{addr.address}</p>
+                                            <p className="whitespace-pre-line text-base 2xl:text-lg 3xl:text-xl text-text-muted">{addr.address}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -254,7 +254,7 @@ export default function Header() {
                                         {footerContent.social_links.instagram && (
                                             <Link
                                                 href={footerContent.social_links.instagram}
-                                                className="hover:text-secondary"
+                                                className="text-text-muted hover:text-primary transition-colors"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                             >
@@ -264,7 +264,7 @@ export default function Header() {
                                         {footerContent.social_links.facebook && (
                                             <Link
                                                 href={footerContent.social_links.facebook}
-                                                className="hover:text-secondary"
+                                                className="text-text-muted hover:text-primary transition-colors"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                             >
@@ -274,7 +274,7 @@ export default function Header() {
                                         {footerContent.social_links.linkedin && (
                                             <Link
                                                 href={footerContent.social_links.linkedin}
-                                                className="hover:text-secondary"
+                                                className="text-text-muted hover:text-primary transition-colors"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                             >
@@ -286,7 +286,7 @@ export default function Header() {
                             </>
                         ) : (
                             <div className="flex items-center justify-center h-full">
-                                <p className="text-gray-400 text-base 2xl:text-lg 3xl:text-xl">Loading contact info...</p>
+                                <p className="text-text-muted text-base 2xl:text-lg 3xl:text-xl">Loading contact info...</p>
                             </div>
                         )}
                     </div>
@@ -303,7 +303,7 @@ export default function Header() {
                                     className="menu-nav-link flex items-center gap-3 2xl:gap-4 3xl:gap-5"
                                 >
                                     {isActive && (
-                                        <span className="w-3 h-3 2xl:w-4 2xl:h-4 3xl:w-5 3xl:h-5 bg-yellow-400 rounded-full" />
+                                        <span className="w-3 h-3 2xl:w-4 2xl:h-4 3xl:w-5 3xl:h-5 bg-primary rounded-full" />
                                     )}
                                     <span>{link.label}</span>
                                 </TransitionLink>

@@ -271,7 +271,7 @@ export default function PerksSection() {
                     {/* Dot */}
                     <div
                         ref={dotRef}
-                        className="w-2 h-2 rounded-full bg-accent relative z-10"
+                        className="w-2 h-2 rounded-full bg-primary relative z-10"
                     />
                     {/* Label */}
                     <span

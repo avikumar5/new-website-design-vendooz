@@ -135,7 +135,7 @@ export default function Footer() {
 
     if (loading) {
         return (
-            <footer className="bg-surface text-gray-300">
+            <footer className="bg-surface text-text-muted">
                 <div className="max-w-screen mx-auto px-6 py-16 text-center">
                     <p className="text-base md:text-lg xl:text-xl 2xl:text-2xl">Loading...</p>
                 </div>
@@ -146,10 +146,10 @@ export default function Footer() {
     return (
         <footer
             ref={footerRef}
-            className="bg-surface text-gray-300 overflow-hidden"
+            className="bg-surface text-text-muted overflow-hidden"
         >
             {/* Top Section */}
-            <div className="max-w-screen mx-auto px-6 md:px-8 xl:px-12 2xl:px-16 py-12 md:py-16 xl:py-20 2xl:py-24 grid grid-cols-1 md:grid-cols-2 gap-12 xl:gap-16 2xl:gap-20 border-b border-gray-700 relative">
+            <div className="max-w-screen mx-auto px-6 md:px-8 xl:px-12 2xl:px-16 py-12 md:py-16 xl:py-20 2xl:py-24 grid grid-cols-1 md:grid-cols-2 gap-12 xl:gap-16 2xl:gap-20 border-b border-border relative">
                 {/* Left: Navigation */}
                 <div className="footer-left">
                     <ul className="space-y-2 md:space-y-3 xl:space-y-4 text-xl md:text-2xl xl:text-3xl 2xl:text-4xl px-8 xl:px-12 2xl:px-16">
@@ -159,14 +159,14 @@ export default function Footer() {
                                 <li key={link.href}>
                                     <TransitionLink
                                         href={link.href}
-                                        className="flex items-center gap-2 xl:gap-3 2xl:gap-4 hover:text-white transition"
+                                        className="flex items-center gap-2 xl:gap-3 2xl:gap-4 hover:text-text transition"
                                     >
                                         {isActive && (
-                                            <span className="w-2 h-2 xl:w-3 xl:h-3 2xl:w-4 2xl:h-4 rounded-full bg-yellow-400" />
+                                            <span className="w-2 h-2 xl:w-3 xl:h-3 2xl:w-4 2xl:h-4 rounded-full bg-primary" />
                                         )}
                                         <SplitTextReveal
                                             text={link.label}
-                                            className={isActive ? "text-white font-semibold" : ""}
+                                            className={isActive ? "text-text font-semibold" : ""}
                                             as="span"
                                         />
                                     </TransitionLink>
@@ -181,10 +181,10 @@ export default function Footer() {
                     {/* Contact Info */}
                     {footerContent && (
                         <div>
-                            <p className="text-base md:text-lg xl:text-xl 2xl:text-2xl text-white">
+                            <p className="text-base md:text-lg xl:text-xl 2xl:text-2xl text-text font-medium">
                                 {footerContent.phone_number}
                             </p>
-                            <p className="text-base md:text-lg xl:text-xl 2xl:text-2xl mt-1 xl:mt-2 text-white">
+                            <p className="text-base md:text-lg xl:text-xl 2xl:text-2xl mt-1 xl:mt-2 text-text font-medium">
                                 {footerContent.email}
                             </p>
                         </div>
@@ -196,7 +196,7 @@ export default function Footer() {
                             {footerContent.addresses.map((addr, index) => (
                                 <div key={addr.id || index}>
                                     {addr.label && (
-                                        <h4 className="text-gray-400 text-xs md:text-sm xl:text-base 2xl:text-lg">{addr.label}</h4>
+                                        <h4 className="text-text-subtle text-xs md:text-sm xl:text-base 2xl:text-lg">{addr.label}</h4>
                                     )}
                                     <p className="mt-2 text-xs md:text-sm xl:text-base 2xl:text-lg whitespace-pre-line">
                                         {addr.address}
@@ -212,7 +212,7 @@ export default function Footer() {
                             {footerContent.social_links.instagram && (
                                 <Link
                                     href={footerContent.social_links.instagram}
-                                    className="hover:text-white"
+                                    className="hover:text-text transition-colors"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
@@ -222,7 +222,7 @@ export default function Footer() {
                             {footerContent.social_links.facebook && (
                                 <Link
                                     href={footerContent.social_links.facebook}
-                                    className="hover:text-white"
+                                    className="hover:text-text transition-colors"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
@@ -232,7 +232,7 @@ export default function Footer() {
                             {footerContent.social_links.linkedin && (
                                 <Link
                                     href={footerContent.social_links.linkedin}
-                                    className="hover:text-white"
+                                    className="hover:text-text transition-colors"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
@@ -246,18 +246,18 @@ export default function Footer() {
                 {/* Vertical Divider Line - Animated */}
                 <div
                     ref={verticalLineRef}
-                    className="absolute top-0 bottom-0 left-1/2 w-px bg-gray-700 hidden md:block"
+                    className="absolute top-0 bottom-0 left-1/2 w-px bg-border hidden md:block"
                 ></div>
             </div>
 
             {/* Horizontal Divider Line - Animated (replacing border-b) */}
             <div
                 ref={horizontalLineRef}
-                className="h-px bg-gray-700 w-full"
+                className="h-px bg-border w-full"
             ></div>
 
             {/* Bottom Section */}
-            <div className="footer-bottom max-w-screen mx-auto px-12 md:px-20 xl:px-24 2xl:px-32 py-6 xl:py-8 2xl:py-10 flex flex-col md:flex-row items-center justify-between text-xs md:text-sm xl:text-base 2xl:text-lg text-gray-400 gap-2 xl:gap-3">
+            <div className="footer-bottom max-w-screen mx-auto px-12 md:px-20 xl:px-24 2xl:px-32 py-6 xl:py-8 2xl:py-10 flex flex-col md:flex-row items-center justify-between text-xs md:text-sm xl:text-base 2xl:text-lg text-text-muted gap-2 xl:gap-3">
                 {/* Left Logo */}
                 <div className="relative w-32 h-12 md:w-40 md:h-16 xl:w-48 xl:h-20 2xl:w-56 2xl:h-24">
                     <Image
@@ -267,7 +267,6 @@ export default function Footer() {
                         className="object-contain scale-[2.5]"
                         style={{
                             willChange: "transform",
-                            filter: "brightness(10) contrast(200%)",
                         }}
                         priority
                     />
@@ -275,15 +274,22 @@ export default function Footer() {
 
                 {/* Center Copyright */}
                 <div className="flex items-center gap-2">
-                    <span> By Kshitiz Kumar</span>
+                    <a
+                        href="http://kshitizkumar.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-primary transition-colors"
+                    >
+                        By Kshitiz Kumar
+                    </a>
                 </div>
 
                 {/* Policies */}
                 <div className="flex gap-4 xl:gap-6 2xl:gap-8">
-                    <a href="/privacy" className="hover:text-white">
+                    <a href="#" className="hover:text-text transition-colors">
                         <SplitTextReveal text="Privacy Policy" as="span" />
                     </a>
-                    <a href="/cookies" className="hover:text-white">
+                    <a href="#" className="hover:text-text transition-colors">
                         <SplitTextReveal text="Cookie Policy" as="span" />
                     </a>
                 </div>

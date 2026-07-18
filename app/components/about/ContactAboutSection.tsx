@@ -104,13 +104,13 @@ export default function ContactCTASection() {
             <div className="w-full md:w-1/2 bg-secondary text-gray-900 flex flex-col items-start justify-center p-8 sm:p-12 xl:p-16 2xl:p-20 gap-6 xl:gap-8 2xl:gap-10">
                 <SplitTextReveal
                     text="Let's make it exceptional."
-                    className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl font-bold"
+                    className="text-white text-3xl sm:text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl font-bold"
                     as="h2"
                     triggerOnScroll={true}
                 />
                 <SplitTextReveal
                     text="Let's create something truly exceptional together."
-                    className="text-base md:text-lg xl:text-xl 2xl:text-2xl max-w-screen"
+                    className="text-white text-base md:text-lg xl:text-xl 2xl:text-2xl max-w-screen"
                     as="p"
                     triggerOnScroll={true}
                     delay={0.1}

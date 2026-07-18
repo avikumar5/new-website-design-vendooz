@@ -17,6 +17,8 @@ interface Header2Props {
 const Header2: React.FC<Header2Props> = ({
     logoSrc = "/logo_full.png",
     logoAlt = "Vendooz Logo",
+    textColor = 'black',
+    logoFilter,
     backgroundColor = 'transparent'
 }) => {
     const headerRef = useRef<HTMLElement>(null);
@@ -43,7 +45,10 @@ const Header2: React.FC<Header2Props> = ({
         }
     }, []);
 
-    const textColorClass = 'text-secondary';
+    const textColorClass = textColor === 'white' ? 'text-white' : 'text-text';
+    const isActiveColor = textColor === 'white' ? 'text-white' : 'text-text';
+    const isInactiveColor = textColor === 'white' ? 'text-white/60' : 'text-text-muted';
+    const isHoverColor = textColor === 'white' ? 'hover:text-white' : 'hover:text-primary';
 
     return (
         <header
@@ -58,6 +63,9 @@ const Header2: React.FC<Header2Props> = ({
                         alt={logoAlt}
                         fill
                         className="object-contain scale-[1.5]"
+                        style={{
+                            filter: logoFilter
+                        }}
                         priority
                     />
                 </TransitionLink>
@@ -70,7 +78,9 @@ const Header2: React.FC<Header2Props> = ({
                         <TransitionLink
                             key={link.href}
                             href={link.href}
-                            className="flex items-center gap-2 xl:gap-3 text-sm sm:text-base lg:text-lg xl:text-xl 2xl:text-2xl transition-all duration-300"
+                            className={`flex items-center gap-2 xl:gap-3 text-sm sm:text-base lg:text-lg xl:text-xl 2xl:text-2xl transition-all duration-300 ${isHoverColor} ${
+                                isActive ? isActiveColor : isInactiveColor
+                            }`}
                         >
                             {isActive && <span className="w-2 h-2 xl:w-2.5 xl:h-2.5 2xl:w-3 2xl:h-3 rounded-full bg-primary" />}
                             <SplitTextReveal

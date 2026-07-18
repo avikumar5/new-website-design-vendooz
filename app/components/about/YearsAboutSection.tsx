@@ -69,7 +69,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
     // If no projects, show a placeholder message
     if (timelineData.length === 0) {
         return (
-            <section className="w-full bg-surface py-16 sm:py-20 xl:py-24 2xl:py-28 font-sans">
+            <section className="w-full bg-surface py-16 sm:py-20 xl:py-24 2xl:py-28">
                 <div className="max-w-screen mx-auto px-6 lg:px-12 xl:px-16 2xl:px-20">
                     <p className="text-text-subtle text-center text-base sm:text-lg xl:text-xl 2xl:text-2xl">No projects available at the moment.</p>
                 </div>
@@ -82,7 +82,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
             {/* Header */}
             <section
                 ref={headerRef}
-                className="w-full bg-surface flex items-start font-sans overflow-hidden"
+                className="w-full bg-surface flex items-start overflow-hidden"
             >
                 <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 py-12 sm:py-16 xl:py-20 2xl:py-24 w-full">
                     <div className="relative mb-8 sm:mb-10 xl:mb-12 2xl:mb-14">
@@ -91,7 +91,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                         <div
                             className="flex items-center gap-3 xl:gap-4 2xl:gap-5 w-full justify-start relative z-20"
                         >
-                            <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-accent" />
+                            <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-primary" />
                             <div className="bg-surface px-2 xl:px-3 2xl:px-4">
                                 <SplitTextReveal
                                     text="Since 2022"
@@ -118,7 +118,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                             <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-semibold leading-snug text-text">
                                 <SplitTextReveal
                                     text="Great projects begin with great relationships"
-                                    className="text-accent font-semibold inline"
+                                    className="text-primary font-semibold inline"
                                     as="span"
                                     triggerOnScroll={true}
                                 />{" "}
@@ -138,7 +138,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
             {/* Timeline Section */}
             <section
                 ref={timelineRef}
-                className="relative w-full bg-surface py-16 sm:py-20 xl:py-24 2xl:py-28 font-sans overflow-hidden"
+                className="relative w-full bg-surface py-16 sm:py-20 xl:py-24 2xl:py-28 overflow-hidden"
                 aria-label="timeline"
             >
                 <div className="max-w-screen mx-auto px-6 lg:px-12 xl:px-16 2xl:px-20 relative">
@@ -150,7 +150,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                                     <div className="absolute top-1/2 left-0 w-full h-px bg-border transform -translate-y-1/2"></div>
 
                                     <div className="flex items-center relative z-10 bg-surface pr-4 xl:pr-5 2xl:pr-6 w-fit">
-                                        <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-accent mr-3 xl:mr-4 2xl:mr-5" />
+                                        <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-primary mr-3 xl:mr-4 2xl:mr-5" />
                                         <span className="text-base xl:text-lg 2xl:text-xl text-text font-semibold bg-surface pr-2">{item.year}</span>
                                     </div>
                                 </div>
@@ -168,7 +168,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                                 <div className="absolute top-1/2 left-0 w-full h-px bg-border transform -translate-y-1/2"></div>
 
                                 <div className="flex items-center relative z-10 bg-surface pr-4 w-fit">
-                                    <div className="w-3 h-3 rounded-full bg-accent mr-3" />
+                                    <div className="w-3 h-3 rounded-full bg-primary mr-3" />
                                     <span className="text-base text-text font-semibold bg-surface pr-2">
                                         {timelineData[currentIndex].year}
                                     </span>

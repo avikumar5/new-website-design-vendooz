@@ -174,7 +174,7 @@ export default function ContactSection() {
                             {/* Golden dot (starts hidden, appears on hover, grows on hold) */}
                             <div
                                 ref={circleFillRef}
-                                className="absolute inset-0 bg-accent rounded-full scale-0"
+                                className="absolute inset-0 bg-primary rounded-full scale-0"
                             ></div>
 
                             {/* Arrow on top */}
