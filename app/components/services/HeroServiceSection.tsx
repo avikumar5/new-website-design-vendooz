@@ -340,7 +340,7 @@ interface HeroServiceSectionProps {
                 <SplitTextReveal
                   text={heroHeadings[0]?.text || "Services"}
                   className="h2-left text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] 2xl:text-[5.5vw] 3xl:text-[5vw] font-bold leading-[1.1] tracking-tight"
-                  as="h2"
+                  as="h1"
                   delay={1}
                   duration={0.8}
                   stagger={0.02}

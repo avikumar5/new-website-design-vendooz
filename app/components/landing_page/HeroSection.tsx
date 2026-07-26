@@ -168,12 +168,12 @@ export default function HeroSection() {
               <SplitTextReveal
                 text="Smart Vending"
                 className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[1.1] tracking-tight font-sans"
-                as="h2"
-                delay={1.2}
+                as="h1"
+                delay={0.8}
                 stagger={0.02}
               />
             ) : (
-              <h2 className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[1.1] tracking-tight font-sans opacity-0">Smart Vending</h2>
+              <h1 className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[1.1] tracking-tight font-sans opacity-0">Smart Vending</h1>
             )}
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function HeroSection() {
                 text="Custom Automated Retail Spaces"
                 className="text-md lg:text-[1.4vw] font-light block text-left"
                 as="span"
-                delay={1}
+                delay={0.8}
                 stagger={0.01}
               />
             ) : (
@@ -208,7 +208,7 @@ export default function HeroSection() {
                 text="kiosks & markets"
                 className="text-[11vw] sm:text-[9vw] md:text-[7.5vw] lg:text-[6.8vw] xl:text-[6vw] font-bold leading-[1.1] tracking-tight text-right lg:text-right"
                 as="h2"
-                delay={1.4}
+                delay={0.8}
                 stagger={0.02}
               />
             ) : (
@@ -229,7 +229,7 @@ export default function HeroSection() {
                 text="Hospitality & Campus Kiosks"
                 className="text-md lg:text-[1.4vw] font-light block text-right"
                 as="span"
-                delay={1.2}
+                delay={0.8}
                 stagger={0.01}
               />
             ) : (
@@ -244,7 +244,7 @@ export default function HeroSection() {
                 text="for modern spaces"
                 className="text-[10vw] sm:text-[8vw] md:text-[7vw] lg:text-[6.5vw] xl:text-[6vw] font-bold leading-[1.1] tracking-tight text-left lg:text-left"
                 as="h2"
-                delay={1.6}
+                delay={0.8}
                 stagger={0.02}
               />
             ) : (

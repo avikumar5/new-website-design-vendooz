@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 export default function LenisProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         const lenis = new Lenis({
-            duration: 0.8,     // Smooth duration
+            duration: 1.5,     // Smooth duration
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Smooth easing
         });
 

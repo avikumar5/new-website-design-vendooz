@@ -438,7 +438,7 @@ const ContactForm: React.FC = () => {
                 key={`step1-title-${currentStep}`}
                 text="Let's get started with your contact information"
                 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-text leading-tight mb-8 sm:mb-12 xl:mb-14 2xl:mb-16"
-                as="h2"
+                as="h1"
                 delay={1.2}
                 duration={0.8}
                 stagger={0.01}
