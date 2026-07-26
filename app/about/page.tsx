@@ -1,4 +1,4 @@
-
+import type { Metadata } from 'next';
 import Header from '../components/Header';
 import Footer from "../components/landing_page/Footer";
 import ContactCTASection from '../components/about/ContactAboutSection';
@@ -7,6 +7,13 @@ import YearsSection from '../components/about/YearsAboutSection';
 import Header2 from '../components/header2';
 import HeroAboutSection from '../components/about/HeroAboutSection';
 import { staticAboutData } from '../lib/static_data';
+import { createPageMetadata } from '../lib/seo.config';
+
+export const metadata: Metadata = createPageMetadata({
+    title: "About Vendooz | Leaders in Smart Vending & Micro-Markets",
+    description: "Learn about Vendooz, our mission, expert team, and nationwide experience delivering end-to-end automated retail and hydration kiosks in Ahmedabad, India.",
+    path: "/about",
+});
 
 export default async function AboutPage() {
     const aboutData = staticAboutData;
