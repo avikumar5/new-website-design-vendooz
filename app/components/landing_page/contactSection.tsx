@@ -74,7 +74,7 @@ export default function ContactSection() {
             gsap.to(word, {
                 scrollTrigger: {
                     trigger: section,
-                    start: "top 90%",
+                    start: "top 85%",
                 },
                 y: 0,
                 opacity: 1,
@@ -130,7 +130,7 @@ export default function ContactSection() {
     return (
         <section
             ref={sectionRef}
-            className="relative w-full bg-secondary py-16 md:py-20 overflow-hidden"
+            className="relative w-full bg-secondary section-y overflow-hidden"
         >
             {/* Background overlay */}
             <div
@@ -148,10 +148,6 @@ export default function ContactSection() {
                         className="inline"
                         as="span"
                         triggerOnScroll={true}
-                        delay={1}
-                        duration={0.8}
-                        stagger={0.02}
-                        ease="power3.out"
                     />
                     <br />
                     <SplitTextReveal
@@ -159,10 +155,6 @@ export default function ContactSection() {
                         className="inline"
                         as="span"
                         triggerOnScroll={true}
-                        delay={1}
-                        duration={0.8}
-                        stagger={0.02}
-                        ease="power3.out"
                     />
                 </h2>
 

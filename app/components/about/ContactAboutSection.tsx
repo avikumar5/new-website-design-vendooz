@@ -80,20 +80,12 @@ export default function ContactCTASection() {
                     className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl font-bold"
                     as="h2"
                     triggerOnScroll={true}
-                    delay={1}
-                    duration={0.8}
-                    stagger={0.02}
-                    ease="power3.out"
                 />
                 <SplitTextReveal
                     text="Explore the projects that showcase our commitment to the craft."
                     className="text-base md:text-lg xl:text-xl 2xl:text-2xl max-w-screen"
                     as="p"
                     triggerOnScroll={true}
-                    delay={1}
-                    duration={0.8}
-                    stagger={0.02}
-                    ease="power3.out"
                 />
                 <div ref={leftCtaRef} className="col-span-4 flex justify-end">
                     <Link
@@ -136,20 +128,12 @@ export default function ContactCTASection() {
                     className="text-white text-3xl sm:text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl font-bold"
                     as="h2"
                     triggerOnScroll={true}
-                    delay={1}
-                    duration={0.8}
-                    stagger={0.02}
-                    ease="power3.out"
                 />
                 <SplitTextReveal
                     text="Let's create something truly exceptional together."
                     className="text-white text-base md:text-lg xl:text-xl 2xl:text-2xl max-w-screen"
                     as="p"
                     triggerOnScroll={true}
-                    delay={1}
-                    duration={0.8}
-                    stagger={0.02}
-                    ease="power3.out"
                 />
                 <div ref={rightCtaRef}>
                     <Link

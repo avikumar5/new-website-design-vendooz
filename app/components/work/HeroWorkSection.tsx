@@ -38,6 +38,11 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
   useEffect(() => {
     if (!isTransitionComplete) return;
 
+    // scope everything to this component: a global ScrollTrigger.getAll().kill() here
+    // used to destroy the triggers of sibling sections (e.g. the CTA buttons below)
+    const ctx = gsap.context(() => {});
+
+    ctx.add(() => {
     const tl = gsap.timeline();
 
     if (stat1Ref.current && stat2Ref.current) {
@@ -47,7 +52,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
           y: 0,
           opacity: 1,
           stagger: 0.2,
-          ease: "power1.out",
+          ease: "power3.out",
           duration: 0.8,
           delay: 0.5,
         }
@@ -56,8 +61,9 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
 
     gsap.set(ctaRefs.current, { y: -20, opacity: 0 });
     gsap.set(titleRefs.current, { y: 20, opacity: 0 });
+    });
 
-    const setupScrollTriggers = () => {
+    const setupScrollTriggers = () => ctx.add(() => {
       galleryRefs.current.forEach((el) => {
         if (el) {
           gsap.fromTo(el,
@@ -66,7 +72,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
               y: 0,
               opacity: 1,
               duration: 1.2,
-              ease: "power2.out",
+              ease: "power3.out",
               scrollTrigger: {
                 trigger: el,
                 start: "top 85%",
@@ -79,13 +85,13 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
         }
       });
       ScrollTrigger.refresh();
-    };
+    });
 
     const timeoutId = setTimeout(setupScrollTriggers, 100);
 
     return () => {
       clearTimeout(timeoutId);
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+      ctx.revert();
     };
   }, [isTransitionComplete]);
 
@@ -99,13 +105,13 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
   }, []);
 
   const handleMouseEnter = (index: number) => {
-    gsap.to(ctaRefs.current[index], { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" });
-    gsap.to(titleRefs.current[index], { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" });
+    gsap.to(ctaRefs.current[index], { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" });
+    gsap.to(titleRefs.current[index], { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" });
   };
 
   const handleMouseLeave = (index: number) => {
-    gsap.to(ctaRefs.current[index], { y: -20, opacity: 0, duration: 0.4, ease: "power2.out" });
-    gsap.to(titleRefs.current[index], { y: 20, opacity: 0, duration: 0.4, ease: "power2.out" });
+    gsap.to(ctaRefs.current[index], { y: -20, opacity: 0, duration: 0.4, ease: "power3.out" });
+    gsap.to(titleRefs.current[index], { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" });
   };
 
   return (
@@ -123,15 +129,11 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
         {isTransitionComplete ? (
 <SplitTextReveal
             text={data.h1}
-            className="text-[7vw] font-bold leading-none mb-10"
+            className="hero-title mb-10"
             as="h1"
-            delay={1}
-            duration={0.8}
-            stagger={0.02}
-            ease="power2.out"
           />
 ) : (
-<h1 className="text-[7vw] font-bold leading-none mb-10 opacity-0">{data.h1}</h1>
+<h1 className="hero-title mb-10 opacity-0">{data.h1}</h1>
 )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 2xl:gap-28 3xl:gap-36 items-start">
@@ -158,10 +160,6 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
                 text={data.description}
                 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl font-medium leading-snug text-text-muted mb-6 sm:mb-8 2xl:mb-10 3xl:mb-12"
                 as="h2"
-                delay={1}
-                duration={0.8}
-                stagger={0.02}
-                ease="power3.out"
               />
             )}
           </div>
@@ -169,7 +167,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
 
         {/* Portfolio Gallery */}
         {publishedCards.length > 0 ? (
-          <div className="py-12 md:py-20">
+          <div className="section-y">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 2xl:gap-x-20 3xl:gap-x-28 gap-y-20 2xl:gap-y-28 3xl:gap-y-36">
               {publishedCards.map((card, index) => (
                 <div

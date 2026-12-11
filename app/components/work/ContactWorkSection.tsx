@@ -15,6 +15,9 @@ export default function ServicesCTASection() {
   const rightCtaRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
+    // context so React StrictMode's double effect run (dev) reverts the first
+    // gsap.from() instead of capturing its hidden state as the end state
+    const ctx = gsap.context(() => {
     // Left CTA animation
     if (leftCtaRef.current) {
       gsap.from(leftCtaRef.current, {
@@ -46,6 +49,9 @@ export default function ServicesCTASection() {
         }
       });
     }
+    });
+
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -57,20 +63,12 @@ export default function ServicesCTASection() {
           className="text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl 4xl:text-8xl font-bold"
           as="h2"
           triggerOnScroll={true}
-          delay={1}
-          duration={0.8}
-          stagger={0.02}
-          ease="power3.out"
         />
         <SplitTextReveal
           text="Explore the full range of smart retail and automated vending services."
           className="text-base md:text-lg 2xl:text-xl 3xl:text-2xl 4xl:text-3xl max-w-screen-lg"
           as="p"
           triggerOnScroll={true}
-          delay={1}
-          duration={0.8}
-          stagger={0.02}
-          ease="power3.out"
         />
         <div className="col-span-4 flex justify-end">
           <Link
@@ -113,20 +111,12 @@ export default function ServicesCTASection() {
           className="text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl 4xl:text-8xl font-bold"
           as="h2"
           triggerOnScroll={true}
-          delay={1}
-          duration={0.8}
-          stagger={0.02}
-          ease="power3.out"
         />
         <SplitTextReveal
           text="Let's work together to design and build the ultimate smart market for your space."
           className="text-base md:text-lg 2xl:text-xl 3xl:text-2xl 4xl:text-3xl max-w-screen"
           as="p"
           triggerOnScroll={true}
-          delay={1}
-          duration={0.8}
-          stagger={0.02}
-          ease="power3.out"
         />
         <Link
           ref={rightCtaRef}

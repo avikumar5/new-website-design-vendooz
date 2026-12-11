@@ -66,13 +66,13 @@ export default function AboutSection() {
                     gsap.fromTo(
                         imgElement,
                         { x: enterFrom },
-                        { x: "0%", duration: 0.6, ease: "power2.out" }
+                        { x: "0%", duration: 0.6, ease: "power3.out" }
                     );
                 } else if (i === prevActiveCol) {
                     gsap.to(imgElement, {
                         x: exitTo,
                         duration: 0.6,
-                        ease: "power2.out",
+                        ease: "power3.out",
                     });
                 } else {
                     // Instantly place other images outside boundaries
@@ -90,7 +90,7 @@ export default function AboutSection() {
                     gsap.to(imgElement, {
                         x: "100%",
                         duration: 0.4,
-                        ease: "power2.out",
+                        ease: "power3.out",
                     });
                 } else {
                     gsap.set(imgElement, { x: "100%" });
@@ -127,7 +127,7 @@ export default function AboutSection() {
                     delay: 0.8,
                     scrollTrigger: {
                         trigger: aboutSectionRef.current,
-                        start: "top 70%",
+                        start: "top 85%",
                     },
                 });
             }
@@ -182,7 +182,7 @@ export default function AboutSection() {
                     stagger: 0.2,
                     scrollTrigger: {
                         trigger: servicesSectionRef.current,
-                        start: "top 70%",
+                        start: "top 85%",
                     },
                 });
             }
@@ -208,7 +208,7 @@ export default function AboutSection() {
                     </div>
                 </div>
 
-                <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 py-12 md:py-20 w-full">
+                <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 section-y w-full">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 2xl:gap-16 items-center">
                         {/* Left Content */}
                         <div className="lg:col-span-8">
@@ -219,9 +219,6 @@ export default function AboutSection() {
                                     text="Our installation zones"
                                     className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold"
                                     triggerOnScroll={true}
-                                    delay={0.8}
-                                    stagger={0.02}
-                                    ease="power3.out"
                                 />
                                 <div className="hidden sm:block absolute left-60 xl:left-72 2xl:left-80 top-1/2 -translate-y-1/2 w-screen h-px bg-border -z-10"></div>
                             </div>
@@ -232,17 +229,11 @@ export default function AboutSection() {
                                     text="With extensive expertise in automated retail and vending machine setups, we create smart hydration, snack, and micro-market hubs tailored to exceed your expectations."
                                     className="inline"
                                     triggerOnScroll={true}
-                                    delay={0.8}
-                                    stagger={0.02}
-                                    ease="power3.out"
                                 />
                                 <SplitTextReveal as="span"
                                     text=" Smart automated retail is at the heart of everything we do."
                                     className="text-primary font-semibold inline"
                                     triggerOnScroll={true}
-                                    delay={0.8}
-                                    stagger={0.02}
-                                    ease="power3.out"
                                 />
                             </h2>
                         </div>
@@ -307,15 +298,12 @@ export default function AboutSection() {
                                     className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
                                     as="h3"
                                     triggerOnScroll={true}
-                                    stagger={0.01}
                                 />
                                 <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
                                     <SplitTextReveal
                                         text="Premium coffee brewers and high-capacity snack options tailored to office sizes..."
                                         as="p"
                                         triggerOnScroll={true}
-                                        delay={0.1}
-                                        stagger={0.005}
                                     />
                                 </div>
                             </div>
@@ -336,15 +324,12 @@ export default function AboutSection() {
                                     className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
                                     as="h3"
                                     triggerOnScroll={true}
-                                    stagger={0.01}
                                 />
                                 <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
                                     <SplitTextReveal
                                         text="Rugged cashless vending networks designed for long-lasting public reliability..."
                                         as="p"
                                         triggerOnScroll={true}
-                                        delay={0.1}
-                                        stagger={0.005}
                                     />
                                 </div>
                             </div>
@@ -365,15 +350,12 @@ export default function AboutSection() {
                                     className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
                                     as="h3"
                                     triggerOnScroll={true}
-                                    stagger={0.01}
                                 />
                                 <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
                                     <SplitTextReveal
                                         text="Subsidized snack plans and touchless automated hydration points for campus life..."
                                         as="p"
                                         triggerOnScroll={true}
-                                        delay={0.1}
-                                        stagger={0.005}
                                     />
                                 </div>
                             </div>

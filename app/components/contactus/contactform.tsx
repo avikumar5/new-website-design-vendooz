@@ -221,9 +221,6 @@ const ContactForm: React.FC = () => {
                 text="Let's set up your vending solution"
                 className="text-3xl sm:text-4xl xl:text-5xl font-bold text-text leading-tight mb-5 xl:mb-6"
                 as="h1"
-                delay={1.2}
-                duration={0.8}
-                stagger={0.01}
               />
 ) : (
 <h1 className="text-3xl sm:text-4xl xl:text-5xl font-bold text-text leading-tight mb-5 xl:mb-6 opacity-0">Let&apos;s set up your vending solution</h1>

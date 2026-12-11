@@ -28,7 +28,7 @@ export default function TeamSection() {
                 ease: "power3.out",
                 scrollTrigger: {
                     trigger: sectionRef.current,
-                    start: "top 80%",
+                    start: "top 85%",
                 },
             });
 
@@ -41,7 +41,7 @@ export default function TeamSection() {
                 delay: 0.3,
                 scrollTrigger: {
                     trigger: sectionRef.current,
-                    start: "top 80%",
+                    start: "top 85%",
                 },
             });
 
@@ -52,10 +52,10 @@ export default function TeamSection() {
                     opacity: 0,        // Fade in
                     duration: 1.2,
                     delay: 0.5,          // delay
-                    ease: "power2.out",
+                    ease: "power3.out",
                     scrollTrigger: {
                         trigger: imageRef.current,
-                        start: "top 80%",
+                        start: "top 85%",
                         toggleActions: "play none none none",
                     },
                 });
@@ -87,7 +87,7 @@ export default function TeamSection() {
                     </div>
                 </div>
 
-                <div className="relative z-10 max-w-screen mx-auto px-6 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-12 md:py:20 w-full">
+                <div className="relative z-10 max-w-screen mx-auto px-6 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 section-y w-full">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 2xl:gap-16 items-center">
                         {/* Left Content */}
                         <div className="lg:col-span-8 team-left">
@@ -98,10 +98,6 @@ export default function TeamSection() {
                                     className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold"
                                     as="span"
                                     triggerOnScroll={true}
-                                    delay={1}
-                                    duration={0.8}
-                                    stagger={0.02}
-                                    ease="power3.out"
                                 />
                                 <div className="absolute left-32 sm:left-40 lg:left-60 xl:left-72 2xl:left-80 top-1/2 -translate-y-1/2 w-screen h-px bg-border -z-10"></div>
                             </div>
@@ -111,28 +107,16 @@ export default function TeamSection() {
                                     text="Since 2022, VENDOOZ has brought together a dynamic team of "
                                     className="inline"
                                     triggerOnScroll={true}
-                                    delay={1}
-                                    duration={0.8}
-                                    stagger={0.02}
-                                    ease="power3.out"
                                 />
                                 <SplitTextReveal as="span"
                                     text="logistics coordinators and field technicians"
                                     className="text-primary inline"
                                     triggerOnScroll={true}
-                                    delay={1}
-                                    duration={0.8}
-                                    stagger={0.02}
-                                    ease="power3.out"
                                 />
                                 <SplitTextReveal as="span"
                                     text=" who keep automated retail runs running flawlessly."
                                     className="inline"
                                     triggerOnScroll={true}
-                                    delay={1}
-                                    duration={0.8}
-                                    stagger={0.02}
-                                    ease="power3.out"
                                 />
                             </h2>
                         </div>

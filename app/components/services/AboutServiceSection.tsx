@@ -39,7 +39,7 @@ export default function AboutServiceSection({
             ease: "power3.out",
             scrollTrigger: {
               trigger: section,
-              start: "top 70%",
+              start: "top 85%",
               toggleActions: "play none none none"
             },
           }
@@ -60,7 +60,7 @@ export default function AboutServiceSection({
       ref={aboutSectionRef}
       className="relative w-full bg-surface flex items-center font-sans overflow-hidden"
     >
-      <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 2xl:px-16 3xl:px-20 py-12 md:py-20 w-full">
+      <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 2xl:px-16 3xl:px-20 section-y w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 2xl:gap-12 3xl:gap-16 items-center">
           <div className="lg:col-span-8">
             {isTransitionComplete && (
@@ -69,10 +69,6 @@ export default function AboutServiceSection({
                 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl font-semibold leading-snug sm:leading-tight text-secondary mb-6 sm:mb-8 2xl:mb-10 3xl:mb-12"
                 as="h2"
                 triggerOnScroll={true}
-                delay={1}
-                duration={0.8}
-                stagger={0.02}
-                ease="power3.out"
               />
             )}
           </div>

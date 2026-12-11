@@ -8,6 +8,9 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(SplitText, ScrollTrigger);
 }
 
+// Longest time the stagger may add to an animation, however many words there are
+const MAX_STAGGER_TOTAL = 0.9;
+
 interface SplitTextRevealProps {
   text: string;
   className?: string;
@@ -23,10 +26,10 @@ export default function SplitTextReveal({
   text,
   className = "",
   as = "h3",
-  delay = 0.005,
-  duration = 0.4,
-  stagger = 0.6,
-  ease = "power1.out",
+  delay, // default: 1s on page load (waits for the page curtain), 0 when scroll-triggered
+  duration = 0.8,
+  stagger = 0.04, // seconds per word, capped below so long text never takes more than MAX_STAGGER_TOTAL
+  ease = "power3.out",
   triggerOnScroll = false,
 }: SplitTextRevealProps) {
   const textRef = useRef<HTMLElement>(null);
@@ -44,10 +47,10 @@ export default function SplitTextReveal({
         const animConfig: gsap.TweenVars = {
           y: "100%",
           opacity: 1,
-          stagger: stagger,
+          stagger: Math.min(stagger, MAX_STAGGER_TOTAL / Math.max(self.words.length - 1, 1)),
           duration: duration,
           ease: ease,
-          delay: delay,
+          delay: delay ?? (triggerOnScroll ? 0 : 1),
         };
 
         if (triggerOnScroll) {

@@ -108,7 +108,7 @@ export default function PerksSection() {
                         opacity: 1,
                         stagger: 0.01,
                         duration: 0.6,
-                        ease: "power2.out"
+                        ease: "power3.out"
                     }
                 );
 
@@ -141,7 +141,7 @@ export default function PerksSection() {
                                         opacity: 1,
                                         x: 0,
                                         duration: 0.25,
-                                        ease: "power2.out"
+                                        ease: "power3.out"
                                     });
                                 }
                             }
@@ -181,7 +181,7 @@ export default function PerksSection() {
                                             opacity: 1,
                                             stagger: 0.01,
                                             duration: 0.4,
-                                            ease: "power2.out"
+                                            ease: "power3.out"
                                         }
                                     );
                                 }
@@ -270,7 +270,7 @@ export default function PerksSection() {
     return (
         <section
             ref={sectionRef}
-            className="w-full md:h-screen bg-surface py-12 md:py-20 px-6 md:px-12 lg:px-20 relative flex flex-col overflow-hidden"
+            className="w-full md:h-screen bg-surface section-y px-6 md:px-12 lg:px-20 relative flex flex-col overflow-hidden"
         >
             {/* Desktop Layout */}
             <div className="hidden md:flex max-w-screen mx-auto relative flex-1 flex flex-col w-full" style={{ zIndex: 1 }}>
@@ -314,7 +314,7 @@ export default function PerksSection() {
                     </h2>
                     <p
                         ref={descRef}
-                        className="text-text-muted text-[1vw] leading-relaxed"
+                        className="text-text-muted text-[clamp(0.875rem,1vw,1.5rem)] leading-relaxed"
                     >
                         {"We carefully assess your space layout, foot-traffic channels, and power plug proximity to select the optimal automated kiosk setup."}
                     </p>

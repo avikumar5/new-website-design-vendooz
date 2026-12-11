@@ -53,7 +53,7 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                     delay: 0.8,
                     scrollTrigger: {
                         trigger: aboutSectionRef.current,
-                        start: "top 70%",
+                        start: "top 85%",
                     },
                 });
             }
@@ -69,7 +69,7 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                 ref={aboutSectionRef}
                 className="relative w-full bg-surface flex items-center font-sans overflow-hidden"
             >
-                <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 py-12 md:py-20 w-full">
+                <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 section-y w-full">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 2xl:gap-16 items-center">
                         {/* Left Content */}
                         <div className="lg:col-span-8">
@@ -91,7 +91,6 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                                 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] xl:text-5xl 2xl:text-6xl font-semibold leading-snug sm:leading-tight text-secondary mb-6 sm:mb-8 xl:mb-10 2xl:mb-12"
                                 as="h2"
                                 triggerOnScroll={true}
-                                stagger={0.01}
                             />
                         </div>
                         <div className="lg:col-span-4 flex justify-end mt-6 lg:mt-0">
@@ -164,7 +163,7 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                     ))}
                 </section>
             ) : (
-                <section className="w-full bg-white py-12 xl:py-16 2xl:py-20 text-center">
+                <section className="w-full bg-white section-y text-center">
                     <p className="text-gray-500 text-base xl:text-lg 2xl:text-xl">No team members to display at the moment.</p>
                 </section>
             )}

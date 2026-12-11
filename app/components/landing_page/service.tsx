@@ -29,6 +29,9 @@ const Services = () => {
 
         const animationDuration = 4; // Use only first 4 seconds
 
+        // scope triggers to this component instead of killing every ScrollTrigger on the page
+        const ctx = gsap.context(() => {});
+
         const initAnimations = () => {
             const scrollDistance = animationDuration * 200; // pixels for 4 seconds
 
@@ -109,7 +112,7 @@ const Services = () => {
         };
 
         const handleLoadedMetadata = () => {
-            initAnimations();
+            ctx.add(initAnimations);
         };
 
         video.addEventListener("loadedmetadata", handleLoadedMetadata);
@@ -120,7 +123,7 @@ const Services = () => {
         }
 
         return () => {
-            ScrollTrigger.getAll().forEach((st) => st.kill());
+            ctx.revert();
             video.removeEventListener("loadedmetadata", handleLoadedMetadata);
         };
     }, []);

@@ -31,6 +31,10 @@
 }
 
 @theme inline {
+  /* breakpoints used across the site (3xl:/4xl: classes) so QHD and 4K screens scale up */
+  --breakpoint-3xl: 137.5rem; /* 2200px */
+  --breakpoint-4xl: 187.5rem; /* 3000px */
+
   --color-primary: #B13053;
   --color-primary-light: #C94468;
   --color-primary-dark: #8C2040;
@@ -52,6 +56,11 @@
   --color-foreground: var(--foreground);
   --font-sans: "PPMori", var(--font-geist-sans), Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  overflow-x: clip; /* GSAP pin-spacers can be 100vw wide and cause a sideways scrollbar */
 }
 
 body {
@@ -99,4 +108,22 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none !important;
   scrollbar-width: none !important;
+}
+
+/* Consistent vertical rhythm between page sections: 48px mobile, 80px up to 1900px wide, then scales up to 112px on 4K */
+.section-y {
+  padding-block: 3rem;
+}
+@media (min-width: 48rem) {
+  .section-y {
+    padding-block: clamp(5rem, 4.2vw, 7rem);
+  }
+}
+
+/* Same hero heading size on every page */
+.hero-title {
+  font-size: clamp(2.5rem, 7vw, 17rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }

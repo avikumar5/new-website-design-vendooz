@@ -43,7 +43,7 @@ const Projects = () => {
     return (
         <div
             ref={sectionRef}
-            className="bg-surface py-12 md:py-20 px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-20 text-white"
+            className="bg-surface section-y px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-20 text-white"
         >
             {/* Header Section */}
             <div className="relative flex items-center gap-3 xl:gap-4 2xl:gap-5 mb-10 xl:mb-12 2xl:mb-16">
@@ -82,10 +82,6 @@ const Projects = () => {
                                 className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold"
                                 as="span"
                                 triggerOnScroll={true}
-                                delay={1}
-                                duration={0.8}
-                                stagger={0.02}
-                                ease="power3.out"
                             />
                         </h2>
                         <div className="space-y-1 xl:space-y-2 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl">
@@ -94,30 +90,18 @@ const Projects = () => {
                                 className="block"
                                 as="p"
                                 triggerOnScroll={true}
-                                delay={1}
-                                duration={0.8}
-                                stagger={0.02}
-                                ease="power3.out"
                             />
                             <SplitTextReveal
                                 text="2024"
                                 className="block"
                                 as="p"
                                 triggerOnScroll={true}
-                                delay={1}
-                                duration={0.8}
-                                stagger={0.02}
-                                ease="power3.out"
                             />
                             <SplitTextReveal
                                 text="Central Hub"
                                 className="block"
                                 as="p"
                                 triggerOnScroll={true}
-                                delay={1}
-                                duration={0.8}
-                                stagger={0.02}
-                                ease="power3.out"
                             />
                         </div>
                     </div>
@@ -176,8 +160,8 @@ const Projects = () => {
                     </div>
 
                     {/* See All Projects Button - Now below arrows */}
-                    <div className="pt-30">
-                        <div className="flex justify-start mt-6 lg:mt-0">
+                    <div className="pt-0 lg:pt-30">
+                        <div className="flex justify-start">
                             <Link
                                 href="/projects"
                                 className="about-cta group relative flex items-center gap-3 sm:gap-4 xl:gap-5 2xl:gap-6 px-5 sm:px-6 xl:px-7 2xl:px-9 py-2.5 sm:py-3 xl:py-3.5 2xl:py-4 rounded-full border border-gray-700 bg-surface-2 text-text text-sm sm:text-base xl:text-lg 2xl:text-xl font-medium transition-all duration-300 hover:bg-surface"

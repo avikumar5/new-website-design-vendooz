@@ -60,7 +60,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
             if (activeItem) {
                 gsap.fromTo(activeItem,
                     { y: 20, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }
+                    { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }
                 );
             }
         }
@@ -69,7 +69,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
     // If no projects, show a placeholder message
     if (timelineData.length === 0) {
         return (
-            <section className="w-full bg-surface py-12 md:py-20">
+            <section className="w-full bg-surface section-y">
                 <div className="max-w-screen mx-auto px-6 lg:px-12 xl:px-16 2xl:px-20">
                     <p className="text-text-subtle text-center text-base sm:text-lg xl:text-xl 2xl:text-2xl">No projects available at the moment.</p>
                 </div>
@@ -84,7 +84,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                 ref={headerRef}
                 className="w-full bg-surface flex items-start overflow-hidden"
             >
-                <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 py-12 md:py-20 w-full">
+                <div className="relative z-10 max-w-screen mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 section-y w-full">
                     <div className="relative mb-8 sm:mb-10 xl:mb-12 2xl:mb-14">
                         <div className="absolute left-0 top-1/2 w-full h-px bg-border transform -translate-y-1/2"></div>
 
@@ -110,10 +110,6 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                                 className="text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed"
                                 as="p"
                                 triggerOnScroll={true}
-                                delay={1}
-                                duration={0.8}
-                                stagger={0.02}
-                                ease="power3.out"
                             />
                         </div>
 
@@ -123,19 +119,11 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                                     text="Great projects begin with great relationships"
                                     className="text-primary font-semibold inline"
                                     triggerOnScroll={true}
-                                    delay={1}
-                                    duration={0.8}
-                                    stagger={0.02}
-                                    ease="power3.out"
                                 />{" "}
                                 <SplitTextReveal as="span"
                                     text="—both within our team and with our clients. What sets us apart is a company culture that thrives on collaboration and mutual respect, fostering connections that go beyond client–seller dynamics to create lasting bonds that enhance our work."
                                     className="text-text font-semibold inline"
                                     triggerOnScroll={true}
-                                    delay={1}
-                                    duration={0.8}
-                                    stagger={0.02}
-                                    ease="power3.out"
                                 />
                             </h2>
                         </div>

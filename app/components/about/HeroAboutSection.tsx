@@ -25,7 +25,7 @@ export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
                 {
                     scale: 1,
                     opacity: 1,
-                    ease: "power2.out",
+                    ease: "power3.out",
                     duration: 1.2,
                     delay: 0.5,
                     transformOrigin: "center center"
@@ -51,15 +51,11 @@ export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
                     {isTransitionComplete ? (
 <SplitTextReveal
                             text={data.hero_h1}
-                            className="text-[8vw] font-bold leading-none mb-8 lg:mb-12"
+                            className="hero-title mb-8 lg:mb-12"
                             as="h1"
-                            delay={1}
-                            duration={0.8}
-                            stagger={0.02}
-                            ease="power3.out"
                         />
 ) : (
-<h1 className="text-[8vw] font-bold leading-none mb-8 lg:mb-12 opacity-0">{data.hero_h1}</h1>
+<h1 className="hero-title mb-8 lg:mb-12 opacity-0">{data.hero_h1}</h1>
 )}
                 </div>
 

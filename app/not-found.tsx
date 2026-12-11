@@ -36,10 +36,6 @@ export default function NotFound() {
               className="text-3xl sm:text-4xl md:text-5xl font-bold text-text mb-4 leading-tight"
               as="h2"
               triggerOnScroll={false}
-              delay={0.2}
-              duration={0.8}
-              stagger={0.03}
-              ease="power3.out"
             />
           )}
 
@@ -50,10 +46,6 @@ export default function NotFound() {
               className="text-text-muted text-base sm:text-lg xl:text-xl max-w-md mb-10"
               as="p"
               triggerOnScroll={false}
-              delay={0.5}
-              duration={0.8}
-              stagger={0.01}
-              ease="power3.out"
             />
           )}
 

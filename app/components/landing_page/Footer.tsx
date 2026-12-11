@@ -76,7 +76,7 @@ export default function Footer() {
                     {
                         scaleY: 1,
                         duration: 0.8,
-                        ease: "power2.out",
+                        ease: "power3.out",
                     },
                     0
                 );
@@ -112,7 +112,7 @@ export default function Footer() {
                     {
                         scaleX: 1,
                         duration: 0.8,
-                        ease: "power2.out",
+                        ease: "power3.out",
                     },
                     "-=0.3"
                 );
@@ -146,7 +146,7 @@ export default function Footer() {
             className="bg-surface text-text-muted overflow-hidden"
         >
             {/* Top Section */}
-            <div className="max-w-screen mx-auto px-6 md:px-8 xl:px-12 2xl:px-16 py-12 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-12 xl:gap-16 2xl:gap-20 border-b border-border relative">
+            <div className="max-w-screen mx-auto px-6 md:px-8 xl:px-12 2xl:px-16 section-y grid grid-cols-1 md:grid-cols-2 gap-12 xl:gap-16 2xl:gap-20 border-b border-border relative">
                 {/* Left: Navigation */}
                 <div className="footer-left">
                     <ul className="space-y-2 md:space-y-3 xl:space-y-4 text-xl md:text-2xl xl:text-3xl 2xl:text-4xl px-8 xl:px-12 2xl:px-16">

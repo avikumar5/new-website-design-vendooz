@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -207,7 +208,7 @@ const ConstructionService: React.FC<ConstructionServiceProps> = ({ constructionC
         }}
         className={`w-full h-full overflow-hidden ${isLargeScreen ? 'absolute inset-0' : 'relative'}`}
       >
-        <div className="bg-surface text-secondary py-8 2xl:py-12 3xl:py-16 px-6 2xl:px-10 3xl:px-14 flex items-center">
+        <div className="bg-surface text-secondary section-y px-6 2xl:px-10 3xl:px-14 flex items-center">
           <div className="max-w-screen mx-auto w-full">
             <div className="flex items-center mb-8 2xl:mb-10 3xl:mb-12">
               <div className="w-3 h-3 2xl:w-4 2xl:h-4 3xl:w-5 3xl:h-5 bg-primary rounded-full mr-4 2xl:mr-5 3xl:mr-6"></div>
@@ -279,25 +280,26 @@ const ConstructionService: React.FC<ConstructionServiceProps> = ({ constructionC
 
                 {/* CTA Button */}
                 <div className="pt-2 2xl:pt-3 3xl:pt-4">
-                  <button className="group relative flex items-center gap-3 sm:gap-4 2xl:gap-5 3xl:gap-6 px-5 sm:px-6 2xl:px-8 3xl:px-10 py-2.5 sm:py-3 2xl:py-4 3xl:py-5 rounded-full border border-gray-600 bg-surface text-secondary text-sm sm:text-base 2xl:text-lg 3xl:text-xl font-medium transition-all duration-300 hover:bg-gray-600">
+                  <Link
+                    href="/work"
+                    className="about-cta group relative inline-flex items-center gap-3 sm:gap-4 xl:gap-5 2xl:gap-6 px-5 sm:px-6 xl:px-7 2xl:px-9 py-2.5 sm:py-3 xl:py-3.5 2xl:py-4 rounded-full border border-gray-700 bg-surface-2 text-text text-sm sm:text-base xl:text-lg 2xl:text-xl font-medium transition-all duration-300 hover:bg-surface"
+                  >
                     <span>See more projects</span>
-                    <div className="relative flex items-center justify-center w-4 h-4 sm:w-8 sm:h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full bg-gray-600 overflow-hidden group-hover:bg-gray-500 transition-colors duration-300">
+                    <div className="relative flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 xl:w-12 xl:h-12 2xl:w-14 2xl:h-14 rounded-full bg-surface group-hover:bg-surface-2 transition-colors duration-300 overflow-hidden">
                       <svg
-                        className="absolute left-1/2 -translate-x-1/2 opacity-100 group-hover:opacity-0 transition-all duration-300"
-                        width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        className="absolute left-1/2 -translate-x-1/2 opacity-100 group-hover:opacity-0 transition-all duration-300 w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7"
+                        viewBox="0 0 24 24" fill="none"
                       >
-                        <path d="M4 12H20M20 12L14 6M20 12L14 18"
-                          stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <svg
-                        className="absolute left-full opacity-0 group-hover:left-1/2 group-hover:opacity-100 -translate-x-1/2 transition-all duration-300"
-                        width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        className="absolute left-full opacity-0 group-hover:left-1/2 group-hover:opacity-100 -translate-x-1/2 transition-all duration-300 w-5 h-5 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7"
+                        viewBox="0 0 24 24" fill="none"
                       >
-                        <path d="M4 12H20M20 12L14 6M20 12L14 18"
-                          stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -310,7 +312,7 @@ const ConstructionService: React.FC<ConstructionServiceProps> = ({ constructionC
   // Show message if no cards available
   if (!constructionCards || constructionCards.length === 0) {
     return (
-      <div className="w-full bg-slate-800 py-20 2xl:py-28 3xl:py-36 text-center">
+      <div className="w-full bg-slate-800 section-y text-center">
         <p className="text-gray-400 text-base 2xl:text-lg 3xl:text-xl">No construction zones available at the moment.</p>
       </div>
     );
