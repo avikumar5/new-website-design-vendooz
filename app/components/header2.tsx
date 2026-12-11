@@ -53,7 +53,7 @@ const Header2: React.FC<Header2Props> = ({
     return (
         <header
             ref={headerRef}
-            className={`hidden lg:flex bg-surface flex-row justify-between items-center py-4 gap-4 sm:gap-0 px-4 max-w-screen mx-auto ${textColorClass}`}
+            className={`hidden lg:flex bg-surface flex-row justify-between items-center py-4 gap-4 sm:gap-0 px-8 2xl:px-12 3xl:px-16 max-w-screen mx-auto ${textColorClass}`}
             style={{ backgroundColor }}
         >
             <div className="relative w-36 h-16 sm:w-48 sm:h-20 lg:w-60 lg:h-28 xl:w-72 xl:h-36 2xl:w-84 2xl:h-44">

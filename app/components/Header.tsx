@@ -141,7 +141,7 @@ export default function Header() {
         <>
             {/* Main Header */}
             <header
-                className={`fixed top-0 left-0 right-0 z-50 flex items-center border-b border-border justify-between px-6 2xl:px-8 3xl:px-12 py-2 md:py-4 2xl:py-5 3xl:py-6 bg-surface text-secondary transition-transform duration-500 ease-in-out ${(isMenuOpen || isHeaderVisible) ? 'translate-y-0' : '-translate-y-full'
+                className={`fixed top-0 left-0 right-0 z-50 flex items-center border-b border-border justify-between px-8 2xl:px-12 3xl:px-16 py-2 md:py-4 2xl:py-5 3xl:py-6 bg-surface text-secondary transition-transform duration-500 ease-in-out ${(isMenuOpen || isHeaderVisible) ? 'translate-y-0' : '-translate-y-full'
                     } ${!hasScrolled ? 'lg:-translate-y-full' : ''}`}
             >
                 {/* Logo */}
