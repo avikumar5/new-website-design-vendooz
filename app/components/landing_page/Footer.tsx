@@ -258,18 +258,7 @@ export default function Footer() {
             {/* Bottom Section */}
             <div className="footer-bottom max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 py-6 flex flex-col md:flex-row items-center justify-between text-xs md:text-sm xl:text-base 2xl:text-lg text-text-muted gap-2 xl:gap-3">
                 {/* Left Logo */}
-                <div className="relative w-32 h-12 md:w-40 md:h-16 xl:w-48 xl:h-20 2xl:w-56 2xl:h-24">
-                    <Image
-                        src="/logo_full.png"
-                        alt="Vendooz logo"
-                        fill
-                        className="object-contain scale-[2.5]"
-                        style={{
-                            willChange: "transform",
-                        }}
-                        priority
-                    />
-                </div>
+                <Image src="/logo_trim.png" alt="Vendooz logo" width={1385} height={276} className="h-7 md:h-8 xl:h-9 2xl:h-10 w-auto" priority />
 
                 {/* Center Copyright */}
                 <div className="flex items-center gap-2">

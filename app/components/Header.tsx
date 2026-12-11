@@ -146,15 +146,7 @@ export default function Header() {
             >
                 {/* Logo */}
                 <TransitionLink href="/" className="flex flex-col items-start">
-                    <div className="relative w-32 h-10 md:w-40 md:h-16 2xl:w-52 2xl:h-20 3xl:w-64 3xl:h-24">
-                        <Image
-                            src="/logo_full.png"
-                            alt="Vendooz logo"
-                            fill
-                            className="object-contain scale-[2.5]"
-                            priority
-                        />
-                    </div>
+                    <Image src="/logo_trim.png" alt="Vendooz logo" width={1385} height={276} className="h-6 md:h-8 2xl:h-10 3xl:h-12 w-auto" priority />
                 </TransitionLink>
 
                 {/* Menu Button with Slide Animation */}

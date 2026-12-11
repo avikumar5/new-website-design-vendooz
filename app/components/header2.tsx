@@ -15,7 +15,7 @@ interface Header2Props {
 }
 
 const Header2: React.FC<Header2Props> = ({
-    logoSrc = "/logo_full.png",
+    logoSrc = "/logo_trim.png",
     logoAlt = "Vendooz Logo",
     textColor = 'black',
     logoFilter,
@@ -53,23 +53,20 @@ const Header2: React.FC<Header2Props> = ({
     return (
         <header
             ref={headerRef}
-            className={`hidden lg:flex bg-surface flex-row justify-between items-center py-4 gap-4 sm:gap-0 px-8 2xl:px-12 3xl:px-16 max-w-screen mx-auto ${textColorClass}`}
+            className={`hidden lg:flex bg-surface flex-row justify-between items-center py-6 2xl:py-8 3xl:py-10 gap-4 sm:gap-0 px-8 2xl:px-12 3xl:px-16 max-w-screen mx-auto ${textColorClass}`}
             style={{ backgroundColor }}
         >
-            <div className="relative w-36 h-16 sm:w-48 sm:h-20 lg:w-60 lg:h-28 xl:w-72 xl:h-36 2xl:w-84 2xl:h-44">
-                <TransitionLink href="/" className="relative w-36 h-16 sm:w-48 sm:h-20 lg:w-60 lg:h-28 xl:w-72 xl:h-36 2xl:w-84 2xl:h-44 block transition-opacity hover:opacity-80">
-                    <Image
-                        src={logoSrc}
-                        alt={logoAlt}
-                        fill
-                        className="object-contain scale-[1.5]"
-                        style={{
-                            filter: logoFilter
-                        }}
-                        priority
-                    />
-                </TransitionLink>
-            </div>
+            <TransitionLink href="/" className="block transition-opacity hover:opacity-80">
+                <Image
+                    src={logoSrc}
+                    alt={logoAlt}
+                    width={1385}
+                    height={276}
+                    className="h-8 xl:h-9 2xl:h-10 3xl:h-12 w-auto"
+                    style={{ filter: logoFilter }}
+                    priority
+                />
+            </TransitionLink>
 
             <nav className="flex flex-wrap justify-center sm:justify-end items-center gap-3 sm:gap-6 lg:gap-10 xl:gap-12 2xl:gap-16">
                 {links.map((link) => {
