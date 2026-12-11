@@ -283,7 +283,7 @@ export default function AboutSection() {
 
                 <div className="relative z-10 w-full">
                     <div
-                        className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0"
+                        className="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-0"
                         onMouseLeave={handleMouseLeaveSection}
                     >
                         {/* Column 1 */}
@@ -291,15 +291,15 @@ export default function AboutSection() {
                             className="service-col-1 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer"
                             onMouseEnter={() => handleColumnMouseEnter(0)}
                         >
-                            <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-8 flex-grow">
+                            <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-4 sm:py-8 flex-grow">
                                 <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">01</span>
                                 <SplitTextReveal
                                     text="Office Breakrooms & Pantries"
-                                    className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
+                                    className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-2 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
                                     as="h3"
                                     triggerOnScroll={true}
                                 />
-                                <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
+                                <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-4 sm:mb-12 xl:mb-14 2xl:mb-16">
                                     <SplitTextReveal
                                         text="Premium coffee brewers and high-capacity snack options tailored to office sizes..."
                                         as="p"
@@ -317,15 +317,15 @@ export default function AboutSection() {
                             className="service-col-2 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer"
                             onMouseEnter={() => handleColumnMouseEnter(1)}
                         >
-                            <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-8 flex-grow">
+                            <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-4 sm:py-8 flex-grow">
                                 <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">02</span>
                                 <SplitTextReveal
                                     text="Transit Hubs & High-Traffic Zones"
-                                    className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
+                                    className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-2 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
                                     as="h3"
                                     triggerOnScroll={true}
                                 />
-                                <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
+                                <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-4 sm:mb-12 xl:mb-14 2xl:mb-16">
                                     <SplitTextReveal
                                         text="Rugged cashless vending networks designed for long-lasting public reliability..."
                                         as="p"
@@ -343,15 +343,15 @@ export default function AboutSection() {
                             className="service-col-3 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer"
                             onMouseEnter={() => handleColumnMouseEnter(2)}
                         >
-                            <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-8 flex-grow">
+                            <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-4 sm:py-8 flex-grow">
                                 <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">03</span>
                                 <SplitTextReveal
                                     text="Colleges & Campus Kiosks"
-                                    className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
+                                    className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-2 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
                                     as="h3"
                                     triggerOnScroll={true}
                                 />
-                                <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-8 sm:mb-12 xl:mb-14 2xl:mb-16">
+                                <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-4 sm:mb-12 xl:mb-14 2xl:mb-16">
                                     <SplitTextReveal
                                         text="Subsidized snack plans and touchless automated hydration points for campus life..."
                                         as="p"
