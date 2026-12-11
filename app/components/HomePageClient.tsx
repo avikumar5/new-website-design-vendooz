@@ -2,7 +2,6 @@
 import { useEffect } from "react";
 import HeroSection from "./landing_page/HeroSection";
 import AboutSection from "./landing_page/AboutSection";
-import Services from "./landing_page/service";
 import Projects from "./landing_page/projects";
 import TeamSection from "./landing_page/team";
 import ContactSection from "./landing_page/contactSection";
@@ -40,7 +39,6 @@ export default function HomePageClient() {
         <HeroSection />
       </div>
       <AboutSection />
-      <Services />
       <Projects />
       <PerksSection />
       <TeamSection />
