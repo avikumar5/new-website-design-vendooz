@@ -106,64 +106,11 @@ const Projects = () => {
                         </div>
                     </div>
 
-                    {/* Navigation */}
-                    <div className="flex gap-4 xl:gap-5 2xl:gap-6 pt-6 sm:pt-8 xl:pt-10 2xl:pt-12">
-                        {/* Left arrow */}
-                        <button className="hover:opacity-70 transition-opacity group relative overflow-hidden">
-                            <svg
-                                className="opacity-100 group-hover:opacity-0 transition-all duration-300 w-6 h-6 xl:w-7 xl:h-7 2xl:w-9 2xl:h-9"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M20 12H4M4 12L10 6M4 12L10 18"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                            <svg
-                                className="absolute top-0 right-full opacity-0 group-hover:left-0 group-hover:opacity-100 transition-all duration-300 w-6 h-6 xl:w-7 xl:h-7 2xl:w-9 2xl:h-9"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M20 12H4M4 12L10 6M4 12L10 18"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                        </button>
-
-                        {/* Right arrow */}
-                        <button className="hover:opacity-70 transition-opacity group relative overflow-hidden">
-                            <svg
-                                className="opacity-100 w-6 h-6 xl:w-7 xl:h-7 2xl:w-9 2xl:h-9"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M4 12H20M20 12L14 6M20 12L14 18"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                        </button>
-                    </div>
-
-                    {/* See All Projects Button - Now below arrows */}
-                    <div className="pt-0 lg:pt-30">
+                    {/* See All Projects Button */}
+                    <div className="pt-0 lg:pt-12">
                         <div className="flex justify-start">
                             <Link
-                                href="/projects"
+                                href="/work"
                                 className="about-cta group relative flex items-center gap-3 sm:gap-4 xl:gap-5 2xl:gap-6 px-5 sm:px-6 xl:px-7 2xl:px-9 py-2.5 sm:py-3 xl:py-3.5 2xl:py-4 rounded-full border border-gray-700 bg-surface-2 text-text text-sm sm:text-base xl:text-lg 2xl:text-xl font-medium transition-all duration-300 hover:bg-surface"
                             >
                                 <span>See all projects</span>

@@ -198,7 +198,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
                       </h3>
                     </div>
                     <Link
-                      href={`/projects/${card.id}`}
+                      href={`/work/${card.id}`}
                       ref={el => { ctaRefs.current[index] = el; }}
                       className="group relative flex items-center gap-3 2xl:gap-4 3xl:gap-5 px-5 2xl:px-6 3xl:px-8 py-2.5 2xl:py-3 3xl:py-4 text-sm 2xl:text-base 3xl:text-lg font-medium"
                     >
