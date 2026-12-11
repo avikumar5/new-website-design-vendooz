@@ -6,7 +6,8 @@ import Footer from "../../components/landing_page/Footer";
 import ProjectDetail from "../../components/work/ProjectDetail";
 import ContactWorkSection from "../../components/work/ContactWorkSection";
 import { getImageUrl, getPublishedWorkCards, staticWorkData } from "../../lib/static_data";
-import { createPageMetadata } from "../../lib/seo.config";
+import { createPageMetadata, getCanonicalUrl } from "../../lib/seo.config";
+import JsonLd from "../../components/seo/JsonLd";
 
 const cards = getPublishedWorkCards(staticWorkData.workCards);
 
@@ -21,8 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const card = cards.find((c) => c.id === id);
   if (!card) return {};
   return createPageMetadata({
-    title: `${card.name} | Vendooz Projects`,
-    description: card.description,
+    title: card.metaTitle ?? `${card.name} | Vendooz Projects`,
+    description: card.metaDescription ?? card.description,
     path: `/work/${card.id}`,
   });
 }
@@ -39,12 +40,23 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       <Header />
       <Header2 />
 
+      <JsonLd
+        type="Service"
+        pageTitle={card.metaTitle ?? card.name}
+        pageUrl={getCanonicalUrl(`/work/${card.id}`)}
+        description={card.metaDescription ?? card.description}
+      />
+
       <ProjectDetail
         name={card.name}
         type={card.type}
         description={card.description}
         image={getImageUrl(card.photo)}
+        imageAlt={card.alt}
         number={String(index + 1).padStart(3, "0")}
+        location={card.location}
+        highlights={card.highlights}
+        sections={card.sections}
         next={cards.length > 1 ? { id: next.id, name: next.name } : undefined}
       />
 

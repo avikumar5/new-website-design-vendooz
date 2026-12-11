@@ -63,6 +63,12 @@ export interface WorkCardType {
     description: string;
     isPublished: boolean;
     id: string;
+    alt?: string;
+    metaTitle?: string;
+    metaDescription?: string;
+    location?: string;
+    highlights?: string[];
+    sections?: Array<{ heading: string; body: string }>;
 }
 
 export interface WorkPageData {
@@ -219,33 +225,113 @@ export const staticServiceData: ServicePageData = {
 export const staticWorkData: WorkPageData = {
     h1: "Our Installation Portfolio",
     perks: {
-        perk1: "5,000+ Smart Vending Installations",
-        perk2: "99.9% Machine Uptime Guarantees"
+        perk1: "3 locations around IIT Gandhinagar",
+        perk2: "100% cashless, UPI-powered machines"
     },
-    description: "Explore our diverse portfolio of smart automated retail and vending machines setup projects serving workspaces, college campus halls, and retail parks.",
+    description: "Vendooz smart vending machines are installed across IIT Gandhinagar and its hostels, from the library to the Hiqom, Ijokha and Jurqia hostels, along with the Awaas hostel at EDII and the Jeet Royal hostel outside the campus.",
     workCards: [
         {
-            id: "project-1",
-            photo: "/Residential.avif",
-            name: "Transit Hub Smart Vending",
-            type: "Transportation",
-            description: "Installed multi-temp vending machines with smart touchless controls and digital payment systems across regional train platforms.",
+            id: "iitgn-campus",
+            metaTitle: "Vending machines at IIT Gandhinagar, library and hostels",
+            metaDescription: "Vendooz smart vending machines across IIT Gandhinagar, from the library to the Hiqom, Ijokha and Jurqia hostels. Cashless UPI payments.",
+            alt: "Vendooz vending machine in the IIT Gandhinagar campus, Gandhinagar",
+            photo: "/work/iitgn-campus.jpg",
+            name: "IIT Gandhinagar: Library to Hostels",
+            type: "Campus",
+            location: "IIT Gandhinagar, Palaj, Gandhinagar",
+            description: "Vendooz machines are placed across the IIT Gandhinagar campus, from the library in the academic area to the Hiqom, Ijokha and Jurqia hostels, so students, faculty and staff can pick up snacks and beverages wherever their day takes them.",
+            highlights: [
+                "Library in the academic area",
+                "Hiqom, Ijokha and Jurqia hostels",
+                "Cashless UPI payments, no change needed",
+                "Remote stock and health monitoring, with routine restocking",
+            ],
+            sections: [
+                {
+                    heading: "The brief",
+                    body: "Campus life at an institute like IIT Gandhinagar does not follow a nine-to-five. Lectures and labs fill the day, and assignments, exam preparation and project work run late into the night. When hunger hits during a long study session or at midnight in a hostel corridor, a walk to the nearest shop costs time that people would rather spend on their work. The goal was simple: put reliable snacks and beverages where people already are, instead of asking them to go and find them.",
+                },
+                {
+                    heading: "At the library",
+                    body: "The library is where much of the academic area's long study hours happen, so it is where we placed the machine for that side of campus. Students settling in for a reading or exam-prep session can grab a snack or a cold drink and get back to their desks without leaving the academic area.",
+                },
+                {
+                    heading: "At Hiqom, Ijokha and Jurqia",
+                    body: "The three hostels, Hiqom, Ijokha and Jurqia, are where students spend their evenings, nights and weekends, so each has Vendooz machines close at hand. Residents do not have to plan a trip or wait for a shop to open; the machine is in the building when the craving or the deadline arrives.",
+                },
+                {
+                    heading: "What we installed",
+                    body: "Rather than a single machine at one entrance, we built a spread of Vendooz smart vending machines covering the library and the hostels. Each machine is stocked with a mix of snacks and beverages and takes cashless UPI payments. Because the machines are monitored remotely, we can see stock levels and machine health without waiting for someone to report a problem.",
+                },
+                {
+                    heading: "Keeping it running",
+                    body: "Installation is only the start. Our team restocks on a routine, keeps an eye on popular products so they do not run out, and responds quickly if a machine needs attention. The aim is for every machine to be stocked and working each time someone walks up to it.",
+                },
+            ],
             isPublished: true
         },
         {
-            id: "project-2",
-            photo: "/Professional.avif",
-            name: "Nexus Corporate Micro-Market",
-            type: "Workplace",
-            description: "Delivered a cashless micro-market featuring custom wood paneling, open coolers, and multi-kiosk self-checkout centers.",
+            id: "edii-awaas-hostel",
+            metaTitle: "Vending machine at Awaas Hostel, EDII Gandhinagar",
+            metaDescription: "Vendooz smart vending machine at the Awaas hostel, EDII, Gandhinagar. Snacks and drinks for residents round the clock, with UPI payments.",
+            alt: "Vendooz vending machine at the Awaas hostel, EDII, Gandhinagar",
+            photo: "/work/edii-awaas-hostel.jpg",
+            name: "Awaas Hostel, EDII",
+            type: "Hostel",
+            location: "Awaas hostel, EDII, Gandhinagar",
+            description: "Vendooz is available at the Awaas hostel at EDII, giving residents round-the-clock access to snacks and beverages without leaving the building.",
+            highlights: [
+                "Installed inside the Awaas hostel at EDII",
+                "Available around the clock for residents",
+                "Cashless UPI payments",
+                "Stock tracked remotely and refilled regularly",
+            ],
+            sections: [
+                {
+                    heading: "The brief",
+                    body: "Hostel residents study, work and unwind on their own schedules, and the need for a quick snack or a cold drink does not wait for shop timings. For the Awaas hostel at EDII, the idea was to bring a dependable option right into the hostel, so that residents do not have to step out, plan a trip or go without.",
+                },
+                {
+                    heading: "What we installed",
+                    body: "A Vendooz smart vending machine placed within the Awaas hostel at EDII, stocked with a range of snacks and beverages. Residents pay with UPI from their phones, so there is no need to carry cash or exact change. The machine is tracked remotely, which lets us keep the shelves filled with what residents actually pick.",
+                },
+                {
+                    heading: "Built around hostel life",
+                    body: "Hostel demand is steady and often late. A machine inside the building is there in the evening, at night and on weekends, when other options are hard to reach. Keeping it close, simple to use and reliably stocked is what turns a machine into something residents come to rely on.",
+                },
+            ],
             isPublished: true
         },
         {
-            id: "project-3",
-            photo: "/Wellness.avif",
-            name: "Oasis Campus Hydration Station",
-            type: "Education",
-            description: "A series of eco-friendly beverage dispensers with advanced water filtration and smart tracking interfaces in university halls.",
+            id: "jeet-royal-hostel",
+            metaTitle: "Vending machine at Jeet Royal Hostel, near IIT Gandhinagar",
+            metaDescription: "Vendooz smart vending machine at Jeet Royal, an IIT Gandhinagar hostel outside the campus. Snacks and drinks with cashless UPI payments.",
+            alt: "Vendooz vending machine at the Jeet Royal hostel near IIT Gandhinagar",
+            photo: "/work/jeet-royal-hostel.jpg",
+            name: "Jeet Royal Hostel",
+            type: "Hostel",
+            location: "Jeet Royal, just outside the IIT Gandhinagar campus",
+            description: "Jeet Royal is an IIT Gandhinagar hostel located outside the campus, and Vendooz is available there too, so residents get the same easy access to snacks and beverages as their friends on campus.",
+            highlights: [
+                "Off-campus hostel, with the machine inside the building",
+                "Same Vendooz experience as on campus",
+                "Cashless UPI payments",
+                "Regular restocking and support",
+            ],
+            sections: [
+                {
+                    heading: "The brief",
+                    body: "Students living at Jeet Royal are a short way from the campus facilities, which makes convenience at the hostel itself matter even more. A late-night snack or a cold drink should not mean a trip across to campus. The aim was to make sure these residents are not left out, and get the same easy access as everyone else.",
+                },
+                {
+                    heading: "What we installed",
+                    body: "A Vendooz smart vending machine at Jeet Royal, stocked with snacks and beverages and set up for cashless UPI payments. It works exactly like our campus machines, so a student who moves between the hostel and the campus finds the same familiar way to pay and pick.",
+                },
+                {
+                    heading: "Looked after like the rest",
+                    body: "Distance from the campus does not change the service. The machine is monitored remotely, restocked regularly and supported by the same team that looks after the machines on campus.",
+                },
+            ],
             isPublished: true
         }
     ],

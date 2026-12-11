@@ -1,8 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import Image from "next/image";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitTextReveal from "../SplitTextReveal";
 
@@ -13,106 +12,7 @@ if (typeof window !== "undefined") {
 
 export default function AboutSection() {
     const aboutSectionRef = useRef<HTMLDivElement>(null);
-    const servicesSectionRef = useRef<HTMLDivElement>(null);
 
-    const [activeCol, setActiveCol] = useState<number | null>(null);
-    const [prevActiveCol, setPrevActiveCol] = useState<number | null>(null);
-
-    const handleColumnMouseEnter = (index: number) => {
-        setPrevActiveCol(activeCol);
-        setActiveCol(index);
-    };
-
-    const handleMouseLeaveSection = () => {
-        setPrevActiveCol(activeCol);
-        setActiveCol(null);
-    };
-
-    // Parallax mouse-direction hover slide animation for columns
-    useEffect(() => {
-        if (typeof window === "undefined" || window.innerWidth < 1024) return;
-
-        const images = document.querySelectorAll(".service-image-container");
-        if (images.length === 0) return;
-
-        if (activeCol !== null) {
-            let enterFrom = "100%";
-            let exitTo = "-100%";
-
-            if (prevActiveCol !== null) {
-                if (activeCol > prevActiveCol) {
-                    // Moving Left to Right:
-                    // Previous active image slides out to the right (exitTo: "100%")
-                    // New active image slides in from the left (enterFrom: "-100%")
-                    enterFrom = "-100%";
-                    exitTo = "100%";
-                } else if (activeCol < prevActiveCol) {
-                    // Moving Right to Left:
-                    // Previous active image slides out to the left (exitTo: "-100%")
-                    // New active image slides in from the right (enterFrom: "100%")
-                    enterFrom = "100%";
-                    exitTo = "-100%";
-                }
-            } else {
-                // First entry - slide in from the right
-                enterFrom = "100%";
-            }
-
-            images.forEach((img, i) => {
-                const imgElement = img.querySelector("img");
-                if (!imgElement) return;
-
-                if (i === activeCol) {
-                    gsap.fromTo(
-                        imgElement,
-                        { x: enterFrom },
-                        { x: "0%", duration: 0.6, ease: "power3.out" }
-                    );
-                } else if (i === prevActiveCol) {
-                    gsap.to(imgElement, {
-                        x: exitTo,
-                        duration: 0.6,
-                        ease: "power3.out",
-                    });
-                } else {
-                    // Instantly place other images outside boundaries
-                    gsap.set(imgElement, { x: i < activeCol ? "-100%" : "100%" });
-                }
-            });
-        } else {
-            // Mouse leaves columns
-            images.forEach((img, i) => {
-                const imgElement = img.querySelector("img");
-                if (!imgElement) return;
-
-                if (i === prevActiveCol) {
-                    // Slide the last active image out to the right
-                    gsap.to(imgElement, {
-                        x: "100%",
-                        duration: 0.4,
-                        ease: "power3.out",
-                    });
-                } else {
-                    gsap.set(imgElement, { x: "100%" });
-                }
-            });
-        }
-    }, [activeCol, prevActiveCol]);
-
-    // Cleanup animations on viewport resize back to mobile
-    useEffect(() => {
-        const handleResize = () => {
-            const images = document.querySelectorAll(".service-image");
-            if (window.innerWidth < 1024) {
-                images.forEach((img) => {
-                    gsap.set(img, { clearProps: "all" });
-                });
-            }
-        };
-
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -132,60 +32,6 @@ export default function AboutSection() {
                 });
             }
 
-            // Services Section Animations
-            if (servicesSectionRef.current) {
-                // Column 1 animations
-                gsap.from(".service-col-1", {
-                    y: 80,
-                    opacity: 0,
-                    duration: 1,
-                    delay: 0.2,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: ".service-col-1",
-                        start: "top 85%",
-                    },
-                });
-
-                // Column 2 animations
-                gsap.from(".service-col-2", {
-                    y: 80,
-                    opacity: 0,
-                    duration: 1,
-                    delay: 0.4,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: ".service-col-2",
-                        start: "top 85%",
-                    },
-                });
-
-                // Column 3 animations
-                gsap.from(".service-col-3", {
-                    y: 80,
-                    opacity: 0,
-                    duration: 1,
-                    delay: 0.6,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: ".service-col-3",
-                        start: "top 85%",
-                    },
-                });
-
-                // Animate service numbers
-                gsap.from(".service-number", {
-                    scale: 0,
-                    opacity: 0,
-                    duration: 0.8,
-                    ease: "back.out(1.7)",
-                    stagger: 0.2,
-                    scrollTrigger: {
-                        trigger: servicesSectionRef.current,
-                        start: "top 85%",
-                    },
-                });
-            }
         });
 
         return () => ctx.revert();
@@ -265,117 +111,6 @@ export default function AboutSection() {
                             </Link>
                         </div>
                     </div>
-                </div>
-            </section>
-
-            {/* Services Section */}
-            <section
-                ref={servicesSectionRef}
-                className="relative w-full bg-surface font-sans"
-            >
-                {/* Vertical Lines */}
-                <div className="absolute inset-0 z-0 hidden lg:block">
-                    <div className="h-full w-full relative">
-                        <div className="absolute left-1/3 top-0 w-px bg-border" style={{ height: "91%" }} />
-                        <div className="absolute left-2/3 top-0 w-px bg-border" style={{ height: "91%" }} />
-                    </div>
-                </div>
-
-                <div className="relative z-10 w-full">
-                    <div
-                        className="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-0"
-                        onMouseLeave={handleMouseLeaveSection}
-                    >
-                        {/* Column 1 */}
-                        <div
-                            className="service-col-1 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer"
-                            onMouseEnter={() => handleColumnMouseEnter(0)}
-                        >
-                            <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-4 sm:py-8 flex-grow">
-                                <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">01</span>
-                                <SplitTextReveal
-                                    text="Office Breakrooms & Pantries"
-                                    className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-2 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
-                                    as="h3"
-                                    triggerOnScroll={true}
-                                />
-                                <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-4 sm:mb-12 xl:mb-14 2xl:mb-16">
-                                    <SplitTextReveal
-                                        text="High-capacity smart snack vending machines tailored to office sizes..."
-                                        as="p"
-                                        triggerOnScroll={true}
-                                    />
-                                </div>
-                            </div>
-                            <div className="service-image-container w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
-                                <Image src="/Residential.avif" alt="Residential" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
-                            </div>
-                        </div>
-
-                        {/* Column 2 */}
-                        <div
-                            className="service-col-2 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer"
-                            onMouseEnter={() => handleColumnMouseEnter(1)}
-                        >
-                            <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-4 sm:py-8 flex-grow">
-                                <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">02</span>
-                                <SplitTextReveal
-                                    text="Transit Hubs & High-Traffic Zones"
-                                    className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-2 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
-                                    as="h3"
-                                    triggerOnScroll={true}
-                                />
-                                <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-4 sm:mb-12 xl:mb-14 2xl:mb-16">
-                                    <SplitTextReveal
-                                        text="Rugged cashless vending networks designed for long-lasting public reliability..."
-                                        as="p"
-                                        triggerOnScroll={true}
-                                    />
-                                </div>
-                            </div>
-                            <div className="service-image-container w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
-                                <Image src="/Professional.avif" alt="Professional" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
-                            </div>
-                        </div>
-
-                        {/* Column 3 */}
-                        <div
-                            className="service-col-3 col-span-12 lg:col-span-4 flex flex-col h-full group cursor-pointer"
-                            onMouseEnter={() => handleColumnMouseEnter(2)}
-                        >
-                            <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-4 sm:py-8 flex-grow">
-                                <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">03</span>
-                                <SplitTextReveal
-                                    text="Colleges & Campus Kiosks"
-                                    className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-2 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
-                                    as="h3"
-                                    triggerOnScroll={true}
-                                />
-                                <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-4 sm:mb-12 xl:mb-14 2xl:mb-16">
-                                    <SplitTextReveal
-                                        text="Subsidized snack plans and touchless automated hydration points for campus life..."
-                                        as="p"
-                                        triggerOnScroll={true}
-                                    />
-                                </div>
-                            </div>
-                            <div className="service-image-container w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
-                                <Image src="/Wellness.avif" alt="Hospitality" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Services Badge */}
-                <div className="relative hidden lg:flex items-center gap-3 xl:gap-4 2xl:gap-5 px-4 sm:px-6 lg:px-12 xl:px-16 2xl:px-20 py-4 sm:py-6 xl:py-8 2xl:py-10">
-                    <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-primary" />
-                    <SplitTextReveal
-                        text="Services"
-                        className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold"
-                        as="span"
-                        triggerOnScroll={true}
-                    />
-                    <div className="flex-1 h-px bg-border ml-6 xl:ml-8 2xl:ml-10 max-w-[1000px] hidden sm:block"></div>
                 </div>
             </section>
         </>

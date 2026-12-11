@@ -21,6 +21,10 @@ export const faqs: Record<"home" | "services" | "work" | "about" | "contact", Fa
       a: "Yes. Our machines are built for cashless payments. The exact options, such as UPI, cards and wallets, are confirmed in your quote.",
     },
     {
+      q: "Where are your machines installed?",
+      a: "Across IIT Gandhinagar, from the library to the Hiqom, Ijokha and Jurqia hostels, plus the Awaas hostel at EDII and the Jeet Royal hostel outside the campus.",
+    },
+    {
       q: "How do I get started?",
       a: "Send us a message from the contact page, call us, or message us on WhatsApp. We will ask about your location and requirements and get back to you with the next steps.",
     },
@@ -48,6 +52,10 @@ export const faqs: Record<"home" | "services" | "work" | "about" | "contact", Fa
     },
   ],
   work: [
+    {
+      q: "Where have you installed vending machines?",
+      a: "Across IIT Gandhinagar, from the library to the Hiqom, Ijokha and Jurqia hostels, along with the Awaas hostel at EDII and the Jeet Royal hostel outside the campus.",
+    },
     {
       q: "Can I see projects similar to mine?",
       a: "Browse the projects on this page, or contact us and tell us about your space. We will share examples that are close to what you have in mind.",

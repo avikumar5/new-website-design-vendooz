@@ -31,7 +31,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
   const publishedCards = getPublishedWorkCards(data.workCards).map(card => ({
     ...card,
     imageUrl: getImageUrl(card.photo),
-    alt: typeof card.photo === 'object' ? card.photo.alt : card.name
+    alt: typeof card.photo === 'object' ? card.photo.alt : card.alt ?? card.name
   }));
 
   // GSAP Animations
@@ -180,12 +180,12 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
                   onMouseEnter={() => handleMouseEnter(index)}
                   onMouseLeave={() => handleMouseLeave(index)}
                 >
-                  <div className="relative aspect-[16/9] bg-surface rounded-lg overflow-hidden">
+                  <div className="relative aspect-[16/9] rounded-lg overflow-hidden">
                     <Image
                       src={card.imageUrl}
                       alt={card.alt || card.name}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="mt-4 flex justify-between items-center">

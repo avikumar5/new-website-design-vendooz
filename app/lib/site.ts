@@ -37,7 +37,7 @@ export const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: si
 export const pages = [
   { path: "/", title: "Smart Vending Machines in Ahmedabad & Gandhinagar", description: site.description },
   { path: "/services", title: "Vending Machine Installation | Ahmedabad & Gandhinagar", description: "Smart vending machine installation for offices, campuses and gyms in Ahmedabad and Gandhinagar. Site survey, setup and support. Get a quote." },
-  { path: "/work", title: "Vending Machine Installation Projects", description: "See the vending machine installations Vendooz has delivered across Ahmedabad and Gandhinagar." },
+  { path: "/work", title: "Vending Machines at IIT Gandhinagar & Hostels", description: "See Vendooz vending machines at IIT Gandhinagar (library, Hiqom, Ijokha, Jurqia hostels), the Awaas hostel at EDII and Jeet Royal hostel." },
   { path: "/about", title: "Smart Vending Company in Gandhinagar", description: "Vendooz is a Gandhinagar-based team building automated retail: smart snack vending machines installed for workplaces across Gujarat." },
   { path: "/contact", title: "Vending Machine Quote | Ahmedabad & Gandhinagar", description: "Tell us about your office, campus or gym and get a vending machine installation proposal from Vendooz. Call, WhatsApp or email." },
 ];

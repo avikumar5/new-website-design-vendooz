@@ -218,12 +218,12 @@ export default function HeroSection() {
           <div className=" lg:text-right">
             {isTransitionComplete ? (
               <SplitTextReveal
-                text="Hospitality & Campus Kiosks in Ahmedabad & Gandhinagar"
+                text="Campus & Hostel Vending Machines in Gandhinagar & Ahmedabad"
                 className="text-md lg:text-[1.4vw] font-light block text-right"
                 as="span"
               />
             ) : (
-              <span className="text-md lg:text-[1.4vw] font-light block opacity-0">Hospitality & Campus Kiosks in Ahmedabad & Gandhinagar</span>
+              <span className="text-md lg:text-[1.4vw] font-light block opacity-0">Campus & Hostel Vending Machines in Gandhinagar & Ahmedabad</span>
             )}
           </div>
 
