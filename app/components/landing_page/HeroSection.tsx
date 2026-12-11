@@ -102,7 +102,7 @@ export default function HeroSection() {
         >
           <Image
             src={images[currentImageIndex]}
-            alt="Luxury interior"
+            alt="Smart vending machine installation"
             fill
             className="object-cover"
             priority
@@ -117,7 +117,7 @@ export default function HeroSection() {
         >
           <Image
             src={images[nextImageIndex]}
-            alt="Luxury interior"
+            alt="Smart vending machine installation"
             fill
             className="object-cover"
           />

@@ -140,7 +140,7 @@ const ContactForm: React.FC = () => {
   };
 
   const inputClass = (field: keyof ContactFormData) =>
-    `w-full px-4 py-2.5 xl:px-5 xl:py-3 text-base xl:text-lg border focus:outline-none bg-surface placeholder-gray-400 text-text transition-colors duration-200 ${
+    `w-full px-4 py-2.5 xl:px-5 xl:py-3 text-base xl:text-lg border focus-visible:outline-none bg-surface placeholder-gray-500 text-text transition-colors duration-200 ${
       errors[field]
         ? "border-red-500 focus:border-red-600 focus:ring-1 focus:ring-red-400"
         : "border-border focus:border-primary focus:ring-1 focus:ring-primary-muted"

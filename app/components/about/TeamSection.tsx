@@ -127,17 +127,19 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                 <section className="flex flex-wrap w-full">
                     {teamMembers.map((member) => (
                         <div key={member.id} className="flex-1 min-w-0 group relative overflow-hidden">
-                            <div
-                                className="relative w-full h-auto aspect-[3/2] cursor-pointer"
+                            <button
+                                type="button"
+                                className="relative block w-full h-auto aspect-[3/2] cursor-pointer"
                                 onClick={() => handleMemberClick(member.id)}
+                                aria-label={`View ${member.name}`}
                             >
                                 <Image
                                     src={member.image}
-                                    alt={member.name}
+                                    alt=""
                                     fill
                                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 sm:group-hover:scale-105"
                                 />
-                            </div>
+                            </button>
 
                             {/* Desktop Hover Overlay */}
                             <div className="hidden sm:block absolute inset-x-0 bottom-0 p-4 xl:p-5 2xl:p-6 bg-white/90 text-center
@@ -175,6 +177,7 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                         {/* Close Button */}
                         <button
                             onClick={closePopup}
+                            aria-label="Close"
                             className="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center"
                         >
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

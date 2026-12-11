@@ -67,7 +67,7 @@ export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
                         width={1920}
                         height={1080}
                         sizes="(max-width: 2500px) 100vw, 2500px"
-                        alt="Hero"
+                        alt="Vendooz smart vending machines installed at a workplace"
                         className="img_full w-full h-auto object-contain"
                         style={{ opacity: 0 }}
                     />

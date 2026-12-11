@@ -313,7 +313,7 @@ const ConstructionService: React.FC<ConstructionServiceProps> = ({ constructionC
   if (!constructionCards || constructionCards.length === 0) {
     return (
       <div className="w-full bg-slate-800 section-y text-center">
-        <p className="text-gray-400 text-base 2xl:text-lg 3xl:text-xl">No construction zones available at the moment.</p>
+        <p className="text-gray-300 text-base 2xl:text-lg 3xl:text-xl">No construction zones available at the moment.</p>
       </div>
     );
   }

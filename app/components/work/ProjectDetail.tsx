@@ -45,7 +45,7 @@ export default function ProjectDetail({ name, type, description, image, number, 
       </Link>
 
       <p className="pd-meta mt-6 text-sm 2xl:text-base uppercase tracking-wide text-text-muted">
-        {type} <span className="text-accent">•</span> Project {number}
+        {type} <span aria-hidden="true" className="text-accent">•</span> Project {number}
       </p>
 
       {isTransitionComplete ? (

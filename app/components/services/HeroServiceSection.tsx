@@ -217,7 +217,7 @@ interface HeroServiceSectionProps {
         <div className="absolute inset-0 z-0 hero-bg bg-white">
           <Image
             src="/hero-bg.avif"
-            alt="Luxury interior"
+            alt="Smart vending machine installation"
             fill
             className="object-cover"
             priority
@@ -450,9 +450,11 @@ interface HeroServiceSectionProps {
                     <div key={slideIndex} className="flex items-center">
                       <button
                         onClick={() => setCurrentSlide(slideIndex)}
+                        aria-label={`Go to slide ${slideIndex + 1}`}
+                        aria-current={currentSlide === slideIndex}
                         className={`text-lg font-mono transition-opacity ${currentSlide === slideIndex
                           ? "font-bold opacity-100"
-                          : "font-light opacity-40"
+                          : "font-light opacity-60"
                           }`}
                       >
                         0{slideIndex + 1}

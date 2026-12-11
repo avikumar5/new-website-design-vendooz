@@ -140,13 +140,13 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
           {/* Left Column - Stats */}
           <div className="flex space-x-12 2xl:space-x-16 3xl:space-x-20">
             <div className="flex items-start" ref={stat1Ref} style={{ opacity: 0 }}>
-              <span className="text-accent text-xl 2xl:text-2xl 3xl:text-3xl font-bold mr-3 ">+</span>
+              <span aria-hidden="true" className="text-accent text-xl 2xl:text-2xl 3xl:text-3xl font-bold mr-3 ">+</span>
               <div>
                 <p className="text-xl 2xl:text-xl 3xl:text-xl font-regular">{data.perks.perk1}</p>
               </div>
             </div>
             <div className="flex items-start" ref={stat2Ref} style={{ opacity: 0 }}>
-              <span className="text-accent text-xl 2xl:text-2xl 3xl:text-3xl font-bold mr-3 ">+</span>
+              <span aria-hidden="true" className="text-accent text-xl 2xl:text-2xl 3xl:text-3xl font-bold mr-3 ">+</span>
               <div>
                 <p className="text-xl 2xl:text-xl 3xl:text-xl font-regular">{data.perks.perk2}</p>
               </div>
@@ -194,7 +194,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
                         ref={el => { titleRefs.current[index] = el; }}
                         className="text-text text-sm 2xl:text-base 3xl:text-lg font-medium"
                       >
-                        {String(index + 1).padStart(3, '0')}.{card.type.toUpperCase()} <span className="text-accent">•</span> {card.name}
+                        {String(index + 1).padStart(3, '0')}.{card.type.toUpperCase()} <span aria-hidden="true" className="text-accent">•</span> {card.name}
                       </h3>
                     </div>
                     <Link

@@ -149,7 +149,7 @@ export default function Header() {
                     <div className="relative w-32 h-10 md:w-40 md:h-16 2xl:w-52 2xl:h-20 3xl:w-64 3xl:h-24">
                         <Image
                             src="/logo_full.png"
-                            alt="Company Logo"
+                            alt="Vendooz logo"
                             fill
                             className="object-contain scale-[2.5]"
                             priority
@@ -160,7 +160,9 @@ export default function Header() {
                 {/* Menu Button with Slide Animation */}
                 <button
                     onClick={toggleMenu}
-                    className="relative flex items-center justify-center px-4 2xl:px-5 3xl:px-6 py-2 2xl:py-2.5 3xl:py-3 border border-border rounded-full transition-all duration-300 hover:bg-secondary hover:text-surface focus:outline-none overflow-hidden"
+                    aria-expanded={isMenuOpen}
+                    aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                    className="relative flex items-center justify-center px-4 2xl:px-5 3xl:px-6 py-2 2xl:py-2.5 3xl:py-3 border border-border rounded-full transition-all duration-300 hover:bg-secondary hover:text-surface overflow-hidden"
                 >
                     {/* Text Container with Slide */}
                     <div className="relative w-12 2xl:w-14 3xl:w-16 h-5 2xl:h-6 3xl:h-7 overflow-hidden">

@@ -261,7 +261,7 @@ export default function Footer() {
                 <div className="relative w-32 h-12 md:w-40 md:h-16 xl:w-48 xl:h-20 2xl:w-56 2xl:h-24">
                     <Image
                         src="/logo_full.png"
-                        alt="Company Logo"
+                        alt="Vendooz logo"
                         fill
                         className="object-contain scale-[2.5]"
                         style={{
