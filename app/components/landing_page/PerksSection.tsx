@@ -197,61 +197,60 @@ export default function PerksSection() {
                     }
                 };
 
-                const setupAnimations = () => {
-                    const container = sectionRef.current;
-                    const wrapper = labelWrapperRef.current;
-                    const videosElement = videosRef.current;
-                    if (!container || !wrapper || !videosElement) return;
+                // one pinned, scrubbed timeline. Distances are functions + invalidateOnRefresh,
+                // so a resize, rotation or late font load recomputes them instead of leaving stale numbers.
+                const container = sectionRef.current!;
+                const wrapper = labelWrapperRef.current!;
+                const videosElement = videosRef.current!;
 
-                    const containerInnerWidth = container.querySelector('.max-w-screen')?.clientWidth || container.clientWidth;
-                    const wrapperWidth = wrapper.offsetWidth;
-                    const maxMovement = containerInnerWidth - wrapperWidth;
-                    const videosScrollMax = -(videosElement.scrollWidth - window.innerWidth);
-
-                    const tl = gsap.timeline({
-                        scrollTrigger: {
-                            trigger: container,
-                            start: "top top",
-                            end: "+=2400", // Pinned scroll range
-                            pin: true,
-                            scrub: 0.4,
-                            onUpdate: (self) => {
-                                const progress = self.progress;
-                                const targetIndex = Math.min(
-                                    Math.floor(progress * perks.length),
-                                    perks.length - 1
-                                );
-
-                                if (targetIndex !== currentIndex) {
-                                    transitionToPerk(targetIndex);
-                                }
-                            }
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: container,
+                        start: "top top",
+                        end: "+=300%", // 3 screens of scroll, whatever the screen height
+                        pin: true,
+                        scrub: 0.4,
+                        invalidateOnRefresh: true,
+                        onUpdate: (self) => {
+                            const targetIndex = Math.min(
+                                Math.floor(self.progress * perks.length),
+                                perks.length - 1
+                            );
+                            if (targetIndex !== currentIndex) transitionToPerk(targetIndex);
                         },
-                    });
+                    },
+                });
 
-                    // Attach horizontal scroll animations to the main pinned timeline
-                    tl.fromTo(wrapper,
-                        { x: 0 },
-                        { x: maxMovement, ease: "none" },
-                        0
-                    );
+                tl.fromTo(
+                    wrapper,
+                    { x: 0 },
+                    {
+                        x: () => {
+                            const inner = container.querySelector(".max-w-screen")?.clientWidth || container.clientWidth;
+                            return inner - wrapper.offsetWidth;
+                        },
+                        ease: "none",
+                    },
+                    0
+                );
 
-                    tl.fromTo(videosElement,
-                        { x: 0 },
-                        { x: videosScrollMax, ease: "none" },
-                        0
-                    );
-                };
+                tl.fromTo(
+                    videosElement,
+                    { x: 0 },
+                    {
+                        x: () => {
+                            // width of the videos themselves (not their flex container), never scroll right
+                            const last = videosElement.lastElementChild as HTMLElement | null;
+                            const contentWidth = last ? last.offsetLeft + last.offsetWidth : videosElement.scrollWidth;
+                            return Math.min(0, -(contentWidth - container.clientWidth));
+                        },
+                        ease: "none",
+                    },
+                    0
+                );
 
-
-                const timeoutId = setTimeout(() => {
-                    setupAnimations();
-                    ScrollTrigger.refresh();
-                }, 100);
-
-                return () => {
-                    clearTimeout(timeoutId);
-                };
+                // fonts change the label/heading widths
+                document.fonts?.ready.then(() => ScrollTrigger.refresh());
             });
         }, sectionRef);
 
@@ -324,7 +323,7 @@ export default function PerksSection() {
                 <div className="relative w-full overflow-hidden mt-auto pb-6">
                     <div ref={videosRef} className="flex gap-6">
                         {videos.map((src, index) => (
-                            <LazyVideo key={index} src={src} className="w-[800px] h-[300px] object-cover" />
+                            <LazyVideo key={index} src={src} className="w-[800px] h-[300px] 3xl:w-[1200px] 3xl:h-[450px] shrink-0 object-cover" />
                         ))}
                     </div>
                 </div>
