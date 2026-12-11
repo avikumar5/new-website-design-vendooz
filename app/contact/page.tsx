@@ -5,6 +5,8 @@ import ContactForm from '../components/contactus/contactform';
 import Footer from "../components/landing_page/Footer";
 import Header2 from '../components/header2';
 import { pageMetadata } from '../lib/seo.config';
+import FaqSection from "../components/FaqSection";
+import { faqs } from "../lib/faqs";
 
 export const metadata: Metadata = pageMetadata("/contact");
 
@@ -14,6 +16,7 @@ export default function ContactPage() {
             <Header />
             <Header2 backgroundColor="var(--color-surface)" />
             <ContactForm />
+            <FaqSection items={faqs.contact} />
             <Footer />
         </div>
     );

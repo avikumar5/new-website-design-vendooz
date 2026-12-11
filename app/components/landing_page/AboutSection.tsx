@@ -226,7 +226,7 @@ export default function AboutSection() {
                             {/* Heading */}
                             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] xl:text-5xl 2xl:text-6xl font-semibold leading-snug sm:leading-tight text-text mb-6 sm:mb-8 xl:mb-10 2xl:mb-12">
                                 <SplitTextReveal as="span"
-                                    text="With extensive expertise in automated retail and vending machine setups, we create smart hydration, snack, and micro-market hubs tailored to exceed your expectations."
+                                    text="With extensive expertise in automated retail and vending machine setups, we create smart snack vending setups tailored to exceed your expectations."
                                     className="inline"
                                     triggerOnScroll={true}
                                 />
@@ -301,7 +301,7 @@ export default function AboutSection() {
                                 />
                                 <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-4 sm:mb-12 xl:mb-14 2xl:mb-16">
                                     <SplitTextReveal
-                                        text="Premium coffee brewers and high-capacity snack options tailored to office sizes..."
+                                        text="High-capacity smart snack vending machines tailored to office sizes..."
                                         as="p"
                                         triggerOnScroll={true}
                                     />

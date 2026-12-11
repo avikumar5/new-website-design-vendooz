@@ -7,6 +7,8 @@ import ContactWorkSection from "../components/work/ContactWorkSection";
 import { staticWorkData } from "../lib/static_data";
 import Header2 from "../components/header2";
 import { pageMetadata } from "../lib/seo.config";
+import FaqSection from "../components/FaqSection";
+import { faqs } from "../lib/faqs";
 
 export const metadata: Metadata = pageMetadata("/work");
 
@@ -19,6 +21,7 @@ export default async function WorkPage() {
       <Header2 />
 
       <HeroWorkSection data={workData} />
+      <FaqSection items={faqs.work} />
       <ContactWorkSection />
       <Footer />
     </div>

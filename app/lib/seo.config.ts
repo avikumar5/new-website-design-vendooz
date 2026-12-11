@@ -13,8 +13,8 @@ export const SEO_CONFIG = {
     "Smart Vending Machines",
     "Vending Machine Installation Gandhinagar",
     "Vending Machine Ahmedabad",
-    "Micro Market Solutions",
-    "Tea Coffee Vending Machine for Office",
+    "Snack Vending Machine Ahmedabad",
+    "Vending Machine for Office",
     "Vendooz",
   ],
   openGraph: {

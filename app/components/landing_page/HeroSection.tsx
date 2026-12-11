@@ -151,12 +151,12 @@ export default function HeroSection() {
           >
             {isTransitionComplete ? (
               <SplitTextReveal
-                text="Corporate Snack & Coffee Solutions"
+                text="Corporate Snack Vending Solutions"
                 className="text-md lg:text-[1.4vw] font-light block text-right"
                 as="span"
               />
             ) : (
-              <span className="text-md lg:text-[1.4vw] font-light block opacity-0">Corporate Snack & Coffee Solutions</span>
+              <span className="text-md lg:text-[1.4vw] font-light block opacity-0">Corporate Snack Vending Solutions</span>
             )}
           </div>
 
@@ -218,12 +218,12 @@ export default function HeroSection() {
           <div className=" lg:text-right">
             {isTransitionComplete ? (
               <SplitTextReveal
-                text="Hospitality & Campus Kiosks"
+                text="Hospitality & Campus Kiosks in Ahmedabad & Gandhinagar"
                 className="text-md lg:text-[1.4vw] font-light block text-right"
                 as="span"
               />
             ) : (
-              <span className="text-md lg:text-[1.4vw] font-light block opacity-0">Hospitality & Campus Kiosks</span>
+              <span className="text-md lg:text-[1.4vw] font-light block opacity-0">Hospitality & Campus Kiosks in Ahmedabad & Gandhinagar</span>
             )}
           </div>
 

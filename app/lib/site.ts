@@ -4,7 +4,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://vendooz.ve
 export const site = {
   name: "Vendooz",
   description:
-    "Vendooz installs smart vending machines, tea & coffee machines and micro-markets for offices, campuses and gyms in Ahmedabad and Gandhinagar. Request a quote.",
+    "Vendooz installs smart snack vending machines for offices, campuses and gyms in Ahmedabad and Gandhinagar. Request a quote.",
   phone: "+91 9662693788",
   email: "Vendooz.India@gmail.com",
   address: {
@@ -36,8 +36,8 @@ export const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: si
 
 export const pages = [
   { path: "/", title: "Smart Vending Machines in Ahmedabad & Gandhinagar", description: site.description },
-  { path: "/services", title: "Vending Machine Installation & Micro-Market Setup", description: "Vending machine installation, smart micro-market setup, snack and beverage vending, relocation and maintenance in Ahmedabad and Gandhinagar." },
-  { path: "/work", title: "Vending Machine & Micro-Market Projects", description: "See the vending machine and micro-market installations Vendooz has delivered across Ahmedabad and Gandhinagar." },
-  { path: "/about", title: "Smart Vending Company in Gandhinagar", description: "Vendooz is a Gandhinagar-based team building automated retail: smart vending machines and micro-markets for workplaces across Gujarat." },
-  { path: "/contact", title: "Vending Machine Quote | Ahmedabad & Gandhinagar", description: "Tell us about your office, campus or gym and get a vending machine or micro-market proposal from Vendooz. Call, WhatsApp or email." },
+  { path: "/services", title: "Vending Machine Installation | Ahmedabad & Gandhinagar", description: "Smart vending machine installation for offices, campuses and gyms in Ahmedabad and Gandhinagar. Site survey, setup and support. Get a quote." },
+  { path: "/work", title: "Vending Machine Installation Projects", description: "See the vending machine installations Vendooz has delivered across Ahmedabad and Gandhinagar." },
+  { path: "/about", title: "Smart Vending Company in Gandhinagar", description: "Vendooz is a Gandhinagar-based team building automated retail: smart snack vending machines installed for workplaces across Gujarat." },
+  { path: "/contact", title: "Vending Machine Quote | Ahmedabad & Gandhinagar", description: "Tell us about your office, campus or gym and get a vending machine installation proposal from Vendooz. Call, WhatsApp or email." },
 ];

@@ -184,7 +184,7 @@ export const staticServiceData: ServicePageData = {
             description: "Quick technical response and preventative maintenance routines to ensure zero machine downtime."
         }
     ],
-    main_paragraph: "We provide high-capacity automated retail and vending solutions optimized for various facilities.",
+    main_paragraph: "We install smart, cashless vending machines for offices, campuses and gyms in Ahmedabad and Gandhinagar, from site survey to setup and support.",
     construction_zone_cards: [
         {
             id: "zone-1",
@@ -192,11 +192,11 @@ export const staticServiceData: ServicePageData = {
             photos: [
                 { id: "photo-1", photo: "/Professional.avif" }
             ],
-            description: "Keep your workforce fueled and satisfied with premium smart pantry systems, micro-markets, and cold beverage selections.",
+            description: "Smart vending machine installation for offices and workspaces, planned around your space, footfall and power access.",
             bullet_points: [
-                { id: "bp-1", point: "Premium coffee bean-to-cup machines" },
-                { id: "bp-2", point: "Healthy, diet-specific snack options" },
-                { id: "bp-3", point: "Multi-device tap-to-pay terminals" }
+                { id: "bp-1", point: "Site survey and machine placement planning" },
+                { id: "bp-2", point: "Delivery, installation and setup" },
+                { id: "bp-3", point: "Cashless, tap-to-pay payment terminals" }
             ]
         },
         {

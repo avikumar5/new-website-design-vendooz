@@ -8,6 +8,8 @@ import Header2 from '../components/header2';
 import HeroAboutSection from '../components/about/HeroAboutSection';
 import { staticAboutData } from '../lib/static_data';
 import { pageMetadata } from "../lib/seo.config";
+import FaqSection from "../components/FaqSection";
+import { faqs } from "../lib/faqs";
 
 export const metadata: Metadata = pageMetadata("/about");
 
@@ -24,6 +26,7 @@ export default async function AboutPage() {
                 teamDescription={aboutData.team_description}
                 employees={aboutData.employee_cards}
             />
+            <FaqSection items={faqs.about} />
             <ContactCTASection />
             <Footer />
         </div>

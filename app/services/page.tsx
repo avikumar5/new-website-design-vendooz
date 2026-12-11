@@ -2,6 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Header from '../components/Header';
 import Footer from "../components/landing_page/Footer";
+import FaqSection from "../components/FaqSection";
+import { faqs } from "../lib/faqs";
+import { pages } from "../lib/site";
 import AboutServiceSection from "../components/services/AboutServiceSection";
 import ContactSection from "../components/landing_page/contactSection";
 import ConstructionService from '../components/services/ConstructionService';
@@ -22,9 +25,9 @@ export default async function ServicePage() {
         <div className='bg-surface'>
             <JsonLd 
                 type="Service" 
-                pageTitle="Automated Retail & Vending Machine Services" 
+                pageTitle="Vending Machine Installation" 
                 pageUrl={getCanonicalUrl("/services")}
-                description="From concept design to installation and breakroom coffee setup, explore Vendooz's comprehensive automated retail services."
+                description={pages.find((p) => p.path === "/services")!.description}
             />
             <Header />
             <ServicePageClient
@@ -34,6 +37,7 @@ export default async function ServicePage() {
             />
             <AboutServiceSection mainParagraph={serviceData.main_paragraph} />
             <ConstructionService constructionCards={processedConstructionCards} />
+            <FaqSection items={faqs.services} />
             <ContactSection />
             <Footer />
         </div>

@@ -35,9 +35,7 @@ const initialData: ContactFormData = {
 
 const interestedOptions = [
   "Vending Machine Installation",
-  "Smart Micro-Market Setup",
-  "Snack & Beverage Vending",
-  "Machine Relocation & Maintenance",
+  "Restocking & Maintenance Support",
   "Other / Consultation",
 ];
 

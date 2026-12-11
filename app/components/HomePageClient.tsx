@@ -7,6 +7,8 @@ import TeamSection from "./landing_page/team";
 import ContactSection from "./landing_page/contactSection";
 import PerksSection from "./landing_page/PerksSection";
 import Footer from "./landing_page/Footer";
+import FaqSection from "./FaqSection";
+import { faqs } from "../lib/faqs";
 import Header2 from "./header2";
 import { useTransitionContext } from "./TransitionProvider";
 import Header from "./Header";
@@ -42,6 +44,7 @@ export default function HomePageClient() {
       <Projects />
       <PerksSection />
       <TeamSection />
+      <FaqSection items={faqs.home} />
       <ContactSection />
       <Footer />
     </main>
