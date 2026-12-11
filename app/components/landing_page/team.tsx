@@ -107,7 +107,7 @@ export default function TeamSection() {
                             </div>
 
                             <h2 className="team-heading text-2xl sm:text-3xl lg:text-[2.5rem] xl:text-5xl 2xl:text-6xl font-semibold leading-tight text-text mb-8 xl:mb-10 2xl:mb-12">
-                                <SplitTextReveal
+                                <SplitTextReveal as="span"
                                     text="Since 2022, VENDOOZ has brought together a dynamic team of "
                                     className="inline"
                                     triggerOnScroll={true}
@@ -116,7 +116,7 @@ export default function TeamSection() {
                                     stagger={0.02}
                                     ease="power3.out"
                                 />
-                                <SplitTextReveal
+                                <SplitTextReveal as="span"
                                     text="logistics coordinators and field technicians"
                                     className="text-primary inline"
                                     triggerOnScroll={true}
@@ -125,7 +125,7 @@ export default function TeamSection() {
                                     stagger={0.02}
                                     ease="power3.out"
                                 />
-                                <SplitTextReveal
+                                <SplitTextReveal as="span"
                                     text=" who keep automated retail runs running flawlessly."
                                     className="inline"
                                     triggerOnScroll={true}

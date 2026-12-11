@@ -119,7 +119,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
 
                         <div className="lg:col-span-8">
                             <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-semibold leading-snug text-text">
-                                <SplitTextReveal
+                                <SplitTextReveal as="span"
                                     text="Great projects begin with great relationships"
                                     className="text-primary font-semibold inline"
                                     triggerOnScroll={true}
@@ -128,7 +128,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                                     stagger={0.02}
                                     ease="power3.out"
                                 />{" "}
-                                <SplitTextReveal
+                                <SplitTextReveal as="span"
                                     text="—both within our team and with our clients. What sets us apart is a company culture that thrives on collaboration and mutual respect, fostering connections that go beyond client–seller dynamics to create lasting bonds that enhance our work."
                                     className="text-text font-semibold inline"
                                     triggerOnScroll={true}
