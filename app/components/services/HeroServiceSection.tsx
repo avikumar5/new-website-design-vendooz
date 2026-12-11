@@ -17,7 +17,11 @@ interface HeroServiceSectionProps {
     title: string;
     description: string;
   }>;
-}export default function HeroServiceSection({
+}
+
+const STEP_LABELS = ["Envision it", "Design it", "Build it"];
+
+export default function HeroServiceSection({
   heroHeadings,
   sideTexts,
   cardData,
@@ -27,8 +31,8 @@ interface HeroServiceSectionProps {
     title: card.title,
     description: card.description,
     bgColor: ["#e3ecf0", "#FAFAE4", "#202a30"][index],
-    textColor: ["#1f4a5f", "#c6d9df", "#c7d7e3"][index],
-    label: ["Envision it", "Design it", "Build it"][index],
+    textColor: ["#1f4a5f", "#1f4a5f", "#c7d7e3"][index],
+    label: STEP_LABELS[index],
   }));
 
   const { isTransitionComplete } = useTransitionContext();
@@ -62,116 +66,64 @@ interface HeroServiceSectionProps {
     return () => window.removeEventListener("resize", checkScreenSize);
   }, []);
 
-  // Desktop scroll animations (same as before)
+  // Desktop: one pinned, scrubbed timeline. Block positions are pure CSS (25% rows),
+  // so nothing is measured in JS and a resize can't leave stale pixel values.
   useEffect(() => {
     if (!isTransitionComplete || isSmallScreen) return;
 
-    const timer = setTimeout(() => {
-      lineRefs.current.forEach((line, i) => {
-        const block = blockRefs.current[i];
-        if (line && block && sectionRef.current) {
-          const sectionRect = sectionRef.current.getBoundingClientRect();
-          const lineRect = line.getBoundingClientRect();
-
-          const nextLine = lineRefs.current[i + 1];
-          let height = 50;
-          if (nextLine) {
-            height = nextLine.getBoundingClientRect().top - lineRect.top;
-          } else {
-            height = sectionRect.bottom - lineRect.top;
-          }
-
-          block.style.height = `${height}px`;
-          block.style.width = "100%";
-          block.style.top = `${lineRect.top - sectionRect.top}px`;
-          block.style.left = "0px";
-        }
-      });
-    }, 100);
+    const labels = STEP_LABELS;
 
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "+=500%",
-        pin: true,
-      });
+      const stepStart: number[] = []; // timeline time at which each step's block slides in
+      const changeLabel = (tl: gsap.core.Timeline) => {
+        // derive the label from the playhead, so scrolling back up restores the previous label
+        const t = tl.time();
+        let step = 0;
+        stepStart.forEach((start, i) => {
+          if (t >= start) step = i;
+        });
+        const el = labelTextRef.current;
+        if (el && el.textContent !== labels[step]) el.textContent = labels[step];
+      };
 
-      const mainTimeline = gsap.timeline({
+      const tl: gsap.core.Timeline = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 1%",
+          start: "top top",
           end: "+=500%",
+          pin: true, // pin and scrub on the same trigger, so they can't drift apart
           scrub: 1.5,
+          invalidateOnRefresh: true,
         },
+        onUpdate: () => changeLabel(tl),
       });
 
-      mainTimeline
-        .to(".hero-bg img", { opacity: 0 }, 0)
+      tl.to(".hero-bg img", { opacity: 0 }, 0)
         .to(lineRefs.current, { opacity: 0.8, stagger: 0.2 }, 0)
         .to([".h2-left", ".h2-right"], { color: "#000000" }, 0)
         .to(".side-text", { opacity: 0 }, 0.1)
         .to([labelWrapperRef.current], { opacity: 1 }, 0.2);
 
-      const labels = serviceData.map((s) => s.label);
-      const staggerAmount = 0.5;
+      const gap = 0.5;
+      const slideIn = (i: number, position: string | number, extra?: () => void) => {
+        tl.to(blockRefs.current[i], { x: "0%" }, position);
+        stepStart[i] = (tl.recent() as gsap.core.Tween).startTime(); // tl.to() returns the timeline; recent() is the tween just added
+        tl.to(labelWrapperRef.current, { x: `${25 * (i + 1)}vw`, duration: 0.8 }, "<");
+        extra?.();
+      };
 
-      mainTimeline.to(blockRefs.current[0], { x: "0%" }, 0.5);
-      mainTimeline.to(".h2-left", { x: "-100vw" }, "<");
-      mainTimeline.to(".h2-right", { x: "100vw" }, "<");
-      mainTimeline.to(
-        labelWrapperRef.current,
-        { x: "25vw", duration: 0.8 },
-        "<",
-      );
-      mainTimeline.call(
-        () => {
-          if (labelTextRef.current)
-            labelTextRef.current.textContent = labels[0];
-        },
-        [],
-        "<",
-      );
-
-      mainTimeline.to(blockRefs.current[1], { x: "0%" }, `+=${staggerAmount}`);
-      mainTimeline.to(
-        labelWrapperRef.current,
-        { x: "50vw", duration: 0.8 },
-        "<",
-      );
-      mainTimeline.call(
-        () => {
-          if (labelTextRef.current)
-            labelTextRef.current.textContent = labels[1];
-        },
-        [],
-        "<",
-      );
-
-      mainTimeline.to(blockRefs.current[2], { x: "0%" }, `+=${staggerAmount}`);
-      mainTimeline.to(".h2-left", { x: "-200vw" }, "<");
-      mainTimeline.to(
-        labelWrapperRef.current,
-        { x: "75vw", duration: 0.8 },
-        "<",
-      );
-      mainTimeline.call(
-        () => {
-          if (labelTextRef.current)
-            labelTextRef.current.textContent = labels[2];
-        },
-        [],
-        "<",
-      );
-
-      mainTimeline.to(blockRefs.current[3], { x: "0%" }, `+=${staggerAmount}`);
+      slideIn(0, 0.5, () => {
+        tl.to(".h2-left", { x: "-100vw" }, "<");
+        tl.to(".h2-right", { x: "100vw" }, "<");
+      });
+      slideIn(1, `+=${gap}`);
+      slideIn(2, `+=${gap}`, () => {
+        tl.to(".h2-left", { x: "-200vw" }, "<");
+      });
     }, sectionRef);
 
-    return () => {
-      clearTimeout(timer);
-      ctx.revert();
-    };
-  }, [isTransitionComplete, isSmallScreen, serviceData]);
+    return () => ctx.revert();
+  }, [isTransitionComplete, isSmallScreen]);
 
   const getLabelsForSlide = (slideIndex: number) => {
     return serviceData.slice(slideIndex).map((s) => s.label);
@@ -231,8 +183,10 @@ interface HeroServiceSectionProps {
                 <div
                   key={i}
                   ref={setBlockRef(i)}
-                  className="absolute opacity-100"
+                  className="absolute left-0 w-full opacity-100"
                   style={{
+                    top: `${25 * (i + 1)}%`,
+                    height: "25%",
                     backgroundColor: data.bgColor,
                     color: data.textColor,
                     transform: "translateX(100%)",
