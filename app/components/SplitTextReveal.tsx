@@ -37,7 +37,7 @@ export default function SplitTextReveal({
 
     // Create SplitText instance splitting by lines, words, chars
     const split = new SplitText(element, {
-      type: "lines, words, chars",
+      type: "lines, words",
       linesClass: "overflow-hidden"
     });
 
