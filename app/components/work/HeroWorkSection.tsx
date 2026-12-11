@@ -120,8 +120,8 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
       {/* Hero Content */}
       <div className="relative z-10 container max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 flex-grow flex flex-col justify-center pb-12 md:pb-20">
         {/* Main Title */}
-        {isTransitionComplete && (
-          <SplitTextReveal
+        {isTransitionComplete ? (
+<SplitTextReveal
             text={data.h1}
             className="text-[7vw] font-bold leading-none mb-10"
             as="h1"
@@ -130,7 +130,9 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
             stagger={0.02}
             ease="power2.out"
           />
-        )}
+) : (
+<h1 className="text-[7vw] font-bold leading-none mb-10 opacity-0">{data.h1}</h1>
+)}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 2xl:gap-28 3xl:gap-36 items-start">
           {/* Left Column - Stats */}

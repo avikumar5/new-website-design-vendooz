@@ -6,6 +6,10 @@ import ContactSection from "../components/landing_page/contactSection";
 import ConstructionService from '../components/services/ConstructionService';
 import { staticServiceData, processConstructionCards } from '../lib/static_data';
 import ServicePageClient from '../components/ServicePageClient';
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
+
+export const metadata: Metadata = pageMetadata("/services");
 
 export default async function ServicePage() {
     const serviceData = staticServiceData;

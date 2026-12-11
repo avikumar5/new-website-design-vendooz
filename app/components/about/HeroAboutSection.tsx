@@ -48,8 +48,8 @@ export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
             {/* Hero Content */}
             <div className="relative z-10 flex flex-col">
                 <div className="px-14 max-w-screen mx-auto w-full overflow-hidden">
-                    {isTransitionComplete && (
-                        <SplitTextReveal
+                    {isTransitionComplete ? (
+<SplitTextReveal
                             text={data.hero_h1}
                             className="text-[8vw] font-bold leading-none mb-8 lg:mb-12"
                             as="h1"
@@ -58,7 +58,9 @@ export default function HeroAboutSection({ data }: HeroAboutSectionProps) {
                             stagger={0.02}
                             ease="power3.out"
                         />
-                    )}
+) : (
+<h1 className="text-[8vw] font-bold leading-none mb-8 lg:mb-12 opacity-0">{data.hero_h1}</h1>
+)}
                 </div>
 
                 <div className="w-full relative overflow-hidden">

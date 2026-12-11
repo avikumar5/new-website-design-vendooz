@@ -211,12 +211,12 @@ const ConstructionService: React.FC<ConstructionServiceProps> = ({ constructionC
           <div className="max-w-screen mx-auto w-full">
             <div className="flex items-center mb-8 2xl:mb-10 3xl:mb-12">
               <div className="w-3 h-3 2xl:w-4 2xl:h-4 3xl:w-5 3xl:h-5 bg-primary rounded-full mr-4 2xl:mr-5 3xl:mr-6"></div>
-              <h2 className="text-lg 2xl:text-xl 3xl:text-2xl font-medium text-secondary">Our construction zones</h2>
+              <p className="text-lg 2xl:text-xl 3xl:text-2xl font-medium text-secondary">Our construction zones</p>
             </div>
 
-            <h1 className="text-xl md:text-3xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl font-bold mb-8 2xl:mb-10 3xl:mb-14 leading-tight">
+            <h2 className="text-xl md:text-3xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl font-bold mb-8 2xl:mb-10 3xl:mb-14 leading-tight">
               {card.title}
-            </h1>
+            </h2>
 
             <div className="grid lg:grid-cols-2 gap-12 2xl:gap-16 3xl:gap-20 items-center">
               {/* Image Section */}

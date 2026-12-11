@@ -173,7 +173,7 @@ export default function HeroSection() {
                 stagger={0.02}
               />
             ) : (
-              <h2 className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[1.1] tracking-tight font-sans opacity-0">Smart Vending</h2>
+              <h1 className="text-[12vw] sm:text-[10vw] md:text-[8.5vw] lg:text-[7vw] xl:text-[6.5vw] font-bold leading-[1.1] tracking-tight font-sans opacity-0">Smart Vending</h1>
             )}
           </div>
         </div>

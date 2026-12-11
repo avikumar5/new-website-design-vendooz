@@ -7,6 +7,10 @@ import YearsSection from '../components/about/YearsAboutSection';
 import Header2 from '../components/header2';
 import HeroAboutSection from '../components/about/HeroAboutSection';
 import { staticAboutData } from '../lib/static_data';
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
+
+export const metadata: Metadata = pageMetadata("/about");
 
 export default async function AboutPage() {
     const aboutData = staticAboutData;

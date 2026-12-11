@@ -137,7 +137,7 @@ const Services = () => {
                     className="h-full w-full object-cover"
                     muted
                     playsInline
-                    preload="auto"
+                    preload="metadata"
                 >
                     <source src="/output_house.mp4" type="video/mp4" />
                 </video>

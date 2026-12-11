@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { FaInstagram, FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import gsap from 'gsap';
 import { usePathname } from 'next/navigation';
+import { site, phoneHref, emailHref, mapsHref } from '../lib/site';
 
 interface Address {
     address: string;
@@ -42,16 +43,12 @@ export default function Header() {
     const [isHeaderVisible, setIsHeaderVisible] = useState(true);
     const [hasScrolled, setHasScrolled] = useState(false);
     const [footerContent] = useState<FooterContent | null>({
-        phone_number: "+91 99999 99999",
-        email: "contact@vendooz.com",
+        phone_number: site.phone,
+        email: site.email,
         addresses: [
-            { label: "Corporate Office", address: "Vihan Techno Park, Sec 62, Noida, UP, India" }
+            { label: "Corporate Office", address: `${site.address.line}, ${site.address.city}-${site.address.postalCode}` }
         ],
-        social_links: {
-            instagram: "https://instagram.com/vendooz",
-            facebook: "https://facebook.com/vendooz",
-            linkedin: "https://linkedin.com/company/vendooz"
-        },
+        social_links: site.social,
         isActive: true
     });
     const [loading] = useState(false);
@@ -233,8 +230,8 @@ export default function Header() {
                                         <span className="w-2 h-2 2xl:w-3 2xl:h-3 3xl:w-4 3xl:h-4 bg-primary rounded-full inline-block"></span>
                                         Contact us
                                     </h4>
-                                    <p className="menu-contact-info text-lg 2xl:text-xl 3xl:text-2xl font-medium text-text">{footerContent.phone_number}</p>
-                                    <p className="menu-contact-info text-lg 2xl:text-xl 3xl:text-2xl font-medium text-text">{footerContent.email}</p>
+                                    <a href={phoneHref} className="menu-contact-info block text-lg 2xl:text-xl 3xl:text-2xl font-medium text-text hover:text-primary transition-colors">{footerContent.phone_number}</a>
+                                    <a href={emailHref} className="menu-contact-info block text-lg 2xl:text-xl 3xl:text-2xl font-medium text-text hover:text-primary transition-colors">{footerContent.email}</a>
                                 </div>
 
                                 <div className="pt-20 space-y-6 2xl:space-y-8 3xl:space-y-10">
@@ -243,7 +240,7 @@ export default function Header() {
                                             {addr.label && (
                                                 <h5 className="text-sm 2xl:text-base 3xl:text-lg text-text-subtle">{addr.label}</h5>
                                             )}
-                                            <p className="whitespace-pre-line text-base 2xl:text-lg 3xl:text-xl text-text-muted">{addr.address}</p>
+                                            <p className="whitespace-pre-line text-base 2xl:text-lg 3xl:text-xl text-text-muted"><a href={mapsHref} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">{addr.address}</a></p>
                                         </div>
                                     ))}
                                 </div>

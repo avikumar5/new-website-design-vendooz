@@ -6,6 +6,10 @@ import HeroWorkSection from "../components/work/HeroWorkSection";
 import ContactWorkSection from "../components/work/ContactWorkSection";
 import { staticWorkData } from "../lib/static_data";
 import Header2 from "../components/header2";
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/site";
+
+export const metadata: Metadata = pageMetadata("/work");
 
 export default async function WorkPage() {
   const workData = staticWorkData;

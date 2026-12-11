@@ -2,23 +2,13 @@ import disposableDomains from "disposable-email-domains";
 
 // Validation functions
 export const validateName = (name: string): string | undefined => {
-  if (!name) {
-    return "Name is required";
+  const value = name.trim();
+  if (!value) return "Name is required";
+  if (value.length < 2) return "Name must be at least 2 characters";
+  if (value.length > 50) return "Name must be 50 characters or fewer";
+  if (!/^[\p{L}\p{M}\s\-'.]+$/u.test(value)) {
+    return "Name can only contain letters, spaces, hyphens, apostrophes and periods";
   }
-
-  if (name.length > 50) {
-    return "Name must be less than 50 characters";
-  }
-
-  const nameRegex = /^[a-zA-Z\s\-'.]+$/;
-  if (!nameRegex.test(name)) {
-    return "Name should only contain letters, spaces, hyphens, apostrophes, and periods";
-  }
-
-  if (name.trim().length === 0) {
-    return "Name cannot be only spaces";
-  }
-
   return undefined;
 };
 
@@ -29,7 +19,9 @@ export const validateEmail = (email: string): string | undefined => {
     return "Email is required";
   }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (trimmedEmail.length > 254) return "Email is too long";
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   if (!emailRegex.test(trimmedEmail)) {
     return "Please enter a valid email address";
   }
@@ -43,19 +35,11 @@ export const validateEmail = (email: string): string | undefined => {
 };
 
 export const validatePhone = (phone: string): string | undefined => {
-  if (!phone.trim()) {
-    return undefined;
-  }
-
-  if (phone.length > 15) {
-    return "Phone number must be less than 15 characters";
-  }
-
-  const phoneRegex = /^[\d\s\-\(\)\+]+$/;
-  if (!phoneRegex.test(phone)) {
-    return "Please enter a valid phone number";
-  }
-
+  const value = phone.trim();
+  if (!value) return undefined; // optional
+  if (!/^\+?[\d\s\-()]+$/.test(value)) return "Phone can only contain digits, spaces, + - ( )";
+  const digits = value.replace(/\D/g, "").length;
+  if (digits < 7 || digits > 15) return "Enter a valid phone number (7 to 15 digits)";
   return undefined;
 };
 
@@ -66,11 +50,15 @@ export const validateCity = (city: string): string | undefined => {
     return "City is required";
   }
 
+  if (trimmedCity.length < 2) {
+    return "City must be at least 2 characters";
+  }
+
   if (trimmedCity.length > 100) {
     return "City name must be less than 100 characters";
   }
 
-  const cityRegex = /^[a-zA-Z\s\-']+$/;
+  const cityRegex = /^[\p{L}\p{M}\s\-'.]+$/u;
   if (!cityRegex.test(trimmedCity)) {
     return "City should only contain letters, spaces, hyphens, and apostrophes";
   }

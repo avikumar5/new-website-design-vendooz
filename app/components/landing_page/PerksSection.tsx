@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import LazyVideo from "../LazyVideo";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTransitionContext } from "../TransitionProvider";
@@ -323,15 +324,7 @@ export default function PerksSection() {
                 <div className="relative w-full overflow-hidden mt-auto pb-6">
                     <div ref={videosRef} className="flex gap-6">
                         {videos.map((src, index) => (
-                            <video
-                                key={index}
-                                src={src}
-                                muted
-                                loop
-                                autoPlay
-                                playsInline
-                                className="w-[800px] h-[300px] object-cover"
-                            />
+                            <LazyVideo key={index} src={src} className="w-[800px] h-[300px] object-cover" />
                         ))}
                     </div>
                 </div>
@@ -358,14 +351,7 @@ export default function PerksSection() {
                         >
                             {/* Video */}
                             <div className="w-full aspect-[16/10] rounded-xl overflow-hidden bg-black/10">
-                                <video
-                                    src={videos[index]}
-                                    muted
-                                    loop
-                                    autoPlay
-                                    playsInline
-                                    className="w-full h-full object-cover"
-                                />
+                                <LazyVideo src={videos[index]} className="w-full h-full object-cover" />
                             </div>
                             {/* Text content */}
                             <h3 className="text-3xl font-semibold text-text mt-4 tracking-tight">

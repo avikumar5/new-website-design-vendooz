@@ -35,36 +35,36 @@ export default function SplitTextReveal({
     const element = textRef.current;
     if (!element) return;
 
-    // Create SplitText instance splitting by lines, words, chars
-    const split = new SplitText(element, {
+    // autoSplit re-splits on resize / font load, so lines always match the current width
+    const split = SplitText.create(element, {
       type: "lines, words",
-      linesClass: "overflow-hidden"
+      linesClass: "overflow-hidden",
+      autoSplit: true,
+      onSplit(self) {
+        const animConfig: gsap.TweenVars = {
+          y: "100%",
+          opacity: 1,
+          stagger: stagger,
+          duration: duration,
+          ease: ease,
+          delay: delay,
+        };
+
+        if (triggerOnScroll) {
+          animConfig.scrollTrigger = {
+            trigger: element,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          };
+        }
+
+        // returned tween is reverted/killed on re-split, with progress carried over
+        return gsap.from(self.words, animConfig);
+      },
     });
-
-    // Prepare animation configuration
-    const animConfig: gsap.TweenVars = {
-      y: "100%",
-      opacity: 1,
-      stagger: stagger,
-      duration: duration,
-      ease: ease,
-      delay: delay,
-    };
-
-    if (triggerOnScroll) {
-      animConfig.scrollTrigger = {
-        trigger: element,
-        start: "top 85%",
-        toggleActions: "play none none none",
-      };
-    }
-
-    // Run GSAP animation on the word spans
-    const animation = gsap.from(split.words, animConfig);
 
     // Cleanup on unmount
     return () => {
-      animation.kill();
       split.revert();
     };
   }, [text, delay, duration, stagger, ease, triggerOnScroll]);

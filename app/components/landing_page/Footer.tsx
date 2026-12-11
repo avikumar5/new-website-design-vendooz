@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { site, phoneHref, emailHref, mapsHref } from '../../lib/site';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,16 +38,12 @@ export default function Footer() {
     const verticalLineRef = useRef<HTMLDivElement>(null);
     const horizontalLineRef = useRef<HTMLDivElement>(null);
     const [footerContent] = useState<FooterContent | null>({
-        phone_number: "+91 99999 99999",
-        email: "contact@vendooz.com",
+        phone_number: site.phone,
+        email: site.email,
         addresses: [
-            { label: "Corporate Office", address: "Vihan Techno Park, Sec 62, Noida, UP, India" }
+            { label: "Corporate Office", address: `${site.address.line}, ${site.address.city}-${site.address.postalCode}` }
         ],
-        social_links: {
-            instagram: "https://instagram.com/vendooz",
-            facebook: "https://facebook.com/vendooz",
-            linkedin: "https://linkedin.com/company/vendooz"
-        },
+        social_links: site.social,
         isActive: true
     });
     const [loading] = useState(false);
@@ -181,12 +178,12 @@ export default function Footer() {
                     {/* Contact Info */}
                     {footerContent && (
                         <div>
-                            <p className="text-base md:text-lg xl:text-xl 2xl:text-2xl text-text font-medium">
+                            <a href={phoneHref} className="block text-base md:text-lg xl:text-xl 2xl:text-2xl text-text font-medium hover:text-primary transition-colors">
                                 {footerContent.phone_number}
-                            </p>
-                            <p className="text-base md:text-lg xl:text-xl 2xl:text-2xl mt-1 xl:mt-2 text-text font-medium">
+                            </a>
+                            <a href={emailHref} className="block text-base md:text-lg xl:text-xl 2xl:text-2xl mt-1 xl:mt-2 text-text font-medium hover:text-primary transition-colors">
                                 {footerContent.email}
-                            </p>
+                            </a>
                         </div>
                     )}
 
@@ -199,7 +196,9 @@ export default function Footer() {
                                         <h4 className="text-text-subtle text-xs md:text-sm xl:text-base 2xl:text-lg">{addr.label}</h4>
                                     )}
                                     <p className="mt-2 text-xs md:text-sm xl:text-base 2xl:text-lg whitespace-pre-line">
-                                        {addr.address}
+                                        <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                                            {addr.address}
+                                        </a>
                                     </p>
                                 </div>
                             ))}
