@@ -1,4 +1,4 @@
-
+import type { Metadata } from 'next';
 import Header from '../components/Header';
 import Footer from "../components/landing_page/Footer";
 import ContactCTASection from '../components/about/ContactAboutSection';
@@ -7,8 +7,7 @@ import YearsSection from '../components/about/YearsAboutSection';
 import Header2 from '../components/header2';
 import HeroAboutSection from '../components/about/HeroAboutSection';
 import { staticAboutData } from '../lib/static_data';
-import type { Metadata } from "next";
-import { pageMetadata } from "../lib/site";
+import { pageMetadata } from "../lib/seo.config";
 
 export const metadata: Metadata = pageMetadata("/about");
 

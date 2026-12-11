@@ -1,5 +1,5 @@
 // Single source for SEO data. Set NEXT_PUBLIC_SITE_URL in .env (e.g. https://vendooz.com).
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:2542").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://vendooz.vercel.app").replace(/\/$/, "");
 
 export const site = {
   name: "Vendooz",
@@ -42,13 +42,3 @@ export const pages = [
   { path: "/about", title: "Smart Vending Company in Gandhinagar", description: "Vendooz is a Gandhinagar-based team building automated retail: smart vending machines and micro-markets for workplaces across Gujarat." },
   { path: "/contact", title: "Vending Machine Quote | Ahmedabad & Gandhinagar", description: "Tell us about your office, campus or gym and get a vending machine or micro-market proposal from Vendooz. Call, WhatsApp or email." },
 ];
-
-export const pageMetadata = (path: string) => {
-  const p = pages.find((x) => x.path === path)!;
-  return {
-    title: p.title,
-    description: p.description,
-    alternates: { canonical: path },
-    openGraph: { siteName: site.name, type: "website", locale: "en_IN", title: p.title, description: p.description, url: path, images: [ogImage] },
-  };
-};

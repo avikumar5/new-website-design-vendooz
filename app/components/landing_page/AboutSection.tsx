@@ -219,8 +219,7 @@ export default function AboutSection() {
                                     text="Our installation zones"
                                     className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold"
                                     triggerOnScroll={true}
-                                    delay={1}
-                                    duration={0.8}
+                                    delay={0.8}
                                     stagger={0.02}
                                     ease="power3.out"
                                 />
@@ -233,8 +232,7 @@ export default function AboutSection() {
                                     text="With extensive expertise in automated retail and vending machine setups, we create smart hydration, snack, and micro-market hubs tailored to exceed your expectations."
                                     className="inline"
                                     triggerOnScroll={true}
-                                    delay={1}
-                                    duration={0.8}
+                                    delay={0.8}
                                     stagger={0.02}
                                     ease="power3.out"
                                 />
@@ -242,8 +240,7 @@ export default function AboutSection() {
                                     text=" Smart automated retail is at the heart of everything we do."
                                     className="text-primary font-semibold inline"
                                     triggerOnScroll={true}
-                                    delay={1}
-                                    duration={0.8}
+                                    delay={0.8}
                                     stagger={0.02}
                                     ease="power3.out"
                                 />

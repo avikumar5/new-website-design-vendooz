@@ -1,13 +1,12 @@
-// app/work/page.tsx
 import React from "react";
+import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/landing_page/Footer";
 import HeroWorkSection from "../components/work/HeroWorkSection";
 import ContactWorkSection from "../components/work/ContactWorkSection";
 import { staticWorkData } from "../lib/static_data";
 import Header2 from "../components/header2";
-import type { Metadata } from "next";
-import { pageMetadata } from "../lib/site";
+import { pageMetadata } from "../lib/seo.config";
 
 export const metadata: Metadata = pageMetadata("/work");
 
