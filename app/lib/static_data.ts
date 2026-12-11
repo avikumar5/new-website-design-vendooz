@@ -121,24 +121,24 @@ export const staticAboutData: AboutPageData = {
     projects: [
         {
             id: "1",
-            year: "2022",
-            title: "Company Founded",
-            description: "Vendooz was founded to introduce the first IoT-connected automated retail snack kiosks."
+            year: "IIT Gandhinagar",
+            title: "Library and hostels",
+            description: "Machines at the library in the academic area and at the Hiqom, Ijokha and Jurqia hostels, so snacks and drinks are close wherever the day takes people."
         },
         {
             id: "2",
-            year: "2024",
-            title: "1,000+ Active Locations",
-            description: "Expanded our operations across retail spots, logistics centers, and major corporate facilities."
+            year: "EDII",
+            title: "Awaas hostel",
+            description: "A Vendooz machine inside the Awaas hostel at EDII, giving residents round-the-clock access without leaving the building."
         },
         {
             id: "3",
-            year: "2026",
-            title: "Touchless Smart Markets",
-            description: "Rolled out cashless touchless grab-and-go micro-markets for high-end corporate buildings."
+            year: "Jeet Royal",
+            title: "Hostel outside the campus",
+            description: "Jeet Royal is an IIT Gandhinagar hostel outside the campus. Vendooz is available there too, with the same cashless experience as on campus."
         }
     ],
-    team_description: "Our dedicated installation engineers and replenishment experts maintain round-the-clock machine uptime and product fresh updates.",
+    team_description: "The Gandhinagar team behind Vendooz plans each installation, keeps the machines stocked and responds when one needs attention.",
     employee_cards: [
         {
             id: "emp1",

@@ -94,7 +94,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                             <div className="w-3 h-3 xl:w-4 xl:h-4 2xl:w-5 2xl:h-5 rounded-full bg-primary" />
                             <div className="bg-surface px-2 xl:px-3 2xl:px-4">
                                 <SplitTextReveal
-                                    text="Since 2022"
+                                    text="Based in Gandhinagar"
                                     className="text-base sm:text-lg xl:text-xl 2xl:text-2xl text-text font-bold"
                                     as="span"
                                     triggerOnScroll={true}
@@ -106,7 +106,7 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 2xl:gap-12 items-start">
                         <div className="lg:col-span-4">
                             <SplitTextReveal
-                                text="We install smart markets, deliver convenience, build connections."
+                                text="We install smart vending machines where people study, live and work."
                                 className="text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed"
                                 as="p"
                                 triggerOnScroll={true}
@@ -116,12 +116,12 @@ export default function YearsSection({ projects }: YearsSectionProps) {
                         <div className="lg:col-span-8">
                             <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl font-semibold leading-snug text-text">
                                 <SplitTextReveal as="span"
-                                    text="Great projects begin with great relationships"
+                                    text="Good installations start with listening"
                                     className="text-primary font-semibold inline"
                                     triggerOnScroll={true}
                                 />{" "}
                                 <SplitTextReveal as="span"
-                                    text="—both within our team and with our clients. What sets us apart is a company culture that thrives on collaboration and mutual respect, fostering connections that go beyond client–seller dynamics to create lasting bonds that enhance our work."
+                                    text="— to the people who will use the machine and the teams who host it. We plan placement around how a campus or workplace really moves, stock what people actually pick, and stay on hand after installation."
                                     className="text-text font-semibold inline"
                                     triggerOnScroll={true}
                                 />
