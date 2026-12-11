@@ -186,7 +186,7 @@ export default function TeamSection() {
                     <Image
                         ref={imageRef}
                         src="/Group.avif"
-                        alt="The VIHAN TECHNO team"
+                        alt="The Vendooz team"
                         width={1200}
                         height={800}
                         className="w-full h-auto"

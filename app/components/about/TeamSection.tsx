@@ -187,7 +187,7 @@ export default function TeamSection({ teamDescription, employees }: TeamSectionP
                         {/* Member Image */}
                         <div className="w-full aspect-[4/3] relative">
                             <Image
-                                src={teamMembers.find(m => m.id === selectedMember)?.image || "/placeholder.jfif"}
+                                src={teamMembers.find(m => m.id === selectedMember)?.image || "/placeholder.png"}
                                 alt={teamMembers.find(m => m.id === selectedMember)?.name || ""}
                                 fill
                                 className="w-full h-full object-cover"

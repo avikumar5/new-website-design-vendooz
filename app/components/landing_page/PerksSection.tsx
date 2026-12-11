@@ -91,7 +91,7 @@ export default function PerksSection() {
         let currentIndex = 0;
 
         const ctx = gsap.context(() => {
-            let mm = gsap.matchMedia();
+            const mm = gsap.matchMedia();
 
             mm.add("(min-width: 768px)", () => {
                 // Split initial text into spans for desktop animations
@@ -242,9 +242,8 @@ export default function PerksSection() {
                     );
                 };
 
-                let timeoutId: NodeJS.Timeout;
 
-                timeoutId = setTimeout(() => {
+                const timeoutId = setTimeout(() => {
                     setupAnimations();
                     ScrollTrigger.refresh();
                 }, 100);

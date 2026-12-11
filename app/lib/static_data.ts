@@ -80,11 +80,11 @@ export interface WorkPageData {
 
 // Helper utilities
 export function getImageUrl(media: string | MediaType): string {
-    if (!media) return "/placeholder.jfif";
+    if (!media) return "/placeholder.png";
     if (typeof media === 'string') {
         return media;
     }
-    return media.url || "/placeholder.jfif";
+    return media.url || "/placeholder.png";
 }
 
 export function getPublishedEmployees(employees: EmployeeType[]): EmployeeType[] {
@@ -136,7 +136,7 @@ export const staticAboutData: AboutPageData = {
     employee_cards: [
         {
             id: "emp1",
-            photo: "/placeholder.jfif",
+            photo: "/placeholder.png",
             name: "Kshitiz Kumar",
             designation: "Founder & Operations Director",
             description: "Ensures seamless logistical flow and strategic vendor partnerships.",
@@ -144,7 +144,7 @@ export const staticAboutData: AboutPageData = {
         },
         {
             id: "emp2",
-            photo: "/placeholder.jfif",
+            photo: "/placeholder.png",
             name: "Ananya Sharma",
             designation: "Lead Systems Architect",
             description: "Builds our cashless network integration and smart stock tracking systems.",

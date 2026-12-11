@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { usePathname } from "next/navigation";
 
 export default function PageTransition() {
     const overlayRef = useRef<HTMLDivElement>(null);
     const pathname = usePathname();
-    const [firstLoad, setFirstLoad] = useState(true);
+    const firstLoad = useRef(true);
 
     useEffect(() => {
-        if (firstLoad) {
-            setFirstLoad(false);
+        if (firstLoad.current) {
+            firstLoad.current = false;
             return; // skip on initial load
         }
 
@@ -48,7 +48,7 @@ export default function PageTransition() {
                 delay: 0.15,
             });
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+         
     }, [pathname]);
 
     return (

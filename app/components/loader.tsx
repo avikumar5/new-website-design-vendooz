@@ -161,7 +161,7 @@ export default function Loader() {
         >
           <div className="flex flex-col items-center justify-center">
             <span className="text-xl sm:text-2xl font-bold text-white uppercase tracking-widest text-white/80 select-none">
-              Let's
+              Let&apos;s
             </span>
             <img
               src="/logo_full1.png"
