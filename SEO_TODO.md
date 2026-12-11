@@ -29,6 +29,4 @@ Validate volumes with Google Keyword Planner or Search Console once live.
 
 ## Open items
 - Real Facebook URL (currently `#` in `app/lib/site.ts`).
-- Confirm business days (assumed Mon to Sat).
-- Proper 1200x630 Open Graph image (currently the square logo).
 - Contact details live in one place: `app/lib/site.ts`.

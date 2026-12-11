@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     images: [{ url: getOgImageUrl(), width: ogImage.width, height: ogImage.height, alt: ogImage.alt }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SEO_CONFIG.defaultTitle,
     description: SEO_CONFIG.defaultDescription,
     images: [getOgImageUrl()],

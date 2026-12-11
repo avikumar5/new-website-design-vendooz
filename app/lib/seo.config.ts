@@ -63,7 +63,7 @@ export function createPageMetadata({
       type: "website",
       images: [{ url: ogImageUrl, width: ogImage.width, height: ogImage.height, alt: ogImage.alt }],
     },
-    twitter: { card: "summary", title, description, images: [ogImageUrl] },
+    twitter: { card: "summary_large_image", title, description, images: [ogImageUrl] },
   };
 }
 
