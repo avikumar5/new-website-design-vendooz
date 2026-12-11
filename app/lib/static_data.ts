@@ -137,7 +137,7 @@ export const staticAboutData: AboutPageData = {
         {
             id: "emp1",
             photo: "/placeholder.png",
-            name: "Kshitiz Kumar",
+            name: "Satyam Kakran",
             designation: "Founder & Operations Director",
             description: "Ensures seamless logistical flow and strategic vendor partnerships.",
             isPublished: true
@@ -145,8 +145,8 @@ export const staticAboutData: AboutPageData = {
         {
             id: "emp2",
             photo: "/placeholder.png",
-            name: "Ananya Sharma",
-            designation: "Lead Systems Architect",
+            name: "Abhishek Chauhan",
+            designation: "Co-Founder",
             description: "Builds our cashless network integration and smart stock tracking systems.",
             isPublished: true
         }
