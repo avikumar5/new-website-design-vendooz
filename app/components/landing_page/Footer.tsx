@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { site, phoneHref, emailHref, mapsHref } from '../../lib/site';
+import { site, phoneHref, emailHref, mapsHref, clients } from '../../lib/site';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,6 +67,14 @@ export default function Footer() {
                     start: "top 85%",
                 },
             });
+
+            // 0. "Trusted by" card
+            tl.fromTo(
+                ".footer-trusted",
+                { y: 40, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
+                0
+            );
 
             // 1. Animate vertical line (from top to bottom)
             if (verticalLineRef.current) {
@@ -145,6 +153,49 @@ export default function Footer() {
             ref={footerRef}
             className="bg-surface text-text-muted overflow-hidden"
         >
+            {/* Trusted by: same two-column grid + centre rule as the section below */}
+            {clients.length > 0 && (
+                <div className="footer-trusted max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 border-b border-border relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 xl:gap-16 2xl:gap-20 py-10 md:py-12 xl:py-14 2xl:py-16">
+                    <div className="px-8 xl:px-12 2xl:px-16 flex flex-col justify-center">
+                        <p className="flex items-center gap-3 uppercase text-sm xl:text-base 2xl:text-lg text-text-muted">
+                            <span className="w-2.5 h-2.5 xl:w-3 xl:h-3 bg-primary rounded-full inline-block" aria-hidden="true"></span>
+                            Trusted by
+                        </p>
+                        <p className="mt-3 xl:mt-4 text-xl md:text-2xl xl:text-3xl 2xl:text-4xl text-text font-medium leading-snug">
+                            Institutions we keep stocked
+                        </p>
+                    </div>
+
+                    <div className="px-8 xl:px-12 2xl:px-16 flex flex-col items-center">
+                        <ul className="w-full grid grid-cols-2 items-center">
+                        {clients.map((client, i) => (
+                            <li
+                                key={client.id}
+                                className={`group flex flex-col items-center text-center gap-3 xl:gap-4 px-4 md:px-6 ${i > 0 ? "border-l border-border" : ""}`}
+                            >
+                                <Image
+                                    src={client.logo}
+                                    alt={`${client.name} logo`}
+                                    width={client.width}
+                                    height={client.height}
+                                    className="h-14 w-14 md:h-16 md:w-16 xl:h-20 xl:w-20 2xl:h-24 2xl:w-24 object-contain transition-[filter,opacity] duration-500 [@media(hover:hover)]:grayscale [@media(hover:hover)]:opacity-70 group-hover:grayscale-0 group-hover:opacity-100"
+                                />
+                                <span className="text-sm md:text-base xl:text-lg 2xl:text-xl text-text-muted group-hover:text-text transition-colors">
+                                    {client.name}
+                                </span>
+                            </li>
+                        ))}
+                        </ul>
+                        <p className="mt-6 xl:mt-8 text-xs md:text-sm xl:text-base text-text-subtle tracking-wide">
+                            <span aria-hidden="true" className="text-primary mr-2">+</span>
+                            and a growing list of hostels and workplaces across Gandhinagar
+                        </p>
+                    </div>
+
+                    <div className="absolute top-0 bottom-0 left-1/2 w-px bg-border hidden md:block" aria-hidden="true"></div>
+                </div>
+            )}
+
             {/* Top Section */}
             <div className="max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 section-y grid grid-cols-1 md:grid-cols-2 gap-12 xl:gap-16 2xl:gap-20 border-b border-border relative">
                 {/* Left: Navigation */}

@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitTextReveal from "../SplitTextReveal";
 import { useTransitionContext } from "../TransitionProvider";
+import type { Client } from "../../lib/site";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
@@ -17,12 +18,13 @@ interface Props {
   imageAlt?: string;
   number: string;
   location?: string;
+  client?: Client;
   highlights?: string[];
   sections?: Array<{ heading: string; body: string }>;
   next?: { id: string; name: string };
 }
 
-export default function ProjectDetail({ name, type, description, image, imageAlt, number, location, highlights, sections, next }: Props) {
+export default function ProjectDetail({ name, type, description, image, imageAlt, number, location, client, highlights, sections, next }: Props) {
   const { isTransitionComplete } = useTransitionContext();
   const root = useRef<HTMLElement>(null);
 
@@ -52,8 +54,17 @@ export default function ProjectDetail({ name, type, description, image, imageAlt
           </Link>
 
           <p className="pd-meta mt-6 text-sm 2xl:text-base uppercase tracking-wide text-text-muted">
-            {type} <span aria-hidden="true" className="text-accent">•</span> Project {number}
+            {type} <span aria-hidden="true" className="text-primary">•</span> Project {number}
           </p>
+
+          {client && (
+            <div className="pd-meta mt-4 inline-flex items-center gap-3 rounded-full border border-border bg-surface-2 py-1.5 pl-1.5 pr-4">
+              <span className="relative block h-9 w-9 2xl:h-11 2xl:w-11 overflow-hidden rounded-full bg-surface">
+                <Image src={client.logo} alt={`${client.name} logo`} fill sizes="44px" className="object-contain p-0.5" />
+              </span>
+              <span className="text-sm 2xl:text-base font-medium">For {client.name}</span>
+            </div>
+          )}
 
           {isTransitionComplete ? (
             <SplitTextReveal
@@ -86,6 +97,22 @@ export default function ProjectDetail({ name, type, description, image, imageAlt
             </div>
           </div>
 
+          {client && (
+            <div className="border-t border-border pt-8">
+              <p className="text-sm 2xl:text-base uppercase tracking-wide text-text-muted">Client</p>
+              <div className="mt-3 flex items-center gap-4">
+                <Image
+                  src={client.logo}
+                  alt={`${client.name} logo`}
+                  width={client.width}
+                  height={client.height}
+                  className="h-14 w-14 2xl:h-20 2xl:w-20 object-contain"
+                />
+                <p className="text-lg 2xl:text-2xl font-medium">{client.name}</p>
+              </div>
+            </div>
+          )}
+
           {location && (
             <div className="border-t border-border pt-8">
               <p className="text-sm 2xl:text-base uppercase tracking-wide text-text-muted">Location</p>
@@ -99,7 +126,7 @@ export default function ProjectDetail({ name, type, description, image, imageAlt
               <ul className="mt-4 space-y-3">
                 {highlights.map((h) => (
                   <li key={h} className="flex gap-3 text-lg 2xl:text-2xl">
-                    <span aria-hidden="true" className="text-accent">+</span>
+                    <span aria-hidden="true" className="text-primary">+</span>
                     <span>{h}</span>
                   </li>
                 ))}

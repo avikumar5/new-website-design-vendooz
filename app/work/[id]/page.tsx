@@ -8,6 +8,7 @@ import ContactWorkSection from "../../components/work/ContactWorkSection";
 import { getImageUrl, getPublishedWorkCards, staticWorkData } from "../../lib/static_data";
 import { createPageMetadata, getCanonicalUrl } from "../../lib/seo.config";
 import JsonLd from "../../components/seo/JsonLd";
+import { getClient } from "../../lib/site";
 
 const cards = getPublishedWorkCards(staticWorkData.workCards);
 
@@ -55,6 +56,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         imageAlt={card.alt}
         number={String(index + 1).padStart(3, "0")}
         location={card.location}
+        client={getClient(card.clientId)}
         highlights={card.highlights}
         sections={card.sections}
         next={cards.length > 1 ? { id: next.id, name: next.name } : undefined}

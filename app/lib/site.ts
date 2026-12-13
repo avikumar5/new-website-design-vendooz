@@ -23,6 +23,22 @@ export const site = {
   },
 };
 
+// Institutions we run machines for: shown in the footer "Trusted by" strip and on their project pages
+export interface Client {
+  id: string;
+  name: string;
+  logo: string;
+  width: number;
+  height: number;
+}
+
+export const clients: Client[] = [
+  { id: "iitgn", name: "IIT Gandhinagar", logo: "/iitgn_Logo.webp", width: 960, height: 960 },
+  { id: "edii", name: "EDII", logo: "/ediiamd_logo.png", width: 400, height: 400 },
+];
+
+export const getClient = (id?: string) => clients.find((c) => c.id === id);
+
 export const phoneHref = `tel:${site.phone.replace(/[^\d+]/g, "")}`;
 export const emailHref = `mailto:${site.email}`;
 // exact pin on Lalji Plaza (from Google Maps "Embed a map")

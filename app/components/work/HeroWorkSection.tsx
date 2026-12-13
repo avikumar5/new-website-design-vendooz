@@ -14,6 +14,10 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+// Title + "See more" reveal on hover only where hovering exists (large screens with a mouse).
+// On phones/tablets they stay visible all the time.
+const HOVER_REVEAL_MQ = "(min-width: 1024px) and (hover: hover)";
+
 interface HeroWorkSectionProps {
   data: WorkPageData;
 }
@@ -24,7 +28,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
   const stat1Ref = useRef<HTMLDivElement>(null);
   const stat2Ref = useRef<HTMLDivElement>(null);
   const galleryRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const ctaRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const ctaRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const titleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
 
   // Filter published work cards and prepare image URLs
@@ -58,9 +62,20 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
         }
       );
     }
+    });
 
-    gsap.set(ctaRefs.current, { y: -20, opacity: 0 });
-    gsap.set(titleRefs.current, { y: 20, opacity: 0 });
+    // Hide title + CTA until hover, only on hover-capable large screens.
+    // When the query stops matching (e.g. resize to mobile) they are made visible again.
+    const mm = gsap.matchMedia();
+    mm.add(HOVER_REVEAL_MQ, () => {
+      const ctas = ctaRefs.current.filter(Boolean);
+      const titles = titleRefs.current.filter(Boolean);
+      gsap.set(ctas, { y: -20, opacity: 0 });
+      gsap.set(titles, { y: 20, opacity: 0 });
+      return () => {
+        gsap.killTweensOf([...ctas, ...titles]);
+        gsap.set([...ctas, ...titles], { clearProps: "transform,opacity" });
+      };
     });
 
     const setupScrollTriggers = () => ctx.add(() => {
@@ -91,6 +106,7 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
 
     return () => {
       clearTimeout(timeoutId);
+      mm.revert();
       ctx.revert();
     };
   }, [isTransitionComplete]);
@@ -104,12 +120,16 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const canHoverReveal = () => window.matchMedia(HOVER_REVEAL_MQ).matches;
+
   const handleMouseEnter = (index: number) => {
+    if (!canHoverReveal()) return;
     gsap.to(ctaRefs.current[index], { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" });
     gsap.to(titleRefs.current[index], { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" });
   };
 
   const handleMouseLeave = (index: number) => {
+    if (!canHoverReveal()) return;
     gsap.to(ctaRefs.current[index], { y: -20, opacity: 0, duration: 0.4, ease: "power3.out" });
     gsap.to(titleRefs.current[index], { y: 20, opacity: 0, duration: 0.4, ease: "power3.out" });
   };
@@ -140,13 +160,13 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
           {/* Left Column - Stats */}
           <div className="flex space-x-12 2xl:space-x-16 3xl:space-x-20">
             <div className="flex items-start" ref={stat1Ref} style={{ opacity: 0 }}>
-              <span aria-hidden="true" className="text-accent text-xl 2xl:text-2xl 3xl:text-3xl font-bold mr-3 ">+</span>
+              <span aria-hidden="true" className="text-primary text-xl 2xl:text-2xl 3xl:text-3xl font-bold mr-3 ">+</span>
               <div>
                 <p className="text-xl 2xl:text-xl 3xl:text-xl font-regular">{data.perks.perk1}</p>
               </div>
             </div>
             <div className="flex items-start" ref={stat2Ref} style={{ opacity: 0 }}>
-              <span aria-hidden="true" className="text-accent text-xl 2xl:text-2xl 3xl:text-3xl font-bold mr-3 ">+</span>
+              <span aria-hidden="true" className="text-primary text-xl 2xl:text-2xl 3xl:text-3xl font-bold mr-3 ">+</span>
               <div>
                 <p className="text-xl 2xl:text-xl 3xl:text-xl font-regular">{data.perks.perk2}</p>
               </div>
@@ -194,16 +214,23 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
                         ref={el => { titleRefs.current[index] = el; }}
                         className="text-text text-sm 2xl:text-base 3xl:text-lg font-medium"
                       >
-                        {String(index + 1).padStart(3, '0')}.{card.type.toUpperCase()} <span aria-hidden="true" className="text-accent">•</span> {card.name}
+                        {String(index + 1).padStart(3, '0')}.{card.type.toUpperCase()} <span aria-hidden="true" className="text-primary">•</span> {card.name}
                       </h3>
                     </div>
                     <Link
                       href={`/work/${card.id}`}
-                      ref={el => { ctaRefs.current[index] = el; }}
-                      className="group relative flex items-center gap-3 2xl:gap-4 3xl:gap-5 px-5 2xl:px-6 3xl:px-8 py-2.5 2xl:py-3 3xl:py-4 text-sm 2xl:text-base 3xl:text-lg font-medium"
+                      // ::after stretches over the whole card (the nearest `relative` ancestor), so image + title are clickable too.
+                      // The Link itself must never get a transform (that would shrink the ::after to the button),
+                      // so the hover slide animates the inner span instead.
+                      aria-label={`See more about ${card.name}`}
+                      className="group block after:absolute after:inset-0 after:z-10 after:content-[''] px-5 2xl:px-6 3xl:px-8 py-2.5 2xl:py-3 3xl:py-4 text-sm 2xl:text-base 3xl:text-lg font-medium"
                     >
+                      <span
+                        ref={el => { ctaRefs.current[index] = el; }}
+                        className="flex items-center gap-3 2xl:gap-4 3xl:gap-5"
+                      >
                       <span>See more</span>
-                      <div className="relative flex items-center justify-center w-8 h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full border border-border bg-transparent group-hover:bg-transparent transition-colors duration-300 overflow-hidden">
+                      <span className="relative flex items-center justify-center w-8 h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full border border-border bg-transparent group-hover:bg-transparent transition-colors duration-300 overflow-hidden">
                         <svg
                           className="absolute left-1/2 -translate-x-1/2 opacity-100 group-hover:opacity-0 transition-all duration-300"
                           width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -218,7 +245,8 @@ export default function HeroWorkSection({ data }: HeroWorkSectionProps) {
                           <path d="M4 12H20M20 12L14 6M20 12L14 18"
                             stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                      </div>
+                      </span>
+                      </span>
                     </Link>
                   </div>
                 </div>

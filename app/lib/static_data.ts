@@ -67,6 +67,8 @@ export interface WorkCardType {
     metaTitle?: string;
     metaDescription?: string;
     location?: string;
+    /** id from `clients` in lib/site.ts: shows that client's logo on the project page */
+    clientId?: string;
     highlights?: string[];
     sections?: Array<{ heading: string; body: string }>;
 }
@@ -239,6 +241,7 @@ export const staticWorkData: WorkPageData = {
             name: "IIT Gandhinagar: Library to Hostels",
             type: "Campus",
             location: "IIT Gandhinagar, Palaj, Gandhinagar",
+            clientId: "iitgn",
             description: "Vendooz machines are placed across the IIT Gandhinagar campus, from the library in the academic area to the Hiqom, Ijokha and Jurqia hostels, so students, faculty and staff can pick up snacks and beverages wherever their day takes them.",
             highlights: [
                 "Library in the academic area",
@@ -279,6 +282,7 @@ export const staticWorkData: WorkPageData = {
             name: "Awaas Hostel, EDII",
             type: "Hostel",
             location: "Awaas hostel, EDII, Gandhinagar",
+            clientId: "edii",
             description: "Vendooz is available at the Awaas hostel at EDII, giving residents round-the-clock access to snacks and beverages without leaving the building.",
             highlights: [
                 "Installed inside the Awaas hostel at EDII",

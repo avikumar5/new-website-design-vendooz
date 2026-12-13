@@ -75,7 +75,7 @@ const Projects = () => {
                         </div>
                         <div className="mt-5 space-y-1 xl:space-y-2">
                             <p className="text-sm xl:text-base uppercase tracking-wide text-text-muted">
-                                {String(i + 1).padStart(3, "0")} <span aria-hidden="true" className="text-accent">•</span> {card.type}
+                                {String(i + 1).padStart(3, "0")} <span aria-hidden="true" className="text-primary">•</span> {card.type}
                             </p>
                             <h3 className="text-lg sm:text-xl xl:text-2xl 2xl:text-3xl text-text font-bold group-hover:text-primary transition-colors">
                                 {card.name}
