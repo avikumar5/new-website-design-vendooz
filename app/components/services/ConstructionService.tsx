@@ -212,7 +212,7 @@ const ConstructionService: React.FC<ConstructionServiceProps> = ({ constructionC
           <div className="max-w-screen mx-auto w-full">
             <div className="flex items-center mb-8 2xl:mb-10 3xl:mb-12">
               <div className="w-3 h-3 2xl:w-4 2xl:h-4 3xl:w-5 3xl:h-5 bg-primary rounded-full mr-4 2xl:mr-5 3xl:mr-6"></div>
-              <p className="text-lg 2xl:text-xl 3xl:text-2xl font-medium text-secondary">Our construction zones</p>
+              <p className="text-lg 2xl:text-xl 3xl:text-2xl font-medium text-secondary">Where we install</p>
             </div>
 
             <h2 className="text-xl md:text-3xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl font-bold mb-8 2xl:mb-10 3xl:mb-14 leading-tight">
@@ -245,11 +245,11 @@ const ConstructionService: React.FC<ConstructionServiceProps> = ({ constructionC
                       <button
                         key={i}
                         onClick={() => handleLineClick(index, i)}
-                        className="flex-1 h-0.5 bg-gray-700 overflow-hidden relative cursor-pointer hover:bg-gray-600 transition-colors duration-200"
+                        className="flex-1 h-0.5 bg-border overflow-hidden relative cursor-pointer hover:bg-primary-muted transition-colors duration-200"
                         aria-label={`Go to slide ${i + 1}`}
                       >
                         <div
-                          className="absolute inset-0 bg-white transition-all duration-100 ease-linear origin-left"
+                          className="absolute inset-0 bg-primary transition-all duration-100 ease-linear origin-left"
                           style={{
                             transform: `scaleX(${i === currentSlide ? currentProgress / 100 : i < currentSlide ? 1 : 0})`,
                           }}
@@ -313,7 +313,7 @@ const ConstructionService: React.FC<ConstructionServiceProps> = ({ constructionC
   if (!constructionCards || constructionCards.length === 0) {
     return (
       <div className="w-full bg-slate-800 section-y text-center">
-        <p className="text-gray-300 text-base 2xl:text-lg 3xl:text-xl">No construction zones available at the moment.</p>
+        <p className="text-gray-300 text-base 2xl:text-lg 3xl:text-xl">No installation zones available at the moment.</p>
       </div>
     );
   }

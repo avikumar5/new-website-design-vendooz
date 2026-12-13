@@ -193,31 +193,42 @@ export const staticServiceData: ServicePageData = {
         }
     ],
     main_paragraph: "We install smart, cashless vending machines for offices, campuses and gyms in Ahmedabad and Gandhinagar, from site survey to setup and support.",
+    // Where we install: mirrors the real projects on the Work page
     construction_zone_cards: [
         {
-            id: "zone-1",
-            title: "Corporate Workspaces",
+            id: "zone-campus",
+            title: "University Campuses",
             photos: [
-                { id: "photo-1", photo: "/Professional.avif" }
+                {
+                    id: "photo-iitgn",
+                    photo: { id: "iitgn-campus", filename: "iitgn-campus.jpg", url: "/work/iitgn-campus.jpg", alt: "Vendooz vending machine in the IIT Gandhinagar campus, Gandhinagar" }
+                }
             ],
-            description: "Smart vending machine installation for offices and workspaces, planned around your space, footfall and power access.",
+            description: "At IIT Gandhinagar our machines are spread across the campus, from the library in the academic area to the Hiqom, Ijokha and Jurqia hostels, so students, faculty and staff find snacks and drinks wherever their day takes them.",
             bullet_points: [
-                { id: "bp-1", point: "Site survey and machine placement planning" },
-                { id: "bp-2", point: "Delivery, installation and setup" },
-                { id: "bp-3", point: "Cashless, tap-to-pay payment terminals" }
+                { id: "bp-campus-1", point: "Placement planned around where people study and live" },
+                { id: "bp-campus-2", point: "Library and hostel machines across one campus" },
+                { id: "bp-campus-3", point: "Cashless UPI payments, no change needed" }
             ]
         },
         {
-            id: "zone-2",
-            title: "Institutions & Retail Locations",
+            id: "zone-hostels",
+            title: "Hostels & Student Residences",
             photos: [
-                { id: "photo-2", photo: "/Wellness.avif" }
+                {
+                    id: "photo-edii",
+                    photo: { id: "edii-awaas-hostel", filename: "edii-awaas-hostel.jpg", url: "/work/edii-awaas-hostel.jpg", alt: "Vendooz vending machine at the Awaas hostel, EDII, Gandhinagar" }
+                },
+                {
+                    id: "photo-jeet-royal",
+                    photo: { id: "jeet-royal-hostel", filename: "jeet-royal-hostel.jpg", url: "/work/jeet-royal-hostel.jpg", alt: "Vendooz vending machine at the Jeet Royal hostel near IIT Gandhinagar" }
+                }
             ],
-            description: "High-throughput and rugged vending options suited for busy student corridors, lobby counters, and medical buildings.",
+            description: "Inside the Awaas hostel at EDII and at Jeet Royal outside the IIT Gandhinagar campus, residents get snacks and beverages in their own building, in the evening, late at night and on weekends.",
             bullet_points: [
-                { id: "bp-4", point: "Vandal-resistant steel construction" },
-                { id: "bp-5", point: "Energy-efficient cooling systems" },
-                { id: "bp-6", point: "Subsidized employee snack programs support" }
+                { id: "bp-hostel-1", point: "Machine inside the building, available round the clock" },
+                { id: "bp-hostel-2", point: "Stock tracked remotely and refilled regularly" },
+                { id: "bp-hostel-3", point: "Same service on and off campus" }
             ]
         }
     ],

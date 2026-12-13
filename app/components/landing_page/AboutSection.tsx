@@ -272,14 +272,14 @@ export default function AboutSection() {
                             <div className="px-4 sm:px-6 lg:px-12 xl:px-14 2xl:px-16 py-4 sm:py-8 flex-grow">
                                 <span className="service-number text-primary text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light">01</span>
                                 <SplitTextReveal
-                                    text="Office Breakrooms & Pantries"
+                                    text="Round-the-Clock Access & Support"
                                     className="text-2xl sm:text-3xl xl:text-4xl 2xl:text-5xl font-semibold text-text mb-2 sm:mb-8 xl:mb-10 2xl:mb-12 leading-snug sm:leading-tight"
                                     as="h3"
                                     triggerOnScroll={true}
                                 />
                                 <div className="space-y-2 xl:space-y-3 text-text-muted text-sm sm:text-base xl:text-lg 2xl:text-xl leading-relaxed mb-4 sm:mb-12 xl:mb-14 2xl:mb-16">
                                     <SplitTextReveal
-                                        text="High-capacity smart snack vending machines tailored to office sizes..."
+                                        text="Our machines stay lit, stocked and serving through the night, backed by remote monitoring and a support team that responds at any hour."
                                         as="p"
                                         triggerOnScroll={true}
                                     />
