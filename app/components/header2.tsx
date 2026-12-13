@@ -12,6 +12,8 @@ interface Header2Props {
     textColor?: 'black' | 'white';
     logoFilter?: string;
     backgroundColor?: string;
+    /** Seconds before the reveal starts — lets a page time it against its own hero sequence. */
+    delay?: number;
 }
 
 const Header2: React.FC<Header2Props> = ({
@@ -19,7 +21,8 @@ const Header2: React.FC<Header2Props> = ({
     logoAlt = "Vendooz Logo",
     textColor = 'black',
     logoFilter,
-    backgroundColor = 'transparent'
+    backgroundColor = 'transparent',
+    delay = 0.3,
 }) => {
     const headerRef = useRef<HTMLElement>(null);
     const pathname = usePathname();
@@ -39,11 +42,11 @@ const Header2: React.FC<Header2Props> = ({
                 y: 0,
                 opacity: 1,
                 duration: 0.8,
-                delay: 0.3,
+                delay,
                 ease: "power3.out"
             });
         }
-    }, []);
+    }, [delay]);
 
     const textColorClass = textColor === 'white' ? 'text-white' : 'text-text';
     const isActiveColor = textColor === 'white' ? 'text-white' : 'text-text';

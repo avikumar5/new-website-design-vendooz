@@ -20,6 +20,8 @@ interface SplitTextRevealProps {
   stagger?: number;
   ease?: string;
   triggerOnScroll?: boolean;
+  /** Which way each line travels in as it reveals: "up" (from below, default) or "down" (from above). */
+  direction?: "up" | "down";
 }
 
 export default function SplitTextReveal({
@@ -31,6 +33,7 @@ export default function SplitTextReveal({
   stagger = 0.04, // seconds per word, capped below so long text never takes more than MAX_STAGGER_TOTAL
   ease = "power3.out",
   triggerOnScroll = false,
+  direction = "up",
 }: SplitTextRevealProps) {
   const textRef = useRef<HTMLElement>(null);
 
@@ -45,7 +48,7 @@ export default function SplitTextReveal({
       autoSplit: true,
       onSplit(self) {
         const animConfig: gsap.TweenVars = {
-          y: "100%",
+          y: direction === "down" ? "-100%" : "100%",
           opacity: 1,
           stagger: Math.min(stagger, MAX_STAGGER_TOTAL / Math.max(self.words.length - 1, 1)),
           duration: duration,
@@ -70,7 +73,7 @@ export default function SplitTextReveal({
     return () => {
       split.revert();
     };
-  }, [text, delay, duration, stagger, ease, triggerOnScroll]);
+  }, [text, delay, duration, stagger, ease, triggerOnScroll, direction]);
 
   const Component = as;
   const displayClass = as === "span" ? "inline-block" : "";

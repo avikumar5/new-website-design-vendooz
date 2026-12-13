@@ -174,7 +174,7 @@ export default function AboutSection() {
             {/* About Section */}
             <section
                 ref={aboutSectionRef}
-                className="relative w-full bg-surface flex items-center font-sans overflow-hidden"
+                className="relative z-20 w-full bg-surface flex items-center font-sans overflow-hidden"
             >
                 {/* Vertical Lines - only on large screens */}
                 <div className="absolute inset-0 z-0 hidden lg:block">

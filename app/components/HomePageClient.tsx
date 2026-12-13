@@ -32,10 +32,7 @@ export default function HomePageClient() {
       <div className="relative">
         {isTransitionComplete && (
           <div className="absolute top-0 left-0 right-0 z-50">
-            <Header2
-              textColor="white"
-              logoFilter="brightness(10) contrast(200%)"
-            />
+            <Header2 delay={2.4} />
           </div>
         )}
         <HeroSection />
