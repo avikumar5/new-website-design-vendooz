@@ -141,7 +141,7 @@ export default function Footer() {
     if (loading) {
         return (
             <footer className="bg-surface text-text-muted">
-                <div className="max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 py-16 text-center">
+                <div className="max-w-screen mx-auto px-6 py-16 text-center">
                     <p className="text-base md:text-lg xl:text-xl 2xl:text-2xl">Loading...</p>
                 </div>
             </footer>
@@ -155,8 +155,8 @@ export default function Footer() {
         >
             {/* Trusted by: same two-column grid + centre rule as the section below */}
             {clients.length > 0 && (
-                <div className="footer-trusted max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 border-b border-border relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 xl:gap-16 2xl:gap-20 py-10 md:py-12 xl:py-14 2xl:py-16">
-                    <div className="px-8 xl:px-12 2xl:px-16 flex flex-col justify-center">
+                <div className="footer-trusted max-w-screen mx-auto md:px-6 border-b border-border relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 xl:gap-16 2xl:gap-20 py-10 md:py-12 xl:py-14 2xl:py-16">
+                    <div className="px-6 flex flex-col justify-center">
                         <p className="flex items-center gap-3 uppercase text-sm xl:text-base 2xl:text-lg text-text-muted">
                             <span className="w-2.5 h-2.5 xl:w-3 xl:h-3 bg-primary rounded-full inline-block" aria-hidden="true"></span>
                             Trusted by
@@ -166,12 +166,12 @@ export default function Footer() {
                         </p>
                     </div>
 
-                    <div className="px-8 xl:px-12 2xl:px-16 flex flex-col items-center">
+                    <div className="px-6 flex flex-col items-center">
                         <ul className="w-full grid grid-cols-2 items-center">
                         {clients.map((client, i) => (
                             <li
                                 key={client.id}
-                                className={`group flex flex-col items-center text-center gap-3 xl:gap-4 px-4 md:px-6 ${i > 0 ? "border-l border-border" : ""}`}
+                                className={`group flex flex-col items-center text-center gap-3 xl:gap-4 px-6 ${i > 0 ? "border-l border-border" : ""}`}
                             >
                                 <Image
                                     src={client.logo}
@@ -197,10 +197,10 @@ export default function Footer() {
             )}
 
             {/* Top Section */}
-            <div className="max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 section-y grid grid-cols-1 md:grid-cols-2 gap-12 xl:gap-16 2xl:gap-20 border-b border-border relative">
+            <div className="max-w-screen mx-auto section-y grid grid-cols-1 md:grid-cols-2 gap-12 xl:gap-16 2xl:gap-20 border-b border-border relative">
                 {/* Left: Navigation */}
                 <div className="footer-left">
-                    <ul className="space-y-2 md:space-y-3 xl:space-y-4 text-xl md:text-2xl xl:text-3xl 2xl:text-4xl px-8 xl:px-12 2xl:px-16">
+                    <ul className="space-y-2 md:space-y-3 xl:space-y-4 text-xl md:text-2xl xl:text-3xl 2xl:text-4xl px-6 xl:px-12 2xl:px-16">
                         {navLinks.map((link) => {
                             const isActive = pathname === link.href;
                             return (
@@ -225,7 +225,7 @@ export default function Footer() {
                 </div>
 
                 {/* Right: Contact Info + Address */}
-                <div className="footer-right space-y-6 xl:space-y-8 2xl:space-y-10 px-8 xl:px-12 2xl:px-16">
+                <div className="footer-right space-y-6 xl:space-y-8 2xl:space-y-10 px-6">
                     {/* Contact Info */}
                     {footerContent && (
                         <div>
@@ -307,7 +307,7 @@ export default function Footer() {
             ></div>
 
             {/* Bottom Section */}
-            <div className="footer-bottom max-w-screen mx-auto px-8 2xl:px-12 3xl:px-16 py-6 flex flex-col md:flex-row items-center justify-between text-xs md:text-sm xl:text-base 2xl:text-lg text-text-muted gap-2 xl:gap-3">
+            <div className="footer-bottom max-w-screen mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between text-xs md:text-sm xl:text-base 2xl:text-lg text-text-muted gap-2 xl:gap-3">
                 {/* Left Logo */}
                 <Image src="/logo_trim.png" alt="Vendooz logo" width={1385} height={276} className="h-7 md:h-8 xl:h-9 2xl:h-10 w-auto" priority />
 
