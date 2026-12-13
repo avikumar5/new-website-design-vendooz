@@ -323,15 +323,6 @@ export default function Footer() {
                     </a>
                 </div>
 
-                {/* Policies */}
-                <div className="flex gap-4 xl:gap-6 2xl:gap-8">
-                    <a href="#" className="hover:text-text transition-colors">
-                        <SplitTextReveal text="Privacy Policy" as="span" />
-                    </a>
-                    <a href="#" className="hover:text-text transition-colors">
-                        <SplitTextReveal text="Cookie Policy" as="span" />
-                    </a>
-                </div>
             </div>
         </footer>
     );

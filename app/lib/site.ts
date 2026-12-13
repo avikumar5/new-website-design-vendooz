@@ -18,7 +18,7 @@ export const site = {
   hours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "20:00" },
   social: {
     instagram: "https://www.instagram.com/vendooz.india",
-    facebook: "#", // TODO: real Facebook page URL
+    facebook: "#", // add the real Facebook page URL here to show the icon in the footer
     linkedin: "https://www.linkedin.com/company/vendooz/",
   },
 };

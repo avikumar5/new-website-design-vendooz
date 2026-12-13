@@ -286,7 +286,7 @@ export default function AboutSection() {
                                 </div>
                             </div>
                             <div className="service-image-container w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
-                                <Image src="/Residential.avif" alt="Residential" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
+                                <Image src="/Residential.avif" alt="Bright lounge with sofas and a garden view" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
                             </div>
                         </div>
 
@@ -312,7 +312,7 @@ export default function AboutSection() {
                                 </div>
                             </div>
                             <div className="service-image-container w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
-                                <Image src="/Professional.avif" alt="Professional" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
+                                <Image src="/Professional.avif" alt="Open-plan office floor with desks and planters" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
                             </div>
                         </div>
 
@@ -338,7 +338,7 @@ export default function AboutSection() {
                                 </div>
                             </div>
                             <div className="service-image-container w-full flex-1 min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] xl:min-h-[350px] 2xl:min-h-[400px] relative overflow-hidden">
-                                <Image src="/Wellness.avif" alt="Hospitality" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
+                                <Image src="/Wellness.avif" alt="Dining hall with long wooden tables and hanging plants" fill className="service-image object-cover opacity-100 lg:translate-x-full" />
                             </div>
                         </div>
                     </div>

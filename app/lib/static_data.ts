@@ -201,7 +201,7 @@ export const staticServiceData: ServicePageData = {
             photos: [
                 {
                     id: "photo-iitgn",
-                    photo: { id: "iitgn-campus", filename: "iitgn-campus.jpg", url: "/work/iitgn-campus.jpg", alt: "Vendooz vending machine in the IIT Gandhinagar campus, Gandhinagar" }
+                    photo: { id: "iitgn-campus", filename: "iitgn-campus.webp", url: "/work/iitgn-campus.webp", alt: "Vendooz vending machine in the IIT Gandhinagar campus, Gandhinagar" }
                 }
             ],
             description: "At IIT Gandhinagar our machines are spread across the campus, from the library in the academic area to the Hiqom, Ijokha and Jurqia hostels, so students, faculty and staff find snacks and drinks wherever their day takes them.",
@@ -217,11 +217,11 @@ export const staticServiceData: ServicePageData = {
             photos: [
                 {
                     id: "photo-edii",
-                    photo: { id: "edii-awaas-hostel", filename: "edii-awaas-hostel.jpg", url: "/work/edii-awaas-hostel.jpg", alt: "Vendooz vending machine at the Awaas hostel, EDII, Gandhinagar" }
+                    photo: { id: "edii-awaas-hostel", filename: "edii-awaas-hostel.webp", url: "/work/edii-awaas-hostel.webp", alt: "Vendooz vending machine at the Awaas hostel, EDII, Gandhinagar" }
                 },
                 {
                     id: "photo-jeet-royal",
-                    photo: { id: "jeet-royal-hostel", filename: "jeet-royal-hostel.jpg", url: "/work/jeet-royal-hostel.jpg", alt: "Vendooz vending machine at the Jeet Royal hostel near IIT Gandhinagar" }
+                    photo: { id: "jeet-royal-hostel", filename: "jeet-royal-hostel.webp", url: "/work/jeet-royal-hostel.webp", alt: "Vendooz vending machine at the Jeet Royal hostel near IIT Gandhinagar" }
                 }
             ],
             description: "Inside the Awaas hostel at EDII and at Jeet Royal outside the IIT Gandhinagar campus, residents get snacks and beverages in their own building, in the evening, late at night and on weekends.",
@@ -248,7 +248,7 @@ export const staticWorkData: WorkPageData = {
             metaTitle: "Vending machines at IIT Gandhinagar, library and hostels",
             metaDescription: "Vendooz smart vending machines across IIT Gandhinagar, from the library to the Hiqom, Ijokha and Jurqia hostels. Cashless UPI payments.",
             alt: "Vendooz vending machine in the IIT Gandhinagar campus, Gandhinagar",
-            photo: "/work/iitgn-campus.jpg",
+            photo: "/work/iitgn-campus.webp",
             name: "IIT Gandhinagar: Library to Hostels",
             type: "Campus",
             location: "IIT Gandhinagar, Palaj, Gandhinagar",
@@ -289,7 +289,7 @@ export const staticWorkData: WorkPageData = {
             metaTitle: "Vending machine at Awaas Hostel, EDII Gandhinagar",
             metaDescription: "Vendooz smart vending machine at the Awaas hostel, EDII, Gandhinagar. Snacks and drinks for residents round the clock, with UPI payments.",
             alt: "Vendooz vending machine at the Awaas hostel, EDII, Gandhinagar",
-            photo: "/work/edii-awaas-hostel.jpg",
+            photo: "/work/edii-awaas-hostel.webp",
             name: "Awaas Hostel, EDII",
             type: "Hostel",
             location: "Awaas hostel, EDII, Gandhinagar",
@@ -322,7 +322,7 @@ export const staticWorkData: WorkPageData = {
             metaTitle: "Vending machine at Jeet Royal Hostel, near IIT Gandhinagar",
             metaDescription: "Vendooz smart vending machine at Jeet Royal, an IIT Gandhinagar hostel outside the campus. Snacks and drinks with cashless UPI payments.",
             alt: "Vendooz vending machine at the Jeet Royal hostel near IIT Gandhinagar",
-            photo: "/work/jeet-royal-hostel.jpg",
+            photo: "/work/jeet-royal-hostel.webp",
             name: "Jeet Royal Hostel",
             type: "Hostel",
             location: "Jeet Royal, just outside the IIT Gandhinagar campus",

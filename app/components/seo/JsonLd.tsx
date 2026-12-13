@@ -25,7 +25,7 @@ export default function JsonLd({
     "@id": `${SEO_CONFIG.siteUrl}/#organization`,
     name: site.name,
     url: SEO_CONFIG.siteUrl,
-    logo: ogImageUrl,
+    logo: getOgImageUrl("/logo.png"), // Google wants a square logo, not the share image
     image: ogImageUrl,
     description: currentDesc,
     email: site.email,
