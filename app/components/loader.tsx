@@ -5,8 +5,7 @@ import { useTransitionContext } from "./TransitionProvider";
 
 const greetings = [
   "Hello", // English
-  "नमस्ते", // Hindi
-  "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ", // Punjabi  
+  "नमस्ते", // Hindi  
   "નમસ્તે", // Gujarati
 ];
 
