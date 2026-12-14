@@ -7,13 +7,13 @@ import { usePathname } from "next/navigation";
 export default function PageTransition() {
     const overlayRef = useRef<HTMLDivElement>(null);
     const pathname = usePathname();
-    const firstLoad = useRef(true);
+    const lastPath = useRef(pathname);
 
     useEffect(() => {
-        if (firstLoad.current) {
-            firstLoad.current = false;
-            return; // skip on initial load
-        }
+        // Skip on initial load. Compare paths (not a one-shot flag) so React
+        // StrictMode's double-invoked effect in dev doesn't trigger the curtain.
+        if (lastPath.current === pathname) return;
+        lastPath.current = pathname;
 
         if (!overlayRef.current) return;
 

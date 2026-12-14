@@ -19,7 +19,9 @@ export default function Loader() {
   useEffect(() => {
     // Lock body scroll
     const body = document.body;
+    const html = document.documentElement;
     body.style.overflow = "hidden";
+    html.style.overflow = "hidden"; // html has its own overflow, so body alone leaves the scrollbar visible
 
     let currentIndex = 0;
     const textEl = textRef.current;
@@ -87,6 +89,7 @@ export default function Loader() {
                 ease: "power4.inOut",
                 onComplete: () => {
                   body.style.overflow = "";
+                  html.style.overflow = "";
                   setShowLoader(false);
                 },
               });
@@ -107,6 +110,7 @@ export default function Loader() {
 
     return () => {
       body.style.overflow = "";
+      html.style.overflow = "";
     };
   }, [setTransitionComplete]);
 
@@ -116,7 +120,7 @@ export default function Loader() {
     <div
       ref={loaderRef}
       id="preloader"
-      className="fixed inset-0 z-[999] flex items-center justify-center bg-primary"
+      className="fixed inset-0 z-[999] flex items-center justify-center bg-white"
     >
       <div className="flex flex-col items-center justify-center relative w-full h-full">
         {/* Greeting Text Container */}
@@ -124,7 +128,7 @@ export default function Loader() {
           <h2
             ref={textRef}
             id="preloader-text"
-            className="text-4xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tighter text-white opacity-0"
+            className="text-4xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tighter text-primary opacity-0"
           >
             Hello
           </h2>

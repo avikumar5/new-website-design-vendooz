@@ -61,6 +61,11 @@ body {
   overflow-x: clip; /* GSAP pin-spacers can be 100vw wide and cause a sideways scrollbar */
 }
 
+/* Hide the scrollbar from first paint while the loader is mounted (JS lock only kicks in after hydration) */
+html:has(#preloader) {
+  overflow: hidden;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
